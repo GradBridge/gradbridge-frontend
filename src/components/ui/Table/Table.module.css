@@ -1,0 +1,126 @@
+.wrap {
+  width: 100%;
+  overflow-x: auto;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+}
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: start;
+}
+.caption {
+  padding: var(--sp-3) var(--sp-4);
+  text-align: start;
+  font-weight: 700;
+  caption-side: top;
+}
+.table th,
+.table td {
+  padding: var(--sp-3) var(--sp-4);
+  border-block-end: 1px solid var(--line);
+  vertical-align: middle;
+  text-align: start;
+}
+.table thead th {
+  background: var(--line-2);
+  color: var(--ink-2);
+  font-size: max(var(--fs-sm), var(--fs-min));
+  font-weight: 700;
+  white-space: nowrap;
+}
+.table tbody tr:last-child > * {
+  border-block-end: 0;
+}
+.table tbody tr:hover {
+  background: var(--bg);
+}
+.rowHeader {
+  font-weight: 600;
+}
+.end {
+  text-align: end !important;
+}
+.actions {
+  width: 1%;
+  white-space: nowrap;
+}
+.sortBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+  min-height: var(--target);
+  padding: 0 var(--sp-2);
+  margin-inline-start: calc(-1 * var(--sp-2));
+  background: transparent;
+  border: 0;
+  border-radius: var(--r-sm);
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+}
+.sortBtn:hover {
+  background: var(--line);
+}
+.empty {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+}
+
+/* Mobile: stacked cards */
+@media (max-width: 599px) {
+  .wrap {
+    overflow: visible;
+    background: transparent;
+    border: 0;
+  }
+  .table,
+  .table tbody,
+  .table tr,
+  .table td,
+  .table th {
+    display: block;
+    width: auto;
+  }
+  .table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+  }
+  .table tbody {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-3);
+  }
+  .table tr {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r);
+    padding: var(--sp-2) 0;
+  }
+  .table td,
+  .table th[scope='row'] {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--sp-4);
+    border: 0;
+    padding: var(--sp-2) var(--sp-4);
+    text-align: end;
+  }
+  .table td[data-label]::before,
+  .table th[scope='row'][data-label]::before {
+    content: attr(data-label);
+    flex: none;
+    color: var(--ink-3);
+    font-weight: 600;
+    text-align: start;
+  }
+  .table td.actions {
+    width: auto;
+    justify-content: flex-end;
+  }
+}

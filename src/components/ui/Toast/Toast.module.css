@@ -1,0 +1,71 @@
+.region {
+  position: fixed;
+  inset-block-end: var(--sp-4);
+  inset-inline-end: var(--sp-4);
+  z-index: var(--z-toast);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  width: min(380px, calc(100vw - 2 * var(--sp-4)));
+  pointer-events: none;
+}
+.toast {
+  pointer-events: auto;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-3);
+  padding: var(--sp-3) var(--sp-4);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-inline-start-width: 5px;
+  border-radius: var(--r);
+  box-shadow: var(--shadow-2);
+}
+.info {
+  border-inline-start-color: var(--info);
+  --tone: var(--info);
+}
+.success {
+  border-inline-start-color: var(--ok);
+  --tone: var(--ok);
+}
+.warning {
+  border-inline-start-color: var(--warn);
+  --tone: var(--warn);
+}
+.error {
+  border-inline-start-color: var(--bad);
+  --tone: var(--bad);
+}
+.icon {
+  flex: none;
+  margin-block-start: 2px;
+  color: var(--tone);
+}
+.text {
+  flex: 1;
+  min-width: 0;
+}
+.title {
+  font-weight: 700;
+}
+.msg {
+  color: var(--ink-2);
+}
+.close {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--target);
+  height: var(--target);
+  margin-block: -10px;
+  margin-inline-end: -10px;
+  background: transparent;
+  border: 0;
+  border-radius: var(--r-sm);
+  color: var(--ink-2);
+}
+.close:hover {
+  background: var(--line-2);
+}

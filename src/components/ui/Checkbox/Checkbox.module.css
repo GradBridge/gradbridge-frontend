@@ -1,0 +1,39 @@
+.wrap {
+  display: flex;
+  flex-direction: column;
+}
+.label {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  min-height: var(--target);
+  cursor: pointer;
+}
+.input {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  accent-color: var(--cta);
+  cursor: pointer;
+}
+.input:disabled,
+.input:disabled + span {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+.input[aria-invalid='true'] {
+  outline: 2px solid var(--bad);
+  outline-offset: 1px;
+}
+.hint {
+  margin-inline-start: 36px;
+  color: var(--ink-3);
+  font-size: max(var(--fs-sm), var(--fs-min));
+}
+.error {
+  margin-inline-start: 36px;
+  color: var(--bad);
+  font-weight: 500;
+  font-size: max(var(--fs-sm), var(--fs-min));
+}

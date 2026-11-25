@@ -1,0 +1,22 @@
+.textarea {
+  width: 100%;
+  min-height: calc(var(--target) * 2);
+  padding: var(--sp-2) var(--sp-3);
+  background: var(--surface);
+  color: var(--ink);
+  border: 1.5px solid var(--ink-3);
+  border-radius: var(--r-sm);
+  resize: vertical;
+}
+.textarea::placeholder {
+  color: var(--ink-3);
+}
+.textarea:disabled {
+  background: var(--line-2);
+  cursor: not-allowed;
+  opacity: 0.8;
+}
+.invalid {
+  border-color: var(--bad);
+  border-width: 2px;
+}

@@ -5,7 +5,7 @@
 |---|---|---|---|---|
 | 0.1 | Scaffold & tooling | DONE | 3c32b3e | Vite+React+TS, ESLint/Prettier, Vitest+axe, alias @/ |
 | 0.2 | Styles | DONE | 2a1973b | variables/globals/responsive css, docs/contrast.md (all pairs PASS), Inter via fontsource |
-| 0.3 | UI component library | TODO | | |
+| 0.3 | UI component library | DONE | pending | 26 components + tests, /dev/ui showcase, verified 1280/768/390/320 no overflow, 0 targets <44px |
 | 0.4 | Types, mock db, services | TODO | | |
 | 0.5 | Auth context, guards, router | TODO | | |
 | 0.6 | Layouts (the shell) | TODO | | |
@@ -58,18 +58,23 @@
 | 7.5 | Release checklist | TODO | | |
 
 ## Current position
-Next task to start: 0.3
+Next task to start: 0.4
 If IN PROGRESS: nothing yet.
 
 ## Decisions (why, who/when)
 - 2026-11-25: Vite pinned to 6, Vitest to 3, `@testing-library/jest-dom` to 6, `@eslint/js` to 9 (newer majors have conflicting peer ranges with the locked toolchain).
+- 0.3: Card `to` makes the whole card one `<Link>` (react-router is already a dependency). Dropdown menu renders in a portal with fixed positioning so table overflow cannot clip it. Switch writes On/Off as text. Pagination hides page numbers on mobile (Previous/Next + summary remain).
+- 0.3: `/dev/ui` is temporarily wired in `App.tsx` (dev only); task 0.5 moves it into the router.
 
 ## Conventions discovered (naming, helpers other sessions must reuse)
 - Path alias `@/` → `src/`. Feature area folders each have an `index.ts`.
+- UI kit: import from `@/components/ui`. Links styled as buttons use `buttonStyles(variant,size)`. Toasts: `useToast()` (provider `ToastProvider`). Dialogs: `Modal` / `Sheet` share `_internal/Overlay`.
+- Tests: use `renderUI` + `expectNoA11yViolations` from `@/test/utils` (page-level axe `region` rule disabled for fragments only).
 
 ## Open questions / wireframe conflicts
 - `docs/wireframes/GradShark_UX_Wireframes_v7.html` is not in the repo, so the text of the master prompt is followed.
 
 ## Fixes
+- 0.1: ESLint config lacked Node globals for `scripts/*.mjs`; added a js/mjs block.
 
 ## Known issues / tech debt
