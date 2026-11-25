@@ -4,7 +4,7 @@
 | Task | Title | Status (TODO / IN PROGRESS / DONE) | Commit | Notes |
 |---|---|---|---|---|
 | 0.1 | Scaffold & tooling | DONE | 3c32b3e | Vite+React+TS, ESLint/Prettier, Vitest+axe, alias @/ |
-| 0.2 | Styles | TODO | | |
+| 0.2 | Styles | DONE | pending | variables/globals/responsive css, docs/contrast.md (all pairs PASS), Inter via fontsource |
 | 0.3 | UI component library | TODO | | |
 | 0.4 | Types, mock db, services | TODO | | |
 | 0.5 | Auth context, guards, router | TODO | | |
@@ -58,7 +58,7 @@
 | 7.5 | Release checklist | TODO | | |
 
 ## Current position
-Next task to start: 0.2
+Next task to start: 0.3
 If IN PROGRESS: nothing yet.
 
 ## Decisions (why, who/when)
