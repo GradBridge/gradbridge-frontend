@@ -3,7 +3,7 @@
 ## Status board
 | Task | Title | Status (TODO / IN PROGRESS / DONE) | Commit | Notes |
 |---|---|---|---|---|
-| 0.1 | Scaffold & tooling | DONE | pending | Vite+React+TS, ESLint/Prettier, Vitest+axe, alias @/ |
+| 0.1 | Scaffold & tooling | DONE | 3c32b3e | Vite+React+TS, ESLint/Prettier, Vitest+axe, alias @/ |
 | 0.2 | Styles | TODO | | |
 | 0.3 | UI component library | TODO | | |
 | 0.4 | Types, mock db, services | TODO | | |
