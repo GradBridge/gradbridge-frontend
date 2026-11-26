@@ -12,7 +12,7 @@
 | 0.7 | Shared patterns | DONE | be66e76 | patterns + states + tests, /dev/ui showcase extended; Phase 0 complete |
 | 1.1 | Home / Browse + search + empty state | DONE | be0fa2a | Home: hero + debounced URL-synced search, field/readiness filters, chips, cards, pagination, empty/error/loading; 10 tests; checked 1280/768/390/320 |
 | 1.2 | Project details | DONE | 80a679a | Details page, 4 CTA states, confirm dialog + Pending banner, privacy 403, 9 tests, checked 1280/768/390 |
-| 1.3 | Open challenges (public) | DONE | pending | Public challenges list+detail, deadline text/Closed badge, student redirect, 7 tests, checked 1280/768/390 |
+| 1.3 | Open challenges (public) | DONE | 543ab27 | Public challenges list+detail, deadline text/Closed badge, student redirect, 7 tests, checked 1280/768/390 |
 | 1.4 | About | TODO | | |
 | 1.5 | Auth: register, login, OTP | TODO | | |
 | 1.6 | Notifications and Profile & Settings | TODO | | |
