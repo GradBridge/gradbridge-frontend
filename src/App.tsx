@@ -1,18 +1,34 @@
-import { lazy, Suspense } from 'react';
-import { BrowserRouter } from 'react-router-dom';
+import { useState } from 'react';
+import { RouterProvider } from 'react-router-dom';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { AuthProvider } from '@/context/AuthContext';
+import { ToastProvider } from '@/components/ui';
+import { isAppError } from '@/types';
+import { createAppRouter } from '@/routes';
 
-const DevUI = lazy(() => import('./dev/DevUI'));
+function makeQueryClient() {
+  return new QueryClient({
+    defaultOptions: {
+      queries: {
+        staleTime: 30_000,
+        refetchOnWindowFocus: false,
+        // retry only dropped connections, never validation / permission errors
+        retry: (count, err) => isAppError(err) && err.code === 'NETWORK' && count < 1,
+      },
+    },
+  });
+}
 
-/** Temporary root: the real router arrives in task 0.5. `/dev/ui` is dev-only. */
 export default function App() {
-  if (import.meta.env.DEV && window.location.pathname === '/dev/ui') {
-    return (
-      <BrowserRouter>
-        <Suspense fallback={null}>
-          <DevUI />
-        </Suspense>
-      </BrowserRouter>
-    );
-  }
-  return null;
+  const [queryClient] = useState(makeQueryClient);
+  const [router] = useState(createAppRouter);
+  return (
+    <QueryClientProvider client={queryClient}>
+      <AuthProvider>
+        <ToastProvider>
+          <RouterProvider router={router} />
+        </ToastProvider>
+      </AuthProvider>
+    </QueryClientProvider>
+  );
 }

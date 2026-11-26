@@ -1,0 +1,151 @@
+import type { ComponentType } from 'react';
+import {
+  createBrowserRouter,
+  createMemoryRouter,
+  Navigate,
+  type RouteObject,
+} from 'react-router-dom';
+import { AppShell, AuthLayout } from '@/layouts';
+import { RedirectIfAuthenticated, RequireAuth, RequireRole } from './guards';
+import { ComingSoon } from './pages/ComingSoon';
+import { NotFound } from './pages/NotFound';
+import { RouteError } from './pages/RouteError';
+import { RootLayout } from './RootLayout';
+import { paths, roleHome } from './paths';
+
+/**
+ * Route table. Every screen starts as <ComingSoon/>. When a task is DONE, add `page: () => import('@/features/...')`
+ * to its entry (the feature folder's index.ts must `export { default }` of the page component).
+ * `handle.title` feeds the breadcrumb and document title.
+ */
+interface Def {
+  path: string;
+  title: string;
+  /** Lazy page module; defaults to the ComingSoon placeholder. */
+  page?: () => Promise<{ default: ComponentType }>;
+}
+
+function toRoute({ path, title, page }: Def): RouteObject {
+  const handle = { title };
+  if (page) return { path, handle, lazy: async () => ({ Component: (await page()).default }) };
+  return { path, handle, element: <ComingSoon title={title} /> };
+}
+
+/** Pages open to everyone (a logged-in user sees them inside their own shell). */
+export const publicDefs: Def[] = [
+  { path: '/', title: 'Browse projects' },
+  { path: '/projects/:id', title: 'Project details' },
+  { path: '/challenges', title: 'Challenges' },
+  { path: '/challenges/:id', title: 'Challenge' },
+  { path: '/about', title: 'About' },
+];
+export const authDefs: Def[] = [
+  { path: '/login', title: 'Log in' },
+  { path: '/register', title: 'Create account' },
+];
+export const sharedDefs: Def[] = [
+  { path: '/notifications', title: 'Notifications' },
+  { path: '/settings', title: 'Profile & settings' },
+];
+export const studentDefs: Def[] = [
+  { path: 'dashboard', title: 'Dashboard' },
+  { path: 'projects/create', title: 'Create a project' },
+  { path: 'projects/join', title: 'Join a team' },
+  { path: 'overview', title: 'Project overview' },
+  { path: 'tasks', title: 'Tasks' },
+  { path: 'team', title: 'Team' },
+  { path: 'progress', title: 'Progress' },
+  { path: 'progress/:tab', title: 'Progress' },
+  { path: 'chat', title: 'Chat' },
+  { path: 'qa', title: 'Q&A' },
+  { path: 'reports/weekly', title: 'Weekly report' },
+  { path: 'reports/final', title: 'Final submission' },
+  { path: 'publish', title: 'Publish your project' },
+  { path: 'privacy', title: 'Privacy settings' },
+  { path: 'opportunities/interest', title: 'Company interest' },
+  { path: 'opportunities/challenges', title: 'Challenges' },
+];
+export const doctorDefs: Def[] = [
+  { path: 'dashboard', title: 'Dashboard' },
+  { path: 'requests', title: 'Supervision requests' },
+  { path: 'projects', title: 'Assigned projects' },
+  { path: 'projects/:teamId', title: 'Team' },
+  { path: 'reports', title: 'Weekly reports' },
+  { path: 'meetings', title: 'Meetings' },
+  { path: 'reviews', title: 'Project reviews' },
+  { path: 'defense', title: 'Defense results' },
+];
+export const companyDefs: Def[] = [
+  { path: 'dashboard', title: 'Dashboard' },
+  { path: 'projects', title: 'Projects' },
+  { path: 'requests', title: 'Requests' },
+  { path: 'challenges', title: 'Challenges' },
+  { path: 'verification', title: 'Verification' },
+  { path: 'job-fairs', title: 'Job fairs' },
+  { path: 'preview/:token', title: 'Project preview' },
+];
+export const adminDefs: Def[] = [
+  { path: 'dashboard', title: 'Dashboard' },
+  { path: 'users', title: 'Users' },
+  { path: 'companies', title: 'Companies' },
+  { path: 'doctors', title: 'Doctors' },
+  { path: 'projects', title: 'Projects' },
+  { path: 'requests', title: 'Requests' },
+  { path: 'events', title: 'Events' },
+  { path: 'reports', title: 'Reports' },
+  { path: 'audit', title: 'Audit' },
+];
+
+const roleBranch = (
+  prefix: string,
+  role: 'student' | 'doctor' | 'company' | 'admin',
+  defs: Def[],
+): RouteObject => ({
+  path: prefix,
+  element: <RequireRole roles={[role]} />,
+  children: [
+    { index: true, element: <Navigate to={roleHome(role)} replace /> },
+    ...defs.map(toRoute),
+  ],
+});
+
+export const routes: RouteObject[] = [
+  {
+    element: <RootLayout />,
+    errorElement: <RouteError />,
+    children: [
+      {
+        element: <AuthLayout />,
+        children: [
+          { element: <RedirectIfAuthenticated to={roleHome} />, children: authDefs.map(toRoute) },
+        ],
+      },
+      {
+        element: <AppShell />,
+        children: [
+          ...publicDefs.map(toRoute),
+          { element: <RequireAuth />, children: sharedDefs.map(toRoute) },
+          roleBranch('/student', 'student', studentDefs),
+          roleBranch('/doctor', 'doctor', doctorDefs),
+          roleBranch('/company', 'company', companyDefs),
+          roleBranch('/admin', 'admin', adminDefs),
+          ...(import.meta.env.DEV
+            ? [
+                {
+                  path: '/dev/ui',
+                  handle: { title: 'UI kit' },
+                  lazy: async () => ({ Component: (await import('@/dev/DevUI')).default }),
+                } satisfies RouteObject,
+              ]
+            : []),
+          { path: '*', handle: { title: 'Not found' }, element: <NotFound /> },
+        ],
+      },
+    ],
+  },
+];
+
+export const createAppRouter = () => createBrowserRouter(routes);
+export const createTestRouter = (initialEntries: string[]) =>
+  createMemoryRouter(routes, { initialEntries });
+export { paths };

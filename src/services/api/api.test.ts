@@ -44,7 +44,10 @@ describe('services/api/README.md', () => {
     const readme = readFileSync(join(dir, 'README.md'), 'utf8');
     const missing: string[] = [];
     for (const f of readdirSync(dir).filter(
-      (x) => x.endsWith('.ts') && !x.includes('test') && !['index.ts', 'client.ts'].includes(x),
+      (x) =>
+        x.endsWith('.ts') &&
+        !x.includes('test') &&
+        !['index.ts', 'client.ts', 'http.ts'].includes(x),
     )) {
       const src = readFileSync(join(dir, f), 'utf8');
       for (const m of src.matchAll(/export function (\w+)\(/g))

@@ -7,7 +7,7 @@
 | 0.2 | Styles | DONE | 2a1973b | variables/globals/responsive css, docs/contrast.md (all pairs PASS), Inter via fontsource |
 | 0.3 | UI component library | DONE | 4ba608c | 26 components + tests, /dev/ui showcase, verified 1280/768/390/320 no overflow, 0 targets <44px |
 | 0.4 | Types, mock db, services | DONE | 1b22463 | types, mock db+seed, 95 api fns, README endpoint table, 76 tests (lifecycle, join code, privacy, auth) |
-| 0.5 | Auth context, guards, router | TODO | | |
+| 0.5 | Auth context, guards, router | DONE | pending | AuthContext (sessionStorage), RequireAuth/RequireRole, all 4.8 routes as ComingSoon, 403/404 pages, ?next=, 9 routing tests |
 | 0.6 | Layouts (the shell) | TODO | | |
 | 0.7 | Shared patterns | TODO | | |
 | 1.1 | Home / Browse + search + empty state | TODO | | |
@@ -58,7 +58,7 @@
 | 7.5 | Release checklist | TODO | | |
 
 ## Current position
-Next task to start: 0.5
+Next task to start: 0.6
 If IN PROGRESS: nothing yet.
 
 ## Decisions (why, who/when)
@@ -71,12 +71,16 @@ If IN PROGRESS: nothing yet.
 - 0.4 Privacy visibility (`mock/ctx.ts canViewProject`): public → everyone; college_only → logged-in students/doctors; companies_after_approval → students, doctors and VERIFIED companies; private → own team, supervisor, admin only. Only `published` projects are ever in public lists.
 - 0.4 A failed defense is still `defended` but the wizard refuses it (INVALID_STATE). A rejected project can be resubmitted through the wizard. Declined supervision needs a reason; the leader can pick another doctor (`requestSupervisor`).
 - 0.4 Contact-request flow: pending → (student leader) student_accepted | student_declined → (admin) approved | declined. Companies only ever see project names; mock views contain no student e-mails (tested).
+- 0.5 Routing: one `AppShell` serves public pages AND role pages (a logged-in student browsing /projects keeps their sidebar; visitors get the visitor sidebar). `AuthLayout` wraps /login and /register. Route table lives in `routes/router.tsx` (arrays of {path,title,page?}); add `page: () => import('@/features/...')` when a task is DONE, and the feature index must `export { default }`.
+- 0.5 Wrong role renders Access denied in place (URL unchanged). `?next=` only accepts same-app paths (`safeNext`). Query defaults: staleTime 30 s, no focus refetch, retry only NETWORK errors once.
+- 0.5 Added `src/dev/DevRoleSwitcher` (DEV + mock only, bottom-left button) to jump between demo accounts until the real Login (1.5) exists. Not shipped in production builds.
 
 ## Conventions discovered (naming, helpers other sessions must reuse)
 - Path alias `@/` → `src/`. Feature area folders each have an `index.ts`.
 - UI kit: import from `@/components/ui`. Links styled as buttons use `buttonStyles(variant,size)`. Toasts: `useToast()` (provider `ToastProvider`). Dialogs: `Modal` / `Sheet` share `_internal/Overlay`.
 - Tests: use `renderUI` + `expectNoA11yViolations` from `@/test/utils` (page-level axe `region` rule disabled for fragments only).
 - Services: UI imports `xxxApi` namespaces from `@/services/api` (e.g. `projectsApi.listProjects`), keys from `@/services/queryKeys` (`qk`), errors are `AppError` with `code` (`isAppError`). Mock helpers for tests: `@/services/mock/testing` (`freshDb`, `as(email)`, `expectCode`).
+- Use `paths` from `@/routes` for every URL, `roleHome(role)` for dashboards, `loginUrl(next)`. Axios instance is `services/api/http.ts`; `call()` is in `client.ts`. `ErrorState` lives in `components/states` (rest of the state components arrive in 0.7).
 
 ## Open questions / wireframe conflicts
 - `docs/wireframes/GradShark_UX_Wireframes_v7.html` is not in the repo, so the text of the master prompt is followed.

@@ -25,7 +25,6 @@ import {
   Table,
   Tabs,
   Textarea,
-  ToastProvider,
   buttonStyles,
   type SortState,
 } from '@/components/ui';
@@ -68,7 +67,7 @@ function Showcase() {
   );
 
   return (
-    <main id="main" className={styles.page}>
+    <div className={styles.page}>
       <h1>GradShark UI kit</h1>
       <p className="caption">Dev-only showcase of every shared component and state.</p>
 
@@ -375,17 +374,10 @@ function Showcase() {
       </Section>
       {/* Shared patterns from task 0.7 are appended below */}
       <div id="patterns" />
-    </main>
+    </div>
   );
 }
 
 export default function DevUI() {
-  return (
-    <ToastProvider>
-      <a className="skip-link" href="#main">
-        Skip to main content
-      </a>
-      <Showcase />
-    </ToastProvider>
-  );
+  return <Showcase />;
 }
