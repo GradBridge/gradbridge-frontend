@@ -5,7 +5,7 @@ import { AuthProvider } from '@/context/AuthContext';
 import { PreferencesProvider } from '@/context/PreferencesContext';
 import { ToastProvider } from '@/components/ui';
 import { isAppError } from '@/types';
-import { createAppRouter } from '@/routes';
+import { createAppRouter, providerFuture } from '@/routes';
 
 function makeQueryClient() {
   return new QueryClient({
@@ -28,7 +28,7 @@ export default function App() {
       <PreferencesProvider>
         <AuthProvider>
           <ToastProvider>
-            <RouterProvider router={router} />
+            <RouterProvider router={router} future={providerFuture} />
           </ToastProvider>
         </AuthProvider>
       </PreferencesProvider>

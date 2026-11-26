@@ -6,7 +6,7 @@ import { PreferencesProvider } from '@/context/PreferencesContext';
 import { ToastProvider } from '@/components/ui';
 import { authApi } from '@/services/api';
 import { freshDb } from '@/services/mock/testing';
-import { createTestRouter } from '@/routes/router';
+import { createTestRouter, providerFuture } from '@/routes/router';
 
 export const DEMO = {
   student: 'student@fci.kfs.edu.eg',
@@ -35,7 +35,7 @@ export async function renderApp(path: string, as?: string) {
       <PreferencesProvider>
         <AuthProvider>
           <ToastProvider>
-            <RouterProvider router={router} />
+            <RouterProvider router={router} future={providerFuture} />
           </ToastProvider>
         </AuthProvider>
       </PreferencesProvider>

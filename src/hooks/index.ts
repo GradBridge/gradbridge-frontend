@@ -5,3 +5,4 @@ export { useToast } from './useToast';
 export { useAuth } from './useAuth';
 export { usePreferences } from './usePreferences';
 export { useUnreadCount } from './useUnreadCount';
+export { useHashScroll } from './useHashScroll';

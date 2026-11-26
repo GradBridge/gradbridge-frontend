@@ -33,7 +33,7 @@ function toRoute({ path, title, page }: Def): RouteObject {
 
 /** Pages open to everyone (a logged-in user sees them inside their own shell). */
 export const publicDefs: Def[] = [
-  { path: '/', title: 'Browse projects' },
+  { path: '/', title: 'Browse projects', page: () => import('@/features/public/Home') },
   { path: '/projects/:id', title: 'Project details' },
   { path: '/challenges', title: 'Challenges' },
   { path: '/challenges/:id', title: 'Challenge' },
@@ -145,7 +145,17 @@ export const routes: RouteObject[] = [
   },
 ];
 
-export const createAppRouter = () => createBrowserRouter(routes);
+/** React Router v7 behaviour, opted into early so upgrading later is a no-op. */
+export const routerFuture = {
+  v7_relativeSplatPath: true,
+  v7_fetcherPersist: true,
+  v7_normalizeFormMethod: true,
+  v7_partialHydration: true,
+  v7_skipActionErrorRevalidation: true,
+} as const;
+export const providerFuture = { v7_startTransition: true } as const;
+
+export const createAppRouter = () => createBrowserRouter(routes, { future: routerFuture });
 export const createTestRouter = (initialEntries: string[]) =>
-  createMemoryRouter(routes, { initialEntries });
+  createMemoryRouter(routes, { initialEntries, future: routerFuture });
 export { paths };

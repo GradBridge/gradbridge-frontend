@@ -10,7 +10,7 @@
 | 0.5 | Auth context, guards, router | DONE | d7cac9c | AuthContext (sessionStorage), RequireAuth/RequireRole, all 4.8 routes as ComingSoon, 403/404 pages, ?next=, 9 routing tests |
 | 0.6 | Layouts (the shell) | DONE | 187fcff | AppShell/PublicShell, AuthLayout, Sidebar (rail + drawer), Topbar (breadcrumb, a11y menu, bell, user menu), Footer, PreferencesContext; 19 layout tests; verified 1280/768/390/320 |
 | 0.7 | Shared patterns | DONE | be66e76 | patterns + states + tests, /dev/ui showcase extended; Phase 0 complete |
-| 1.1 | Home / Browse + search + empty state | TODO | | |
+| 1.1 | Home / Browse + search + empty state | DONE | pending | Home: hero + debounced URL-synced search, field/readiness filters, chips, cards, pagination, empty/error/loading; 10 tests; checked 1280/768/390/320 |
 | 1.2 | Project details | TODO | | |
 | 1.3 | Open challenges (public) | TODO | | |
 | 1.4 | About | TODO | | |
@@ -58,7 +58,7 @@
 | 7.5 | Release checklist | TODO | | |
 
 ## Current position
-Next task to start: 1.1
+Next task to start: 1.2
 If IN PROGRESS: nothing yet.
 
 ## Decisions (why, who/when)
@@ -79,6 +79,8 @@ If IN PROGRESS: nothing yet.
 - 0.6 On navigation the shell moves focus to <main> (tabIndex -1) and closes the drawer. Footer links to /about#privacy and /about#accessibility; task 1.4 must provide those anchors.
 - 0.7 Shared patterns live in `components/patterns` (PageHeader, StatCard, FilterBar, ConfirmDialog, DataList/MasterDetail, StatusBadge, NotificationItem, ErrorBoundary) and `components/states` (LoadingState, ErrorState, AccessDeniedState, PendingState, QueryState; Empty = ui `EmptyState`). Import from `@/components/patterns` / `@/components/states`.
 - 0.7 `ConfirmDialog` throws in dev/test if `confirmLabel` is generic (OK, Yes, Confirm …), keeps the dialog open and shows the error if the action fails, and focuses Cancel first when destructive. `QueryState` is the standard way for a page to render loading → error(Try again) → empty → data.
+- 1.1 Home filters live in the URL (`q`, `field`, `readiness`, `page`); the search box is local state debounced 300 ms into the URL with `replace`. Query key includes the viewer id so results change when the role changes. Card image is a deterministic SVG placeholder (`components/project/ProjectImage`); `ProjectCard` is shared (company shortlist can reuse it).
+- Router: opted into the React Router v7 future flags (`routerFuture`, `providerFuture`) to silence warnings; tests get a 5 s async timeout because the first lazy route import is slow.
 
 ## Conventions discovered (naming, helpers other sessions must reuse)
 - Path alias `@/` → `src/`. Feature area folders each have an `index.ts`.
@@ -88,6 +90,7 @@ If IN PROGRESS: nothing yet.
 - Use `paths` from `@/routes` for every URL, `roleHome(role)` for dashboards, `loginUrl(next)`. Axios instance is `services/api/http.ts`; `call()` is in `client.ts`. `ErrorState` lives in `components/states` (rest of the state components arrive in 0.7).
 - Test helpers: `renderApp(path, demoEmail?)` and `setViewport(width)` in `@/test/renderApp` render the real router with all providers. Page components should render their own <h1> (the shell does not).
 - Every status shown to users goes through `<StatusBadge kind value/>` (labels in `STATUS`); never print raw enum values. Page <h1> comes from `PageHeader`.
+- To wire a finished page: add `page: () => import('@/features/<role>/<Area>')` to its def in `routes/router.tsx`; the area `index.ts` is `export { default } from './Page'`.
 
 ## Open questions / wireframe conflicts
 - `docs/wireframes/GradShark_UX_Wireframes_v7.html` is not in the repo, so the text of the master prompt is followed.

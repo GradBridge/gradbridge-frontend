@@ -15,7 +15,7 @@ import { Topbar } from './Topbar';
 export function AppShell() {
   const [drawer, setDrawer] = useState(false);
   const isMobile = useMediaQuery('(max-width: 599px)');
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
   const main = useRef<HTMLElement>(null);
   const first = useRef(true);
 
@@ -26,8 +26,11 @@ export function AppShell() {
       first.current = false;
       return;
     }
+    // a #hash target (e.g. /about#contact) is handled by the page itself
+    if (hash) return;
     main.current?.focus({ preventScroll: true });
     window.scrollTo?.(0, 0);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pathname]);
   useEffect(() => {
     if (!isMobile) setDrawer(false);
