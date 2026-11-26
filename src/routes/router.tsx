@@ -34,7 +34,11 @@ function toRoute({ path, title, page }: Def): RouteObject {
 /** Pages open to everyone (a logged-in user sees them inside their own shell). */
 export const publicDefs: Def[] = [
   { path: '/', title: 'Browse projects', page: () => import('@/features/public/Home') },
-  { path: '/projects/:id', title: 'Project details' },
+  {
+    path: '/projects/:id',
+    title: 'Project details',
+    page: () => import('@/features/public/ProjectDetails'),
+  },
   { path: '/challenges', title: 'Challenges' },
   { path: '/challenges/:id', title: 'Challenge' },
   { path: '/about', title: 'About' },
