@@ -10,7 +10,7 @@
 | 0.5 | Auth context, guards, router | DONE | d7cac9c | AuthContext (sessionStorage), RequireAuth/RequireRole, all 4.8 routes as ComingSoon, 403/404 pages, ?next=, 9 routing tests |
 | 0.6 | Layouts (the shell) | DONE | 187fcff | AppShell/PublicShell, AuthLayout, Sidebar (rail + drawer), Topbar (breadcrumb, a11y menu, bell, user menu), Footer, PreferencesContext; 19 layout tests; verified 1280/768/390/320 |
 | 0.7 | Shared patterns | DONE | be66e76 | patterns + states + tests, /dev/ui showcase extended; Phase 0 complete |
-| 1.1 | Home / Browse + search + empty state | DONE | pending | Home: hero + debounced URL-synced search, field/readiness filters, chips, cards, pagination, empty/error/loading; 10 tests; checked 1280/768/390/320 |
+| 1.1 | Home / Browse + search + empty state | DONE | be0fa2a | Home: hero + debounced URL-synced search, field/readiness filters, chips, cards, pagination, empty/error/loading; 10 tests; checked 1280/768/390/320 |
 | 1.2 | Project details | TODO | | |
 | 1.3 | Open challenges (public) | TODO | | |
 | 1.4 | About | TODO | | |
