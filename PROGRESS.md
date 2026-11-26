@@ -13,7 +13,7 @@
 | 1.1 | Home / Browse + search + empty state | DONE | be0fa2a | Home: hero + debounced URL-synced search, field/readiness filters, chips, cards, pagination, empty/error/loading; 10 tests; checked 1280/768/390/320 |
 | 1.2 | Project details | DONE | 80a679a | Details page, 4 CTA states, confirm dialog + Pending banner, privacy 403, 9 tests, checked 1280/768/390 |
 | 1.3 | Open challenges (public) | DONE | 543ab27 | Public challenges list+detail, deadline text/Closed badge, student redirect, 7 tests, checked 1280/768/390 |
-| 1.4 | About | TODO | | |
+| 1.4 | About | DONE | pending | About: what/how (3 steps)/contact/privacy/accessibility, anchors scroll+focus, 3 tests, checked 1280/768/390 |
 | 1.5 | Auth: register, login, OTP | TODO | | |
 | 1.6 | Notifications and Profile & Settings | TODO | | |
 | 2.1 | Student dashboard | TODO | | |
@@ -58,7 +58,7 @@
 | 7.5 | Release checklist | TODO | | |
 
 ## Current position
-Next task to start: 1.4
+Next task to start: 1.5
 If IN PROGRESS: nothing.
 
 ## Decisions (why, who/when)
@@ -84,6 +84,7 @@ If IN PROGRESS: nothing.
 - 1.2 Interest CTA is one component (`ProjectDetails/components/InterestCta`): visitor → login link with next; unverified company → disabled button + explanation + link to /company/verification; verified company → ConfirmDialog (non-destructive, 'Send interest request', optional message) then a Pending banner built from the real request status; student/doctor/admin → nothing. At ≤1023px it becomes a compact sticky bar at the end of the content flow.
 - 1.2 Project access errors: FORBIDDEN → AccessDeniedState (visitor gets a Log in link with next, others a Browse link); NOT_FOUND → EmptyState; anything else → ErrorState with retry.
 - 1.3 `/challenges` and `/challenges/:id` share one page (MasterDetail). Desktop auto-selects the first open challenge without changing the URL; mobile shows the list, then the detail with Back. Pending/closed ids reached by URL show 'This challenge is not open'. Logged-in students are redirected to `/student/opportunities/challenges`.
+- 1.4 About provides the anchors `#contact`, `#privacy`, `#accessibility` (footer and sidebar Help link to them); `useHashScroll` scrolls and focuses the target, and `AppShell` skips its own focus-main when a hash is present. Copy was written from the task text (the wireframe file is not in the repo).
 
 ## Conventions discovered (naming, helpers other sessions must reuse)
 - Path alias `@/` → `src/`. Feature area folders each have an `index.ts`.
