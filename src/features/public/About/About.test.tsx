@@ -22,6 +22,9 @@ describe('About', () => {
       screen.getByRole('heading', { level: 3, name: /Companies show interest/ }),
     ).toBeInTheDocument();
     const contact = document.getElementById('contact')!;
+    expect(
+      screen.getAllByRole('link', { name: 'projects@fci.kfs.edu.eg' }).length,
+    ).toBeGreaterThanOrEqual(2);
     expect(within(contact).getByRole('link', { name: 'projects@fci.kfs.edu.eg' })).toHaveAttribute(
       'href',
       'mailto:projects@fci.kfs.edu.eg',

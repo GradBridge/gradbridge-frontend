@@ -103,8 +103,11 @@ export default function About() {
         <p>
           GradShark works with a keyboard and a screen reader, and you can make text larger or
           switch on high contrast from the accessibility button at the top of every page. If
-          something is hard to use, tell us at{' '}
-          <a href={`mailto:${COLLEGE_EMAIL}`}>{COLLEGE_EMAIL}</a> and we will fix it.
+          something is hard to use, tell us and we will fix it.
+        </p>
+        <p className={styles.mail}>
+          <Mail size={20} aria-hidden="true" />
+          <a href={`mailto:${COLLEGE_EMAIL}`}>{COLLEGE_EMAIL}</a>
         </p>
       </section>
     </div>
