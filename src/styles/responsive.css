@@ -20,6 +20,14 @@
 .shell-sidebar {
   grid-area: sidebar;
 }
+.shell-sidebar-inner {
+  position: sticky;
+  inset-block-start: 0;
+  height: 100vh;
+}
+.shell-main:focus {
+  outline: none;
+}
 .shell-topbar {
   grid-area: topbar;
 }

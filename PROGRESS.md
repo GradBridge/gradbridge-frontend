@@ -8,7 +8,7 @@
 | 0.3 | UI component library | DONE | 4ba608c | 26 components + tests, /dev/ui showcase, verified 1280/768/390/320 no overflow, 0 targets <44px |
 | 0.4 | Types, mock db, services | DONE | 1b22463 | types, mock db+seed, 95 api fns, README endpoint table, 76 tests (lifecycle, join code, privacy, auth) |
 | 0.5 | Auth context, guards, router | DONE | d7cac9c | AuthContext (sessionStorage), RequireAuth/RequireRole, all 4.8 routes as ComingSoon, 403/404 pages, ?next=, 9 routing tests |
-| 0.6 | Layouts (the shell) | TODO | | |
+| 0.6 | Layouts (the shell) | DONE | pending | AppShell/PublicShell, AuthLayout, Sidebar (rail + drawer), Topbar (breadcrumb, a11y menu, bell, user menu), Footer, PreferencesContext; 19 layout tests; verified 1280/768/390/320 |
 | 0.7 | Shared patterns | TODO | | |
 | 1.1 | Home / Browse + search + empty state | TODO | | |
 | 1.2 | Project details | TODO | | |
@@ -58,7 +58,7 @@
 | 7.5 | Release checklist | TODO | | |
 
 ## Current position
-Next task to start: 0.6
+Next task to start: 0.7
 If IN PROGRESS: nothing yet.
 
 ## Decisions (why, who/when)
@@ -74,6 +74,9 @@ If IN PROGRESS: nothing yet.
 - 0.5 Routing: one `AppShell` serves public pages AND role pages (a logged-in student browsing /projects keeps their sidebar; visitors get the visitor sidebar). `AuthLayout` wraps /login and /register. Route table lives in `routes/router.tsx` (arrays of {path,title,page?}); add `page: () => import('@/features/...')` when a task is DONE, and the feature index must `export { default }`.
 - 0.5 Wrong role renders Access denied in place (URL unchanged). `?next=` only accepts same-app paths (`safeNext`). Query defaults: staleTime 30 s, no focus refetch, retry only NETWORK errors once.
 - 0.5 Added `src/dev/DevRoleSwitcher` (DEV + mock only, bottom-left button) to jump between demo accounts until the real Login (1.5) exists. Not shipped in production builds.
+- 0.6 Single `AppShell` (aliased `PublicShell`) for visitors and every role; sidebar content comes from `layouts/sidebarConfig.ts` (section 4.9, labels verbatim). Profile → `/settings#profile`, Settings → `/settings`, Help → `/about#contact`; items sharing a path are told apart by hash (`isItemActive`).
+- 0.6 Accessibility menu is a Modal (focus trap) opened from the top bar; it is available to visitors too. Preferences live in `PreferencesContext` (localStorage `gradshark.prefs`) and set `data-text` / `data-contrast` on <html>. Task 1.6 must also save them to the account via `usersApi.updatePreferences` without changing this context.
+- 0.6 On navigation the shell moves focus to <main> (tabIndex -1) and closes the drawer. Footer links to /about#privacy and /about#accessibility; task 1.4 must provide those anchors.
 
 ## Conventions discovered (naming, helpers other sessions must reuse)
 - Path alias `@/` → `src/`. Feature area folders each have an `index.ts`.
@@ -81,6 +84,7 @@ If IN PROGRESS: nothing yet.
 - Tests: use `renderUI` + `expectNoA11yViolations` from `@/test/utils` (page-level axe `region` rule disabled for fragments only).
 - Services: UI imports `xxxApi` namespaces from `@/services/api` (e.g. `projectsApi.listProjects`), keys from `@/services/queryKeys` (`qk`), errors are `AppError` with `code` (`isAppError`). Mock helpers for tests: `@/services/mock/testing` (`freshDb`, `as(email)`, `expectCode`).
 - Use `paths` from `@/routes` for every URL, `roleHome(role)` for dashboards, `loginUrl(next)`. Axios instance is `services/api/http.ts`; `call()` is in `client.ts`. `ErrorState` lives in `components/states` (rest of the state components arrive in 0.7).
+- Test helpers: `renderApp(path, demoEmail?)` and `setViewport(width)` in `@/test/renderApp` render the real router with all providers. Page components should render their own <h1> (the shell does not).
 
 ## Open questions / wireframe conflicts
 - `docs/wireframes/GradShark_UX_Wireframes_v7.html` is not in the repo, so the text of the master prompt is followed.

@@ -1,41 +1,10 @@
-import { render, screen, waitFor } from '@testing-library/react';
-import { RouterProvider } from 'react-router-dom';
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { screen, waitFor } from '@testing-library/react';
 import { configureAxe } from 'vitest-axe';
-import { AuthProvider } from '@/context/AuthContext';
-import { ToastProvider } from '@/components/ui';
-import { authApi } from '@/services/api';
-import { freshDb } from '@/services/mock/testing';
-import type { SessionUser } from '@/types';
-import { createTestRouter } from './router';
+import { renderApp } from '@/test/renderApp';
 import { loginUrl, roleHome, safeNext } from './paths';
 
 const axe = configureAxe({ rules: { region: { enabled: false } } });
-
-async function sessionFor(email: string): Promise<SessionUser> {
-  await authApi.requestOtp(email);
-  return authApi.verifyOtp(email, '123456');
-}
-
-async function renderAt(path: string, as?: string) {
-  sessionStorage.clear();
-  freshDb();
-  if (as) {
-    const u = await sessionFor(as);
-    sessionStorage.setItem('gradshark.user', JSON.stringify(u));
-  }
-  const router = createTestRouter([path]);
-  const utils = render(
-    <QueryClientProvider client={new QueryClient()}>
-      <AuthProvider>
-        <ToastProvider>
-          <RouterProvider router={router} />
-        </ToastProvider>
-      </AuthProvider>
-    </QueryClientProvider>,
-  );
-  return { router, ...utils };
-}
+const renderAt = renderApp;
 
 describe('guards', () => {
   it('redirects a logged-out visitor from a protected route to /login?next=', async () => {

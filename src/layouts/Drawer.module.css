@@ -1,0 +1,32 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-drawer);
+  background: var(--overlay);
+}
+.panel {
+  position: relative;
+  width: min(300px, 86vw);
+  height: 100%;
+  background: var(--surface);
+  box-shadow: var(--shadow-2);
+  outline: none;
+}
+.close {
+  position: absolute;
+  inset-block-start: var(--sp-2);
+  inset-inline-end: var(--sp-2);
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--target);
+  height: var(--target);
+  background: transparent;
+  border: 0;
+  border-radius: var(--r-sm);
+  color: var(--ink-2);
+}
+.close:hover {
+  background: var(--line-2);
+}
