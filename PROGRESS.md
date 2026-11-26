@@ -11,7 +11,7 @@
 | 0.6 | Layouts (the shell) | DONE | 187fcff | AppShell/PublicShell, AuthLayout, Sidebar (rail + drawer), Topbar (breadcrumb, a11y menu, bell, user menu), Footer, PreferencesContext; 19 layout tests; verified 1280/768/390/320 |
 | 0.7 | Shared patterns | DONE | be66e76 | patterns + states + tests, /dev/ui showcase extended; Phase 0 complete |
 | 1.1 | Home / Browse + search + empty state | DONE | be0fa2a | Home: hero + debounced URL-synced search, field/readiness filters, chips, cards, pagination, empty/error/loading; 10 tests; checked 1280/768/390/320 |
-| 1.2 | Project details | IN PROGRESS | - | Page + InterestCta + route written, typecheck/lint pass. REMAINING: tests (4 CTA states, privacy 403, no contact details, axe), browser check at 1280/768/390, then commit |
+| 1.2 | Project details | DONE | pending | Details page, 4 CTA states, confirm dialog + Pending banner, privacy 403, 9 tests, checked 1280/768/390 |
 | 1.3 | Open challenges (public) | TODO | | |
 | 1.4 | About | TODO | | |
 | 1.5 | Auth: register, login, OTP | TODO | | |
@@ -58,8 +58,8 @@
 | 7.5 | Release checklist | TODO | | |
 
 ## Current position
-Next task to start: 1.2
-If IN PROGRESS: 1.2 Project details. DONE so far: `features/public/ProjectDetails` (page, sections, accordions, InterestCta with 4 states + confirm dialog) wired into the router. REMAINING: ProjectDetails.test.tsx (verified/unverified/visitor/student CTA, college_only 403 for visitor, no student e-mails, axe), check at 1280/768/390, commit.
+Next task to start: 1.3
+If IN PROGRESS: nothing.
 
 ## Decisions (why, who/when)
 - 2026-11-25: Vite pinned to 6, Vitest to 3, `@testing-library/jest-dom` to 6, `@eslint/js` to 9 (newer majors have conflicting peer ranges with the locked toolchain).
@@ -81,6 +81,8 @@ If IN PROGRESS: 1.2 Project details. DONE so far: `features/public/ProjectDetail
 - 0.7 `ConfirmDialog` throws in dev/test if `confirmLabel` is generic (OK, Yes, Confirm …), keeps the dialog open and shows the error if the action fails, and focuses Cancel first when destructive. `QueryState` is the standard way for a page to render loading → error(Try again) → empty → data.
 - 1.1 Home filters live in the URL (`q`, `field`, `readiness`, `page`); the search box is local state debounced 300 ms into the URL with `replace`. Query key includes the viewer id so results change when the role changes. Card image is a deterministic SVG placeholder (`components/project/ProjectImage`); `ProjectCard` is shared (company shortlist can reuse it).
 - Router: opted into the React Router v7 future flags (`routerFuture`, `providerFuture`) to silence warnings; tests get a 5 s async timeout because the first lazy route import is slow.
+- 1.2 Interest CTA is one component (`ProjectDetails/components/InterestCta`): visitor → login link with next; unverified company → disabled button + explanation + link to /company/verification; verified company → ConfirmDialog (non-destructive, 'Send interest request', optional message) then a Pending banner built from the real request status; student/doctor/admin → nothing. At ≤1023px it becomes a compact sticky bar at the end of the content flow.
+- 1.2 Project access errors: FORBIDDEN → AccessDeniedState (visitor gets a Log in link with next, others a Browse link); NOT_FOUND → EmptyState; anything else → ErrorState with retry.
 
 ## Conventions discovered (naming, helpers other sessions must reuse)
 - Path alias `@/` → `src/`. Feature area folders each have an `index.ts`.

@@ -130,6 +130,21 @@
   .cta {
     inset-block: auto 0;
     z-index: 5;
+    margin-inline: calc(-1 * var(--sp-1));
+  }
+  /* compact bar: the explanation is repeated in the confirm dialog */
+  .ctaTitle {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+  }
+  .ctaText {
+    display: none;
+  }
+  .ctaCard {
+    box-shadow: var(--shadow-2);
   }
 }
 @media (max-width: 599px) {
