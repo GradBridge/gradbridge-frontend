@@ -39,8 +39,12 @@ export const publicDefs: Def[] = [
     title: 'Project details',
     page: () => import('@/features/public/ProjectDetails'),
   },
-  { path: '/challenges', title: 'Challenges' },
-  { path: '/challenges/:id', title: 'Challenge' },
+  { path: '/challenges', title: 'Challenges', page: () => import('@/features/public/Challenges') },
+  {
+    path: '/challenges/:id',
+    title: 'Challenge',
+    page: () => import('@/features/public/Challenges'),
+  },
   { path: '/about', title: 'About' },
 ];
 export const authDefs: Def[] = [

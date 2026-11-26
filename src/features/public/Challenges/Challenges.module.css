@@ -1,0 +1,28 @@
+.detail {
+  gap: var(--sp-4);
+}
+.detailHead {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+.company {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2);
+  color: var(--ink-2);
+  font-weight: 600;
+}
+.desc {
+  max-width: 70ch;
+  margin-block: var(--sp-4);
+  font-size: calc(var(--fs-base) + 1px);
+}
+.deadline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2);
+  margin-block-end: var(--sp-4);
+}

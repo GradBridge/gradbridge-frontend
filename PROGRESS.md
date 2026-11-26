@@ -12,7 +12,7 @@
 | 0.7 | Shared patterns | DONE | be66e76 | patterns + states + tests, /dev/ui showcase extended; Phase 0 complete |
 | 1.1 | Home / Browse + search + empty state | DONE | be0fa2a | Home: hero + debounced URL-synced search, field/readiness filters, chips, cards, pagination, empty/error/loading; 10 tests; checked 1280/768/390/320 |
 | 1.2 | Project details | DONE | 80a679a | Details page, 4 CTA states, confirm dialog + Pending banner, privacy 403, 9 tests, checked 1280/768/390 |
-| 1.3 | Open challenges (public) | TODO | | |
+| 1.3 | Open challenges (public) | DONE | pending | Public challenges list+detail, deadline text/Closed badge, student redirect, 7 tests, checked 1280/768/390 |
 | 1.4 | About | TODO | | |
 | 1.5 | Auth: register, login, OTP | TODO | | |
 | 1.6 | Notifications and Profile & Settings | TODO | | |
@@ -58,7 +58,7 @@
 | 7.5 | Release checklist | TODO | | |
 
 ## Current position
-Next task to start: 1.3
+Next task to start: 1.4
 If IN PROGRESS: nothing.
 
 ## Decisions (why, who/when)
@@ -83,6 +83,7 @@ If IN PROGRESS: nothing.
 - Router: opted into the React Router v7 future flags (`routerFuture`, `providerFuture`) to silence warnings; tests get a 5 s async timeout because the first lazy route import is slow.
 - 1.2 Interest CTA is one component (`ProjectDetails/components/InterestCta`): visitor → login link with next; unverified company → disabled button + explanation + link to /company/verification; verified company → ConfirmDialog (non-destructive, 'Send interest request', optional message) then a Pending banner built from the real request status; student/doctor/admin → nothing. At ≤1023px it becomes a compact sticky bar at the end of the content flow.
 - 1.2 Project access errors: FORBIDDEN → AccessDeniedState (visitor gets a Log in link with next, others a Browse link); NOT_FOUND → EmptyState; anything else → ErrorState with retry.
+- 1.3 `/challenges` and `/challenges/:id` share one page (MasterDetail). Desktop auto-selects the first open challenge without changing the URL; mobile shows the list, then the detail with Back. Pending/closed ids reached by URL show 'This challenge is not open'. Logged-in students are redirected to `/student/opportunities/challenges`.
 
 ## Conventions discovered (naming, helpers other sessions must reuse)
 - Path alias `@/` → `src/`. Feature area folders each have an `index.ts`.
