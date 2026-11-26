@@ -14,7 +14,7 @@
 | 1.2 | Project details | DONE | 80a679a | Details page, 4 CTA states, confirm dialog + Pending banner, privacy 403, 9 tests, checked 1280/768/390 |
 | 1.3 | Open challenges (public) | DONE | 543ab27 | Public challenges list+detail, deadline text/Closed badge, student redirect, 7 tests, checked 1280/768/390 |
 | 1.4 | About | DONE | 0f656f5 | About: what/how (3 steps)/contact/privacy/accessibility, anchors scroll+focus, 3 tests, checked 1280/768/390 |
-| 1.5 | Auth: register, login, OTP | DONE | pending | Login + Register + OTP (zod/RHF), demo accounts, next= handling, 22 tests, checked 1280/390/320, full browser flow |
+| 1.5 | Auth: register, login, OTP | DONE | 813a006 | Login + Register + OTP (zod/RHF), demo accounts, next= handling, 22 tests, checked 1280/390/320, full browser flow |
 | 1.6 | Notifications and Profile & Settings | TODO | | |
 | 2.1 | Student dashboard | TODO | | |
 | 2.2 | Create project and Join team | TODO | | |
