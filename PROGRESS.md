@@ -13,7 +13,7 @@
 | 1.1 | Home / Browse + search + empty state | DONE | be0fa2a | Home: hero + debounced URL-synced search, field/readiness filters, chips, cards, pagination, empty/error/loading; 10 tests; checked 1280/768/390/320 |
 | 1.2 | Project details | DONE | 80a679a | Details page, 4 CTA states, confirm dialog + Pending banner, privacy 403, 9 tests, checked 1280/768/390 |
 | 1.3 | Open challenges (public) | DONE | 543ab27 | Public challenges list+detail, deadline text/Closed badge, student redirect, 7 tests, checked 1280/768/390 |
-| 1.4 | About | DONE | pending | About: what/how (3 steps)/contact/privacy/accessibility, anchors scroll+focus, 3 tests, checked 1280/768/390 |
+| 1.4 | About | DONE | 0f656f5 | About: what/how (3 steps)/contact/privacy/accessibility, anchors scroll+focus, 3 tests, checked 1280/768/390 |
 | 1.5 | Auth: register, login, OTP | TODO | | |
 | 1.6 | Notifications and Profile & Settings | TODO | | |
 | 2.1 | Student dashboard | TODO | | |
