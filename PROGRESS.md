@@ -98,5 +98,6 @@ If IN PROGRESS: nothing yet.
 
 ## Fixes
 - 0.1: ESLint config lacked Node globals for `scripts/*.mjs`; added a js/mjs block.
+- 1.1: commit be0fa2a landed with a stale App boot test; fixed in the following commit. Use `scripts/check.sh` before every commit.
 
 ## Known issues / tech debt
