@@ -9,7 +9,7 @@
 | 0.4 | Types, mock db, services | DONE | 1b22463 | types, mock db+seed, 95 api fns, README endpoint table, 76 tests (lifecycle, join code, privacy, auth) |
 | 0.5 | Auth context, guards, router | DONE | d7cac9c | AuthContext (sessionStorage), RequireAuth/RequireRole, all 4.8 routes as ComingSoon, 403/404 pages, ?next=, 9 routing tests |
 | 0.6 | Layouts (the shell) | DONE | 187fcff | AppShell/PublicShell, AuthLayout, Sidebar (rail + drawer), Topbar (breadcrumb, a11y menu, bell, user menu), Footer, PreferencesContext; 19 layout tests; verified 1280/768/390/320 |
-| 0.7 | Shared patterns | DONE | pending | patterns + states + tests, /dev/ui showcase extended; Phase 0 complete |
+| 0.7 | Shared patterns | DONE | be66e76 | patterns + states + tests, /dev/ui showcase extended; Phase 0 complete |
 | 1.1 | Home / Browse + search + empty state | TODO | | |
 | 1.2 | Project details | TODO | | |
 | 1.3 | Open challenges (public) | TODO | | |
