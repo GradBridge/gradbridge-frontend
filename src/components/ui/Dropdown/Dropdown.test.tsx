@@ -7,10 +7,13 @@ describe('Dropdown', () => {
   it('opens with the keyboard, moves with arrows, selects, and Esc returns focus', async () => {
     const onRemove = vi.fn();
     const { container } = renderUI(
-      <Dropdown label="Actions for Nour" items={[
-        { id: 'leader', label: 'Make leader', onSelect: () => {} },
-        { id: 'remove', label: 'Remove', onSelect: onRemove, danger: true },
-      ]} />,
+      <Dropdown
+        label="Actions for Nour"
+        items={[
+          { id: 'leader', label: 'Make leader', onSelect: () => {} },
+          { id: 'remove', label: 'Remove', onSelect: onRemove, danger: true },
+        ]}
+      />,
     );
     const trigger = screen.getByRole('button', { name: 'Actions for Nour' });
     trigger.focus();

@@ -13,7 +13,9 @@
   line-height: 1.25;
   text-decoration: none;
   text-align: center;
-  transition: background-color 0.15s, border-color 0.15s;
+  transition:
+    background-color 0.15s,
+    border-color 0.15s;
 }
 .lg {
   min-height: 52px;

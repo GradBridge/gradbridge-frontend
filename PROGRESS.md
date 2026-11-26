@@ -6,7 +6,7 @@
 | 0.1 | Scaffold & tooling | DONE | 3c32b3e | Vite+React+TS, ESLint/Prettier, Vitest+axe, alias @/ |
 | 0.2 | Styles | DONE | 2a1973b | variables/globals/responsive css, docs/contrast.md (all pairs PASS), Inter via fontsource |
 | 0.3 | UI component library | DONE | 4ba608c | 26 components + tests, /dev/ui showcase, verified 1280/768/390/320 no overflow, 0 targets <44px |
-| 0.4 | Types, mock db, services | TODO | | |
+| 0.4 | Types, mock db, services | DONE | pending | types, mock db+seed, 95 api fns, README endpoint table, 76 tests (lifecycle, join code, privacy, auth) |
 | 0.5 | Auth context, guards, router | TODO | | |
 | 0.6 | Layouts (the shell) | TODO | | |
 | 0.7 | Shared patterns | TODO | | |
@@ -58,21 +58,29 @@
 | 7.5 | Release checklist | TODO | | |
 
 ## Current position
-Next task to start: 0.4
+Next task to start: 0.5
 If IN PROGRESS: nothing yet.
 
 ## Decisions (why, who/when)
 - 2026-11-25: Vite pinned to 6, Vitest to 3, `@testing-library/jest-dom` to 6, `@eslint/js` to 9 (newer majors have conflicting peer ranges with the locked toolchain).
 - 0.3: Card `to` makes the whole card one `<Link>` (react-router is already a dependency). Dropdown menu renders in a portal with fixed positioning so table overflow cannot clip it. Switch writes On/Off as text. Pagination hides page numbers on mobile (Previous/Next + summary remain).
 - 0.3: `/dev/ui` is temporarily wired in `App.tsx` (dev only); task 0.5 moves it into the router.
+- 0.4 Seed: the 8 published projects (6 named + StudyBuddy Planner college_only + Hospital Bed Tracker private) belong to graduated teams `team-g1..g8` (2025/26). Team 04's own in-progress project is also called CareConnect AI so the student journey can start from `in_progress`; once it is published there will be two projects with that name.
+- 0.4 Seed: Team 04 has 18 tasks (spec said 12–16) because phase percentages 60/20/40 need 5 tasks in Design, Implementation and Documentation. 8 done, 1 overdue; participation Nour 37 / Omar 25 / Youssef 23 / Mariam 15.
+- 0.4 Health rule (`utils/progress.ts`): late = any open overdue task or >25 pts behind plan; at risk = >10 pts behind or an open todo due within 3 days; else on track. Team 04 therefore shows Late.
+- 0.4 Privacy visibility (`mock/ctx.ts canViewProject`): public → everyone; college_only → logged-in students/doctors; companies_after_approval → students, doctors and VERIFIED companies; private → own team, supervisor, admin only. Only `published` projects are ever in public lists.
+- 0.4 A failed defense is still `defended` but the wizard refuses it (INVALID_STATE). A rejected project can be resubmitted through the wizard. Declined supervision needs a reason; the leader can pick another doctor (`requestSupervisor`).
+- 0.4 Contact-request flow: pending → (student leader) student_accepted | student_declined → (admin) approved | declined. Companies only ever see project names; mock views contain no student e-mails (tested).
 
 ## Conventions discovered (naming, helpers other sessions must reuse)
 - Path alias `@/` → `src/`. Feature area folders each have an `index.ts`.
 - UI kit: import from `@/components/ui`. Links styled as buttons use `buttonStyles(variant,size)`. Toasts: `useToast()` (provider `ToastProvider`). Dialogs: `Modal` / `Sheet` share `_internal/Overlay`.
 - Tests: use `renderUI` + `expectNoA11yViolations` from `@/test/utils` (page-level axe `region` rule disabled for fragments only).
+- Services: UI imports `xxxApi` namespaces from `@/services/api` (e.g. `projectsApi.listProjects`), keys from `@/services/queryKeys` (`qk`), errors are `AppError` with `code` (`isAppError`). Mock helpers for tests: `@/services/mock/testing` (`freshDb`, `as(email)`, `expectCode`).
 
 ## Open questions / wireframe conflicts
 - `docs/wireframes/GradShark_UX_Wireframes_v7.html` is not in the repo, so the text of the master prompt is followed.
+- Seeded contact requests are on projects of graduated teams, so student@ (Team 04) sees none under Opportunities until Team 04 publishes and a company shows interest. Revisit in 2.11 if the demo needs data earlier.
 
 ## Fixes
 - 0.1: ESLint config lacked Node globals for `scripts/*.mjs`; added a js/mjs block.

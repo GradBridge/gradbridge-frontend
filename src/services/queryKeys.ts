@@ -1,0 +1,56 @@
+import type { ProjectQuery } from '@/types';
+
+/** One place for every TanStack Query key, so invalidation is predictable. */
+export const qk = {
+  session: ['session'] as const,
+  projects: {
+    all: ['projects'] as const,
+    list: (q: ProjectQuery) => ['projects', 'list', q] as const,
+    detail: (id: string) => ['projects', 'detail', id] as const,
+    record: (id: string) => ['projects', 'record', id] as const,
+    draft: (id: string) => ['projects', 'draft', id] as const,
+    defense: (id: string) => ['projects', 'defense', id] as const,
+  },
+  workspace: ['workspace'] as const,
+  supervisors: ['supervisors'] as const,
+  team: (id: string) => ['teams', id] as const,
+  tasks: (teamId: string) => ['teams', teamId, 'tasks'] as const,
+  weeklyReports: (teamId: string) => ['teams', teamId, 'weekly-reports'] as const,
+  participation: (teamId: string) => ['teams', teamId, 'participation'] as const,
+  chat: (teamId: string) => ['teams', teamId, 'chat'] as const,
+  questions: (teamId: string) => ['teams', teamId, 'questions'] as const,
+  summary: (teamId: string) => ['teams', teamId, 'summary'] as const,
+  doctor: {
+    requests: ['doctor', 'requests'] as const,
+    teams: ['doctor', 'teams'] as const,
+    reports: ['doctor', 'reports'] as const,
+    reviews: ['doctor', 'reviews'] as const,
+    defense: ['doctor', 'defense'] as const,
+  },
+  meetings: (teamId?: string) => ['meetings', teamId ?? 'all'] as const,
+  contactRequests: ['contact-requests'] as const,
+  saved: ['company', 'saved'] as const,
+  verification: ['company', 'verification'] as const,
+  challenges: {
+    public: ['challenges', 'public'] as const,
+    detail: (id: string) => ['challenges', 'detail', id] as const,
+    mine: ['challenges', 'mine'] as const,
+    proposals: (id: string) => ['challenges', id, 'proposals'] as const,
+    myProposals: ['challenges', 'my-proposals'] as const,
+  },
+  events: {
+    all: ['events'] as const,
+    detail: (id: string) => ['events', id] as const,
+    qr: (t: string) => ['qr', t] as const,
+  },
+  notifications: { all: ['notifications'] as const, unread: ['notifications', 'unread'] as const },
+  profile: ['me', 'profile'] as const,
+  preferences: ['me', 'preferences'] as const,
+  admin: {
+    users: (q: object) => ['admin', 'users', q] as const,
+    companies: (status?: string) => ['admin', 'companies', status ?? 'all'] as const,
+    projects: ['admin', 'projects'] as const,
+    audit: ['admin', 'audit'] as const,
+  },
+  stats: ['stats'] as const,
+};

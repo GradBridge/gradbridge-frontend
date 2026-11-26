@@ -17,10 +17,7 @@ export const Radio = forwardRef<HTMLInputElement, RadioProps>(function Radio(
   const auto = useId();
   const rid = id ?? `rd-${auto}`;
   return (
-    <label
-      htmlFor={rid}
-      className={cn(styles.label, variant === 'card' && styles.card, className)}
-    >
+    <label htmlFor={rid} className={cn(styles.label, variant === 'card' && styles.card, className)}>
       <input
         ref={ref}
         id={rid}
@@ -51,7 +48,14 @@ export interface RadioGroupProps {
 }
 
 /** fieldset + legend wrapper so a set of radios has one accessible name. */
-export function RadioGroup({ legend, hint, error, required, children, className }: RadioGroupProps) {
+export function RadioGroup({
+  legend,
+  hint,
+  error,
+  required,
+  children,
+  className,
+}: RadioGroupProps) {
   const auto = useId();
   return (
     <fieldset

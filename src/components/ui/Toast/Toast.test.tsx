@@ -5,7 +5,11 @@ import { useToast } from '@/hooks/useToast';
 
 function Demo() {
   const toast = useToast();
-  return <button type="button" onClick={() => toast.success('Saved', 'Preferences updated')}>Save</button>;
+  return (
+    <button type="button" onClick={() => toast.success('Saved', 'Preferences updated')}>
+      Save
+    </button>
+  );
 }
 
 describe('Toast', () => {

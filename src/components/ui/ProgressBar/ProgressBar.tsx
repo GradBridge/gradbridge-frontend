@@ -14,7 +14,13 @@ export interface ProgressBarProps {
 }
 
 /** The value is always written as text beside the bar. */
-export function ProgressBar({ value, label, tone = 'default', valueText, className }: ProgressBarProps) {
+export function ProgressBar({
+  value,
+  label,
+  tone = 'default',
+  valueText,
+  className,
+}: ProgressBarProps) {
   const v = Math.max(0, Math.min(100, Math.round(value)));
   return (
     <div className={cn(styles.row, className)}>

@@ -10,7 +10,12 @@ function Demo() {
   return (
     <>
       <Button onClick={() => setOpen(true)}>Open</Button>
-      <Modal open={open} onClose={() => setOpen(false)} title="Remove member" footer={<Button variant="danger">Remove</Button>}>
+      <Modal
+        open={open}
+        onClose={() => setOpen(false)}
+        title="Remove member"
+        footer={<Button variant="danger">Remove</Button>}
+      >
         <p>Are you sure?</p>
         <input aria-label="Reason" />
       </Modal>

@@ -5,7 +5,12 @@ import { cn } from '@/utils/cn';
 import { ToastContext, type ToastApi, type ToastInput, type ToastTone } from './ToastContext';
 import styles from './Toast.module.css';
 
-const ICONS = { info: Info, success: CheckCircle2, warning: AlertTriangle, error: XCircle } as const;
+const ICONS = {
+  info: Info,
+  success: CheckCircle2,
+  warning: AlertTriangle,
+  error: XCircle,
+} as const;
 
 interface Item extends ToastInput {
   id: string;
@@ -43,7 +48,13 @@ export function ToastProvider({ children }: { children: ReactNode }) {
     <ToastContext.Provider value={api}>
       {children}
       {createPortal(
-        <div className={styles.region} aria-live="polite" aria-atomic="false" role="region" aria-label="Notifications">
+        <div
+          className={styles.region}
+          aria-live="polite"
+          aria-atomic="false"
+          role="region"
+          aria-label="Notifications"
+        >
           {items.map((t) => {
             const Icon = ICONS[t.tone];
             return (

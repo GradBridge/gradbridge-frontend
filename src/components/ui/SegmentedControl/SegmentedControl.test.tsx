@@ -12,7 +12,9 @@ const options = [
 describe('SegmentedControl', () => {
   it('changes with arrow keys and has no violations', async () => {
     const onChange = vi.fn();
-    const { container } = renderUI(<SegmentedControl options={options} label="Filter reviews" onChange={onChange} />);
+    const { container } = renderUI(
+      <SegmentedControl options={options} label="Filter reviews" onChange={onChange} />,
+    );
     screen.getByLabelText('Pending').focus();
     await userEvent.keyboard('{ArrowRight}');
     expect(onChange).toHaveBeenCalledWith('approved');

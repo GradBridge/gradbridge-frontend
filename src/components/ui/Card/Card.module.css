@@ -10,7 +10,9 @@
   text-decoration: none;
 }
 .clickable {
-  transition: border-color 0.15s, box-shadow 0.15s;
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
 }
 .clickable:hover {
   border-color: var(--cta);

@@ -20,7 +20,10 @@ describe('Tabs', () => {
     expect(screen.getByRole('tab', { name: 'Timeline' })).toHaveFocus();
     expect(screen.getByText('Timeline panel')).toBeVisible();
     await userEvent.keyboard('{End}');
-    expect(screen.getByRole('tab', { name: 'Participation' })).toHaveAttribute('aria-selected', 'true');
+    expect(screen.getByRole('tab', { name: 'Participation' })).toHaveAttribute(
+      'aria-selected',
+      'true',
+    );
     await expectNoA11yViolations(container);
   });
   it('supports controlled mode', async () => {

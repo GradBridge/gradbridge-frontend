@@ -24,7 +24,11 @@ describe('Button', () => {
     const { rerender } = renderUI(<Button onClick={onClick}>Go</Button>);
     await userEvent.click(screen.getByRole('button', { name: 'Go' }));
     expect(onClick).toHaveBeenCalledTimes(1);
-    rerender(<Button loading onClick={onClick}>Go</Button>);
+    rerender(
+      <Button loading onClick={onClick}>
+        Go
+      </Button>,
+    );
     expect(screen.getByRole('button')).toBeDisabled();
     expect(screen.getByRole('button')).toHaveAttribute('aria-busy', 'true');
   });

@@ -8,8 +8,12 @@ describe('Alert', () => {
     const onDismiss = vi.fn();
     const { container } = renderUI(
       <div>
-        <Alert tone="error" title="Could not save" onDismiss={onDismiss}>Your changes were not saved.</Alert>
-        <Alert tone="info" title="Heads up">Info text</Alert>
+        <Alert tone="error" title="Could not save" onDismiss={onDismiss}>
+          Your changes were not saved.
+        </Alert>
+        <Alert tone="info" title="Heads up">
+          Info text
+        </Alert>
       </div>,
     );
     expect(screen.getByRole('alert')).toHaveTextContent('Could not save');

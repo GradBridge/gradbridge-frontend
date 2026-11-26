@@ -5,7 +5,12 @@ import styles from './Alert.module.css';
 
 export type AlertTone = 'info' | 'success' | 'warning' | 'error';
 
-const ICONS = { info: Info, success: CheckCircle2, warning: AlertTriangle, error: XCircle } as const;
+const ICONS = {
+  info: Info,
+  success: CheckCircle2,
+  warning: AlertTriangle,
+  error: XCircle,
+} as const;
 
 export interface AlertProps {
   tone?: AlertTone;
@@ -17,7 +22,14 @@ export interface AlertProps {
   className?: string;
 }
 
-export function Alert({ tone = 'info', title, children, onDismiss, action, className }: AlertProps) {
+export function Alert({
+  tone = 'info',
+  title,
+  children,
+  onDismiss,
+  action,
+  className,
+}: AlertProps) {
   const Icon = ICONS[tone];
   return (
     <div

@@ -13,7 +13,15 @@ export interface SwitchProps {
 }
 
 /** role="switch". State is also written as text ("On"/"Off"), never colour alone. */
-export function Switch({ label, description, checked, onChange, disabled, className, id }: SwitchProps) {
+export function Switch({
+  label,
+  description,
+  checked,
+  onChange,
+  disabled,
+  className,
+  id,
+}: SwitchProps) {
   const auto = useId();
   const sid = id ?? `sw-${auto}`;
   return (

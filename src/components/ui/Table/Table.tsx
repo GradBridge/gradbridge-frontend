@@ -68,7 +68,12 @@ export function Table<T>({
                   ? 'none'
                   : undefined;
               return (
-                <th key={c.key} scope="col" aria-sort={ariaSort} className={styles[c.align ?? 'start']}>
+                <th
+                  key={c.key}
+                  scope="col"
+                  aria-sort={ariaSort}
+                  className={styles[c.align ?? 'start']}
+                >
                   {c.sortable && onSortChange ? (
                     <button
                       type="button"
