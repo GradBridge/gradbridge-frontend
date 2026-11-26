@@ -14,7 +14,7 @@
 | 1.2 | Project details | DONE | 80a679a | Details page, 4 CTA states, confirm dialog + Pending banner, privacy 403, 9 tests, checked 1280/768/390 |
 | 1.3 | Open challenges (public) | DONE | 543ab27 | Public challenges list+detail, deadline text/Closed badge, student redirect, 7 tests, checked 1280/768/390 |
 | 1.4 | About | DONE | 0f656f5 | About: what/how (3 steps)/contact/privacy/accessibility, anchors scroll+focus, 3 tests, checked 1280/768/390 |
-| 1.5 | Auth: register, login, OTP | TODO | | |
+| 1.5 | Auth: register, login, OTP | DONE | pending | Login + Register + OTP (zod/RHF), demo accounts, next= handling, 22 tests, checked 1280/390/320, full browser flow |
 | 1.6 | Notifications and Profile & Settings | TODO | | |
 | 2.1 | Student dashboard | TODO | | |
 | 2.2 | Create project and Join team | TODO | | |
@@ -58,7 +58,7 @@
 | 7.5 | Release checklist | TODO | | |
 
 ## Current position
-Next task to start: 1.5
+Next task to start: 1.6
 If IN PROGRESS: nothing.
 
 ## Decisions (why, who/when)
@@ -85,6 +85,8 @@ If IN PROGRESS: nothing.
 - 1.2 Project access errors: FORBIDDEN → AccessDeniedState (visitor gets a Log in link with next, others a Browse link); NOT_FOUND → EmptyState; anything else → ErrorState with retry.
 - 1.3 `/challenges` and `/challenges/:id` share one page (MasterDetail). Desktop auto-selects the first open challenge without changing the URL; mobile shows the list, then the detail with Back. Pending/closed ids reached by URL show 'This challenge is not open'. Logged-in students are redirected to `/student/opportunities/challenges`.
 - 1.4 About provides the anchors `#contact`, `#privacy`, `#accessibility` (footer and sidebar Help link to them); `useHashScroll` scrolls and focuses the target, and `AppShell` skips its own focus-main when a hash is present. Copy was written from the task text (the wireframe file is not in the repo).
+- 1.5 Auth is passwordless: email → 6-digit code (demo code 123456, shown in an info Alert in mock mode). The role is never sent by the client; it comes from the account. Doctors/admins have no register option (note on both pages). Register: students need @fci.kfs.edu.eg + department; companies give company name, registration number, website and a work email (used as the account email) and start Unverified.
+- 1.5 OTP step: input is numeric/one-time-code, strips non-digits, supports paste, 30 s resend cooldown, attempts text from the server, lock after 5 wrong codes. Errors are shown inline (linked with aria-describedby) AND announced through an sr-only role=alert. Going back keeps the typed email. `RedirectIfAuthenticated` now honours a safe `?next=`.
 
 ## Conventions discovered (naming, helpers other sessions must reuse)
 - Path alias `@/` → `src/`. Feature area folders each have an `index.ts`.

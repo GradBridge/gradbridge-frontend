@@ -1,7 +1,7 @@
 import { Navigate, Outlet, useLocation } from 'react-router-dom';
 import { useAuth } from '@/hooks/useAuth';
 import type { Role } from '@/types';
-import { loginUrl } from './paths';
+import { loginUrl, safeNext } from './paths';
 import { AccessDenied } from './pages/AccessDenied';
 
 /** Logged-out visitors go to /login?next=<where they wanted to go>. */
@@ -25,6 +25,10 @@ export function RequireRole({ roles }: { roles: Array<Exclude<Role, 'visitor'>> 
 /** Login/Register: already logged-in users are sent to their own home. */
 export function RedirectIfAuthenticated({ to }: { to: (role: Role) => string }) {
   const { user } = useAuth();
-  if (user) return <Navigate to={to(user.role)} replace />;
+  const { search } = useLocation();
+  if (user)
+    return (
+      <Navigate to={safeNext(new URLSearchParams(search).get('next')) ?? to(user.role)} replace />
+    );
   return <Outlet />;
 }

@@ -48,8 +48,8 @@ export const publicDefs: Def[] = [
   { path: '/about', title: 'About', page: () => import('@/features/public/About') },
 ];
 export const authDefs: Def[] = [
-  { path: '/login', title: 'Log in' },
-  { path: '/register', title: 'Create account' },
+  { path: '/login', title: 'Log in', page: () => import('@/features/auth/Login') },
+  { path: '/register', title: 'Create account', page: () => import('@/features/auth/Register') },
 ];
 export const sharedDefs: Def[] = [
   { path: '/notifications', title: 'Notifications' },

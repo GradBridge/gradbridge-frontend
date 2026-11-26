@@ -1,0 +1,28 @@
+.wrap {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+  width: 100%;
+  max-width: 480px;
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+  padding: var(--sp-6);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  box-shadow: var(--shadow-1);
+}
+.title {
+  font-size: var(--fs-h2);
+}
+.desc {
+  color: var(--ink-2);
+}
+@media (max-width: 599px) {
+  .card {
+    padding: var(--sp-4);
+  }
+}
