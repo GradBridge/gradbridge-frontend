@@ -52,8 +52,16 @@ export const authDefs: Def[] = [
   { path: '/register', title: 'Create account', page: () => import('@/features/auth/Register') },
 ];
 export const sharedDefs: Def[] = [
-  { path: '/notifications', title: 'Notifications' },
-  { path: '/settings', title: 'Profile & settings' },
+  {
+    path: '/notifications',
+    title: 'Notifications',
+    page: () => import('@/features/shared/Notifications'),
+  },
+  {
+    path: '/settings',
+    title: 'Profile & settings',
+    page: () => import('@/features/shared/Settings'),
+  },
 ];
 export const studentDefs: Def[] = [
   { path: 'dashboard', title: 'Dashboard' },

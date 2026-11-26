@@ -62,7 +62,7 @@ describe('guards', () => {
 
   it('public pages are open to visitors', async () => {
     await renderAt('/about');
-    expect(await screen.findByRole('heading', { level: 1, name: 'About' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { level: 1, name: 'About GradShark' })).toBeInTheDocument();
   });
 });
 

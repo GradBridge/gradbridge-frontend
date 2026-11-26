@@ -54,4 +54,10 @@
   .item {
     flex-wrap: wrap;
   }
+  .text {
+    flex-basis: calc(100% - 52px);
+  }
+  .item > button {
+    margin-inline-start: 48px;
+  }
 }

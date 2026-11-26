@@ -15,7 +15,7 @@
 | 1.3 | Open challenges (public) | DONE | 543ab27 | Public challenges list+detail, deadline text/Closed badge, student redirect, 7 tests, checked 1280/768/390 |
 | 1.4 | About | DONE | 0f656f5 | About: what/how (3 steps)/contact/privacy/accessibility, anchors scroll+focus, 3 tests, checked 1280/768/390 |
 | 1.5 | Auth: register, login, OTP | DONE | 813a006 | Login + Register + OTP (zod/RHF), demo accounts, next= handling, 22 tests, checked 1280/390/320, full browser flow |
-| 1.6 | Notifications and Profile & Settings | TODO | | |
+| 1.6 | Notifications and Profile & Settings | DONE | pending | Notifications (filters, mark read/all, bell sync) + Profile & Settings (profile, language, display, notifications, #profile anchor), 18 tests, checked 1280/768/390/320 |
 | 2.1 | Student dashboard | TODO | | |
 | 2.2 | Create project and Join team | TODO | | |
 | 2.3 | Team: members and join requests | TODO | | |
@@ -58,8 +58,8 @@
 | 7.5 | Release checklist | TODO | | |
 
 ## Current position
-Next task to start: 1.6
-If IN PROGRESS: nothing.
+Next task to start: 2.1 (not started: assignment ends after Phase 1)
+If IN PROGRESS: nothing. Phases 0 and 1 are DONE; Phase 2 has not been started.
 
 ## Decisions (why, who/when)
 - 2026-11-25: Vite pinned to 6, Vitest to 3, `@testing-library/jest-dom` to 6, `@eslint/js` to 9 (newer majors have conflicting peer ranges with the locked toolchain).
@@ -87,6 +87,7 @@ If IN PROGRESS: nothing.
 - 1.4 About provides the anchors `#contact`, `#privacy`, `#accessibility` (footer and sidebar Help link to them); `useHashScroll` scrolls and focuses the target, and `AppShell` skips its own focus-main when a hash is present. Copy was written from the task text (the wireframe file is not in the repo).
 - 1.5 Auth is passwordless: email → 6-digit code (demo code 123456, shown in an info Alert in mock mode). The role is never sent by the client; it comes from the account. Doctors/admins have no register option (note on both pages). Register: students need @fci.kfs.edu.eg + department; companies give company name, registration number, website and a work email (used as the account email) and start Unverified.
 - 1.5 OTP step: input is numeric/one-time-code, strips non-digits, supports paste, 30 s resend cooldown, attempts text from the server, lock after 5 wrong codes. Errors are shown inline (linked with aria-describedby) AND announced through an sr-only role=alert. Going back keeps the typed email. `RedirectIfAuthenticated` now honours a safe `?next=`.
+- 1.6 Notifications: filter by All/Unread and type, mark one read/unread, mark all read (disabled when nothing is unread), following a notification link marks it read. Bell and sidebar badge share one query (`useUnreadCount`), invalidated with the list. Settings: profile (name, department; email and account type read-only; company name shown for companies), language (Arabic disabled, coming soon), display (applies immediately via PreferencesContext, also saved to the account on Save), notification switches. `#profile` scrolls and focuses the profile card.
 
 ## Conventions discovered (naming, helpers other sessions must reuse)
 - Path alias `@/` → `src/`. Feature area folders each have an `index.ts`.
@@ -97,6 +98,7 @@ If IN PROGRESS: nothing.
 - Test helpers: `renderApp(path, demoEmail?)` and `setViewport(width)` in `@/test/renderApp` render the real router with all providers. Page components should render their own <h1> (the shell does not).
 - Every status shown to users goes through `<StatusBadge kind value/>` (labels in `STATUS`); never print raw enum values. Page <h1> comes from `PageHeader`.
 - To wire a finished page: add `page: () => import('@/features/<role>/<Area>')` to its def in `routes/router.tsx`; the area `index.ts` is `export { default } from './Page'`.
+- `renderApp(path, email, prepare)` accepts a `prepare` callback that runs after login and before render (use it to change seed data or switch on `?fail=1`). The bell and the sidebar both expose 'Notifications, N unread', so tests use `findAllByRole`.
 
 ## Open questions / wireframe conflicts
 - `docs/wireframes/GradShark_UX_Wireframes_v7.html` is not in the repo, so the text of the master prompt is followed.
@@ -107,3 +109,6 @@ If IN PROGRESS: nothing.
 - 1.1: commit be0fa2a landed with a stale App boot test; fixed in the following commit. Use `scripts/check.sh` before every commit.
 
 ## Known issues / tech debt
+- Phase 0/1 pages still show `ComingSoon` for every Phase 2–5 route (by design). The dev role switcher (`src/dev`) and `/dev/ui` exist only in DEV builds. Wireframe file `docs/wireframes/GradShark_UX_Wireframes_v7.html` is not in the repo, so copy and layout follow the task text; compare once it is added.
+- Home tests print React `act(...)` warnings (debounce state updates); harmless, can be silenced with fake timers later.
+

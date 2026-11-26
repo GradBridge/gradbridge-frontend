@@ -18,7 +18,7 @@ export const DEMO = {
 } as const;
 
 /** Renders the real router at `path`, logged in as a demo account (or as a visitor). */
-export async function renderApp(path: string, as?: string) {
+export async function renderApp(path: string, as?: string, prepare?: () => void) {
   sessionStorage.clear();
   localStorage.clear();
   freshDb();
@@ -27,6 +27,7 @@ export async function renderApp(path: string, as?: string) {
     const u = await authApi.verifyOtp(as, '123456');
     sessionStorage.setItem('gradshark.user', JSON.stringify(u));
   }
+  prepare?.(); // e.g. change seed data for one test
   const router = createTestRouter([path]);
   const utils = render(
     <QueryClientProvider
