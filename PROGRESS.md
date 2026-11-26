@@ -15,7 +15,7 @@
 | 1.3 | Open challenges (public) | DONE | 543ab27 | Public challenges list+detail, deadline text/Closed badge, student redirect, 7 tests, checked 1280/768/390 |
 | 1.4 | About | DONE | 0f656f5 | About: what/how (3 steps)/contact/privacy/accessibility, anchors scroll+focus, 3 tests, checked 1280/768/390 |
 | 1.5 | Auth: register, login, OTP | DONE | 813a006 | Login + Register + OTP (zod/RHF), demo accounts, next= handling, 22 tests, checked 1280/390/320, full browser flow |
-| 1.6 | Notifications and Profile & Settings | DONE | pending | Notifications (filters, mark read/all, bell sync) + Profile & Settings (profile, language, display, notifications, #profile anchor), 18 tests, checked 1280/768/390/320 |
+| 1.6 | Notifications and Profile & Settings | DONE | 266cd54 | Notifications (filters, mark read/all, bell sync) + Profile & Settings (profile, language, display, notifications, #profile anchor), 18 tests, checked 1280/768/390/320 |
 | 2.1 | Student dashboard | TODO | | |
 | 2.2 | Create project and Join team | TODO | | |
 | 2.3 | Team: members and join requests | TODO | | |
