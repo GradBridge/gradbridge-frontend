@@ -29,6 +29,19 @@ import {
   type SortState,
 } from '@/components/ui';
 import { useToast } from '@/hooks/useToast';
+import {
+  ConfirmDialog,
+  DataList,
+  FilterBar,
+  MasterDetail,
+  NotificationItem,
+  PageHeader,
+  STATUS,
+  StatCard,
+  StatusBadge,
+  type StatusKind,
+} from '@/components/patterns';
+import { AccessDeniedState, ErrorState, LoadingState, PendingState } from '@/components/states';
 import styles from './DevUI.module.css';
 
 function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
@@ -59,6 +72,9 @@ function Showcase() {
   const [seg, setSeg] = useState('pending');
   const [page, setPage] = useState(1);
   const [step, setStep] = useState(1);
+  const [confirm, setConfirm] = useState(false);
+  const [sel, setSel] = useState<string | null>(null);
+  const [q, setQ] = useState('');
   const [sort, setSort] = useState<SortState>({ key: 'team', direction: 'asc' });
   const sorted = [...ROWS].sort(
     (a, b) =>
@@ -372,8 +388,159 @@ function Showcase() {
           />
         </div>
       </Section>
-      {/* Shared patterns from task 0.7 are appended below */}
-      <div id="patterns" />
+      <Section id="patterns" title="Shared patterns (task 0.7)">
+        <div className={styles.full}>
+          <PageHeader
+            title="Page header"
+            description="One h1, a one-line description and the single primary action."
+            action={<Button variant="primary">Primary action</Button>}
+            meta={<StatusBadge kind="health" value="at_risk" />}
+          />
+        </div>
+        <div
+          className={styles.full}
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
+            gap: 16,
+          }}
+        >
+          <StatCard
+            label="Open tasks"
+            value={7}
+            helper="2 are overdue"
+            tone="danger"
+            to="#patterns"
+          />
+          <StatCard label="Overall progress" value="44%" helper="8 of 18 tasks done" />
+          <StatCard label="Reports sent" value={3} tone="success" />
+        </div>
+        <div className={styles.full}>
+          <FilterBar
+            search={{
+              value: q,
+              onChange: setQ,
+              label: 'Search projects',
+              placeholder: 'Search by problem or technology',
+            }}
+            chips={q ? [{ id: 'q', label: `Search: ${q}`, onRemove: () => setQ('') }] : []}
+            onReset={() => setQ('')}
+            resultCount="8 projects"
+          >
+            <SegmentedControl
+              label="Field"
+              options={[
+                { value: 'all', label: 'All' },
+                { value: 'AI', label: 'AI' },
+                { value: 'IoT', label: 'IoT' },
+              ]}
+            />
+          </FilterBar>
+        </div>
+        <div className={styles.full}>
+          <MasterDetail
+            hasSelection={!!sel}
+            onBack={() => setSel(null)}
+            list={
+              <DataList
+                label="Teams"
+                selectedId={sel}
+                onSelect={setSel}
+                items={[
+                  {
+                    id: 't4',
+                    title: 'Team 04',
+                    subtitle: 'CareConnect AI',
+                    meta: <StatusBadge kind="health" value="late" />,
+                  },
+                  {
+                    id: 't1',
+                    title: 'Team 01',
+                    subtitle: 'Library Seat Finder',
+                    meta: <StatusBadge kind="health" value="on_track" />,
+                  },
+                ]}
+              />
+            }
+            detail={
+              <Card header={`Details of ${sel}`}>Progress, tasks and reports for this team.</Card>
+            }
+          />
+        </div>
+        <div className={styles.full}>
+          <Button variant="danger" onClick={() => setConfirm(true)}>
+            Withdraw project…
+          </Button>
+          <ConfirmDialog
+            open={confirm}
+            onClose={() => setConfirm(false)}
+            onConfirm={() => undefined}
+            title="Withdraw project"
+            description="The project disappears from public pages. You can contact the college to restore it."
+            confirmLabel="Withdraw project"
+          />
+        </div>
+        <div className={styles.full}>
+          <ul
+            style={{
+              margin: 0,
+              padding: 0,
+              listStyle: 'none',
+              border: '1px solid var(--line)',
+              borderRadius: 12,
+              overflow: 'hidden',
+            }}
+          >
+            <NotificationItem
+              onToggleRead={() => {}}
+              notification={{
+                id: 'n1',
+                userId: 'u',
+                type: 'report',
+                title: 'Dr. Dalia read your weekly report',
+                body: 'Week of last Sunday.',
+                link: '#patterns',
+                read: false,
+                createdAt: new Date(Date.now() - 3600000).toISOString(),
+              }}
+            />
+            <NotificationItem
+              onToggleRead={() => {}}
+              notification={{
+                id: 'n2',
+                userId: 'u',
+                type: 'event',
+                title: 'Defense Week starts on Thursday',
+                body: 'Check the schedule.',
+                link: '#patterns',
+                read: true,
+                createdAt: new Date(Date.now() - 86400000 * 3).toISOString(),
+              }}
+            />
+          </ul>
+        </div>
+        <div className={styles.full}>
+          {(Object.keys(STATUS) as StatusKind[]).map((k) => (
+            <div key={k} className={styles.row} style={{ alignItems: 'center' }}>
+              <code style={{ minWidth: 110 }}>{k}</code>
+              {Object.keys(STATUS[k]).map((v) => (
+                <StatusBadge key={v} kind={k} value={v as never} />
+              ))}
+            </div>
+          ))}
+        </div>
+        <div className={styles.full}>
+          <LoadingState variant="list" />
+          <ErrorState
+            message="We could not load your tasks. Nothing was changed."
+            onRetry={() => {}}
+          />
+          <AccessDeniedState headingLevel={2} />
+          <PendingState title="Waiting for the college">
+            The team accepted your request. The college will contact them for you.
+          </PendingState>
+        </div>
+      </Section>
     </div>
   );
 }

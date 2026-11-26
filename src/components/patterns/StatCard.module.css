@@ -1,0 +1,37 @@
+.card {
+  min-height: 120px;
+}
+.top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--sp-2);
+}
+.label {
+  color: var(--ink-2);
+  font-weight: 600;
+}
+.icon {
+  display: inline-flex;
+  color: var(--cta);
+}
+.value {
+  margin-block: var(--sp-2) var(--sp-1);
+  font-size: var(--fs-h1);
+  font-weight: 700;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+.helper {
+  color: var(--ink-2);
+  font-size: max(var(--fs-sm), var(--fs-min));
+}
+.warning .value {
+  color: var(--warn);
+}
+.danger .value {
+  color: var(--bad);
+}
+.success .value {
+  color: var(--ok);
+}

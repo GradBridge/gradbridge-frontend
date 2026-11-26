@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
+import { ErrorBoundary } from '@/components/patterns/ErrorBoundary';
 import { useMediaQuery } from '@/hooks/useMediaQuery';
 import { S } from '@/utils/strings';
 import { Drawer } from './Drawer';
@@ -45,7 +46,9 @@ export function AppShell() {
       <Topbar onOpenMenu={() => setDrawer(true)} menuOpen={drawer} />
       <main id="main" ref={main} tabIndex={-1} className="shell-main">
         <div className="container">
-          <Outlet />
+          <ErrorBoundary resetKey={pathname}>
+            <Outlet />
+          </ErrorBoundary>
         </div>
       </main>
       <Footer />

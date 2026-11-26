@@ -9,7 +9,7 @@
 | 0.4 | Types, mock db, services | DONE | 1b22463 | types, mock db+seed, 95 api fns, README endpoint table, 76 tests (lifecycle, join code, privacy, auth) |
 | 0.5 | Auth context, guards, router | DONE | d7cac9c | AuthContext (sessionStorage), RequireAuth/RequireRole, all 4.8 routes as ComingSoon, 403/404 pages, ?next=, 9 routing tests |
 | 0.6 | Layouts (the shell) | DONE | 187fcff | AppShell/PublicShell, AuthLayout, Sidebar (rail + drawer), Topbar (breadcrumb, a11y menu, bell, user menu), Footer, PreferencesContext; 19 layout tests; verified 1280/768/390/320 |
-| 0.7 | Shared patterns | TODO | | |
+| 0.7 | Shared patterns | DONE | pending | patterns + states + tests, /dev/ui showcase extended; Phase 0 complete |
 | 1.1 | Home / Browse + search + empty state | TODO | | |
 | 1.2 | Project details | TODO | | |
 | 1.3 | Open challenges (public) | TODO | | |
@@ -58,7 +58,7 @@
 | 7.5 | Release checklist | TODO | | |
 
 ## Current position
-Next task to start: 0.7
+Next task to start: 1.1
 If IN PROGRESS: nothing yet.
 
 ## Decisions (why, who/when)
@@ -77,6 +77,8 @@ If IN PROGRESS: nothing yet.
 - 0.6 Single `AppShell` (aliased `PublicShell`) for visitors and every role; sidebar content comes from `layouts/sidebarConfig.ts` (section 4.9, labels verbatim). Profile → `/settings#profile`, Settings → `/settings`, Help → `/about#contact`; items sharing a path are told apart by hash (`isItemActive`).
 - 0.6 Accessibility menu is a Modal (focus trap) opened from the top bar; it is available to visitors too. Preferences live in `PreferencesContext` (localStorage `gradshark.prefs`) and set `data-text` / `data-contrast` on <html>. Task 1.6 must also save them to the account via `usersApi.updatePreferences` without changing this context.
 - 0.6 On navigation the shell moves focus to <main> (tabIndex -1) and closes the drawer. Footer links to /about#privacy and /about#accessibility; task 1.4 must provide those anchors.
+- 0.7 Shared patterns live in `components/patterns` (PageHeader, StatCard, FilterBar, ConfirmDialog, DataList/MasterDetail, StatusBadge, NotificationItem, ErrorBoundary) and `components/states` (LoadingState, ErrorState, AccessDeniedState, PendingState, QueryState; Empty = ui `EmptyState`). Import from `@/components/patterns` / `@/components/states`.
+- 0.7 `ConfirmDialog` throws in dev/test if `confirmLabel` is generic (OK, Yes, Confirm …), keeps the dialog open and shows the error if the action fails, and focuses Cancel first when destructive. `QueryState` is the standard way for a page to render loading → error(Try again) → empty → data.
 
 ## Conventions discovered (naming, helpers other sessions must reuse)
 - Path alias `@/` → `src/`. Feature area folders each have an `index.ts`.
@@ -85,6 +87,7 @@ If IN PROGRESS: nothing yet.
 - Services: UI imports `xxxApi` namespaces from `@/services/api` (e.g. `projectsApi.listProjects`), keys from `@/services/queryKeys` (`qk`), errors are `AppError` with `code` (`isAppError`). Mock helpers for tests: `@/services/mock/testing` (`freshDb`, `as(email)`, `expectCode`).
 - Use `paths` from `@/routes` for every URL, `roleHome(role)` for dashboards, `loginUrl(next)`. Axios instance is `services/api/http.ts`; `call()` is in `client.ts`. `ErrorState` lives in `components/states` (rest of the state components arrive in 0.7).
 - Test helpers: `renderApp(path, demoEmail?)` and `setViewport(width)` in `@/test/renderApp` render the real router with all providers. Page components should render their own <h1> (the shell does not).
+- Every status shown to users goes through `<StatusBadge kind value/>` (labels in `STATUS`); never print raw enum values. Page <h1> comes from `PageHeader`.
 
 ## Open questions / wireframe conflicts
 - `docs/wireframes/GradShark_UX_Wireframes_v7.html` is not in the repo, so the text of the master prompt is followed.
