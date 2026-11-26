@@ -6,7 +6,7 @@
 | 0.1 | Scaffold & tooling | DONE | 3c32b3e | Vite+React+TS, ESLint/Prettier, Vitest+axe, alias @/ |
 | 0.2 | Styles | DONE | 2a1973b | variables/globals/responsive css, docs/contrast.md (all pairs PASS), Inter via fontsource |
 | 0.3 | UI component library | DONE | 4ba608c | 26 components + tests, /dev/ui showcase, verified 1280/768/390/320 no overflow, 0 targets <44px |
-| 0.4 | Types, mock db, services | DONE | pending | types, mock db+seed, 95 api fns, README endpoint table, 76 tests (lifecycle, join code, privacy, auth) |
+| 0.4 | Types, mock db, services | DONE | 1b22463 | types, mock db+seed, 95 api fns, README endpoint table, 76 tests (lifecycle, join code, privacy, auth) |
 | 0.5 | Auth context, guards, router | TODO | | |
 | 0.6 | Layouts (the shell) | TODO | | |
 | 0.7 | Shared patterns | TODO | | |
