@@ -39,14 +39,14 @@
 | 4.4 | Challenges and proposals | DONE (build passes, tests not run) | - | Code + tests written; typecheck/lint/test/build NOT run (no npm access). My challenges table, New challenge sheet (RHF+Zod), proposals list; verified only. |
 | 4.5 | Verification status | DONE (build passes, tests not run) | - | Code + tests written; typecheck/lint/test/build NOT run (no npm access). Status page, what the college checks, resubmit form for unverified/rejected. |
 | 4.6 | Job fairs and QR preview | DONE (build passes, tests not run) | - | Code + tests written; typecheck/lint/test/build NOT run (no npm access). Slot booking, QrPreview (/company/preview/:token), Scan QR helper embedded on Job fairs page (no separate route). Company routes wired in router.tsx. |
-| 5.1 | College dashboard | TODO | | |
-| 5.2 | Users | TODO | | |
-| 5.3 | Company verification | TODO | | |
-| 5.4 | Doctor accounts and Audit | TODO | | |
-| 5.5 | Projects | TODO | | |
-| 5.6 | Requests: contact requests and challenge reviews | TODO | | |
-| 5.7 | Events | TODO | | |
-| 5.8 | Reports | TODO | | |
+| 5.1 | College dashboard | DONE (build passes, tests not run) | - | Four metric cards (pending/published/rejected/contact requests) + 4 review queues + next event; counts read from getStats and asserted equal to mock db; 4 tests. Not eyeballed at 1280/768/390 (no browser in sandbox); layout uses auto-fit grids and wrapping rows. See Known issues: layouts.test admin-shell banner assertion |
+| 5.2 | Users | DONE (build passes, tests not run) | - | Searchable (debounced, URL-synced) + role-filtered table of all 70 seed accounts, 8 per page, status badge, no verify/invite controls; empty state with single Reset filters action; 6 tests |
+| 5.3 | Company verification | DONE (build passes, tests not run) | - | Status-filtered table (Waiting default / Verified / Rejected / All); Review sheet with registration no., website, job fairs, domain-mismatch warning and 4-point checklist (Verify enabled only when all ticked); Reject needs a reason via ConfirmDialog; company notified, audit written, getVerification.canShowInterest true immediately (tested); 7 tests |
+| 5.4 | Doctor accounts and Audit | DONE (build passes, tests not run) | - | Doctors table (dept, Invited/Active status + 'waiting for first sign-in'), Invite sheet (name, official email, department; role stated as system-set; client + server errors inline incl. non-college and duplicate email), separate Audit / Activity page at /admin/audit (lazy import DoctorAccounts/AuditLog), 15 per page newest first; invitation writes audit (tested); 7 tests |
+| 5.5 | Projects | DONE (build passes, tests not run) | - | All projects table (8 per page) with status Select whose option counts equal dashboard counts (tested against getStats), URL ?status= (dashboard links here), chip, empty state; unpublished visible to admin; Record defense sheet for submitted projects (local copy, see Decisions) -> Defended + team notified; 8 tests |
+| 5.6 | Requests: contact requests and challenge reviews | DONE (build passes, tests not run) | - | One Requests page, two tabs (?tab=challenges). Contact requests: MasterDetail, waiting-for-college first, only student_accepted decidable; Approve (primary) / Decline (polite, no reason, specific confirm). Challenges: checklist (genuine problem, not a hiring ad) gates Approve; Reject needs reason. Company notified, audit written, company/public API reflect result (tested); phone layout takes turns with Back; 15 tests |
+| 5.7 | Events | DONE (build passes, tests not run) | - | Events list (Defense sessions / Job fairs tabs, URL-synced), New event sheet (type, date, location, participants, open-to-companies switch, time slots for job fairs), defense/job-fair detail with projects, in-house QR encoder (qr.ts, verified vs reference lib + OpenCV) as SVG, preview link + Copy, Download SVG, Print, attendance, Session-live switch, add project. Creating an event open to companies, or turning that switch on, notifies the users of verified companies (not unverified/rejected; no duplicates when an open event is saved again). 24 tests incl. 11 for notifications |
+| 5.8 | Reports | DONE (build passes, tests not run) | - | Projects per department, most-used technologies (published projects), event results (attended + interested); hand-built bars with value beside every bar, text summary and 'View as table' for each; numbers from getStats = same source as dashboard (tested against mock db); empty state per chart; academic-year filter (optional) not built, see Decisions; 7 tests |
 | 6.1 | Responsive audit | TODO | | |
 | 6.2 | Accessibility audit | TODO | | |
 | 6.3 | States audit | TODO | | |
@@ -58,7 +58,7 @@
 | 7.5 | Release checklist | TODO | | |
 
 ## Current position
-Next task to start: 2.1 (Phases 3.x and 4.x are merged and build; lint and tests for them are still unrun)
+Next task to start: 2.1 (3.x, 4.x and 5.x are merged and build; lint and tests for them are still unrun)
 If IN PROGRESS: nothing.
 
 ## Decisions (why, who/when)
@@ -93,6 +93,13 @@ If IN PROGRESS: nothing.
 - Forms in 3.x/4.x use React Hook Form + zodResolver; resolver typings were checked by typecheck only.
 - Company "Scan QR" helper lives on the Job fairs page (no own route, paths.ts untouched).
 - Merge: only doctor/company page lines were taken from the phase34 router; `hooks/index.ts` was not overwritten.
+- 5.1 Dashboard primary action "Review waiting items" goes to the first of companies / contact requests / challenges with something waiting (projects are decided by doctors, so they are not the college's urgent queue). Challenges queue links to `/admin/requests?tab=challenges`, projects queues to `/admin/projects?status=…`: tasks 5.5 and 5.6 must honour those query params.
+- 5.5 The shared defense component promised by 3.6 did not exist (`features/doctor/DefenseResults` is only a placeholder) and features may not import each other, so admin has its own `features/admin/Projects/components/RecordDefenseSheet` (date, result radio cards, notes, 'What happens next' list). When 3.6 ships a shared component in `components/`, swap this file for it (same props: project, onClose, onRecorded).
+- 5.6 `/admin/requests` is owned by `features/admin/ContactRequests` (page + tabs, `?tab=challenges`); the Challenges tab is `ChallengeReviewsPanel` exported by `features/admin/ChallengeReviews` (both folders are Phase 5, so the import is allowed). Only requests the team accepted (`student_accepted`) can be decided; others are listed read-only. Decline sends no reason (mock text 'Your request was declined'). Approving a challenge requires ticking both checklist points; rejecting requires a reason. The company-side pages of Phase 4 do not exist yet, so 'update its pages' is verified through the company-facing API (`companiesApi.listContactRequests` as the company, `challengesApi.listPublicChallenges` as a visitor).
+- 5.7 No QR library may be added (package.json is outside the Phase 5 scope), so `features/admin/Events/qr.ts` is a small in-house QR encoder (byte mode, level M, versions 1-6, max 106 bytes). Checked against the Python `qrcode` reference module for module on 6 byte-mode strings and decoded with OpenCV; golden/stable-count tests in qr.test.ts. QR content is the absolute preview URL `<origin>/company/preview/<token>`; downloads use fixed black on white so scanners read them. Participants in the New event sheet: defense sessions offer projects still in_progress/submitted, job fairs offer published projects (the mock seed also puts an in_progress project in a defense session). Attendance is a defense-only control.
+- 5.8 The optional academic-year filter is not built: `getStats` takes no year and `AdminProjectRow` carries no `academicYear`, so a filter would need a mock/API change (outside Phase 5 scope); a partial filter on published projects only would make the department numbers disagree with the dashboard. The page says its numbers cover every academic year. Charts are hand-built bars (value beside every bar, second series uses text label + different fill); each has a one-sentence text summary and a native <details> 'View as table'.
+- (Phase 5 merge) Phase 5 was written on a copy of the project that had no phases 3/4. Merged: `features/admin`, `services/mock/defenseAudit.test.ts`, the admin lines of `router.tsx`. Small additions applied by hand to existing files (not overwritten): `services/mock/events.ts` (notify verified companies when an event opens to companies), `services/mock/lifecycle.ts` (audit entry when an admin records a defense), `layouts/layouts.test.tsx` (banner landmark count ignores PageHeader). Everything else that differed in the phase5 copy was older than the base and was ignored.
+- (Phase 5 merge) `features/admin/Projects/components/RecordDefenseSheet` is admin's own copy; the shared `components/defense/RecordDefenseSheet` from 3.6 now exists in the base, so swap admin to it later (check the props match). Only `npm install`, typecheck and build were run for Phase 5; lint and tests are unrun.
 
 ## Conventions discovered (naming, helpers other sessions must reuse)
 - Path alias `@/` → `src/`. Feature area folders each have an `index.ts`.
@@ -112,6 +119,10 @@ If IN PROGRESS: nothing.
 ## Fixes
 - 0.1: ESLint config lacked Node globals for `scripts/*.mjs`; added a js/mjs block.
 - 1.1: commit be0fa2a landed with a stale App boot test; fixed in the following commit. Use `scripts/check.sh` before every commit.
+- Phase 5 follow-up: `layouts.test.tsx` shell landmark test now counts only banners outside `<main>` (a page's `PageHeader` is not the shell banner) and still asserts exactly one; it runs for visitor, student, doctor, company and admin. Covered by that test for all five roles.
+- Phase 5 follow-up: `lifecycle.recordDefense` writes `Recorded defense` / project name to the audit log when an ADMIN records it (doctors unchanged: no audit entry). Covered by `services/mock/defenseAudit.test.ts` (actor + project, exactly one entry, doctor unchanged, identical result and notification for both roles, refused attempts write nothing) and by the admin Projects UI test.
+- Phase 5 follow-up: `events.ts` notifies the users of VERIFIED companies (type `event`, link `/company/job-fairs`) when an event is created open to companies, or when an update turns `openToCompanies` from false to true; saving an already-open event, closing one, or creating a closed one notifies nobody. Covered by 11 tests in `Events.test.tsx` ('notifying companies'). Note: closing an event and opening it again counts as a new opening and notifies again.
+- Admin pages (5.3, 5.7): a visually hidden span that starts with a space made accessible names run together ('AttendedExam Hall'); the space now sits outside the span.
 
 ## Known issues / tech debt
 - Phase 0/1 pages still show `ComingSoon` for every Phase 2–5 route (by design). The dev role switcher (`src/dev`) and `/dev/ui` exist only in DEV builds. Wireframe file `docs/wireframes/GradShark_UX_Wireframes_v7.html` is not in the repo, so copy and layout follow the task text; compare once it is added.
@@ -119,4 +130,6 @@ If IN PROGRESS: nothing.
 - 4.2: "Save / unsave" buttons on Home cards and Project details (company role) are not added; those files belong to other tasks. `toggleSavedProject` is ready in companiesApi.
 - `sortByRisk` is exported from `DoctorDashboard.tsx`; lint (react-refresh/only-export-components) may want it moved to a util.
 - Tests for 3.x/4.x are unrun; several guard with early returns when seed data is thin. Lint was not run on the merged code.
+- 5.5 The 'held notifications released' step in the Record defense sheet is spec text; the mock does not hold any notifications.
+- 5.8 Reports has no academic-year filter (optional in the spec). `getStats` takes no year and `AdminProjectRow` carries no `academicYear`, so a filter would need an API/mock change, and a partial one (published projects only) would make the department numbers disagree with the dashboard. The page states that its numbers cover every academic year. Revisit when the real API (7.1) can filter statistics by year.
 

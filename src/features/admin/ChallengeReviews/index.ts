@@ -1,1 +1,1 @@
-export {};
+export { ChallengeReviewsPanel } from './ChallengeReviewsPanel';

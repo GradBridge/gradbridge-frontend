@@ -137,15 +137,27 @@ export const companyDefs: Def[] = [
   },
 ];
 export const adminDefs: Def[] = [
-  { path: 'dashboard', title: 'Dashboard' },
-  { path: 'users', title: 'Users' },
-  { path: 'companies', title: 'Companies' },
-  { path: 'doctors', title: 'Doctors' },
-  { path: 'projects', title: 'Projects' },
-  { path: 'requests', title: 'Requests' },
-  { path: 'events', title: 'Events' },
-  { path: 'reports', title: 'Reports' },
-  { path: 'audit', title: 'Audit' },
+  { path: 'dashboard', title: 'Dashboard', page: () => import('@/features/admin/Dashboard') },
+  { path: 'users', title: 'Users', page: () => import('@/features/admin/Users') },
+  {
+    path: 'companies',
+    title: 'Companies',
+    page: () => import('@/features/admin/CompanyVerification'),
+  },
+  {
+    path: 'doctors',
+    title: 'Doctors',
+    page: () => import('@/features/admin/DoctorAccounts'),
+  },
+  { path: 'projects', title: 'Projects', page: () => import('@/features/admin/Projects') },
+  { path: 'requests', title: 'Requests', page: () => import('@/features/admin/ContactRequests') },
+  { path: 'events', title: 'Events', page: () => import('@/features/admin/Events') },
+  { path: 'reports', title: 'Reports', page: () => import('@/features/admin/Reports') },
+  {
+    path: 'audit',
+    title: 'Audit',
+    page: () => import('@/features/admin/DoctorAccounts/AuditLog'),
+  },
 ];
 
 const roleBranch = (

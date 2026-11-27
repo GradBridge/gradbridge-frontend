@@ -135,7 +135,9 @@ describe('shell accessibility', () => {
   ])('%s shell has no axe violations and the right landmarks', async (_r, path, as) => {
     const { container } = await renderApp(path, as);
     await screen.findByRole('heading', { level: 1 });
-    expect(screen.getByRole('banner')).toBeInTheDocument();
+    // The application shell has exactly one banner. A page's own header (PageHeader) sits inside <main>, where it is
+    // not a landmark, so it must not be counted.
+    expect(screen.getAllByRole('banner').filter((el) => !el.closest('main'))).toHaveLength(1);
     expect(screen.getByRole('main')).toBeInTheDocument();
     expect(screen.getByRole('contentinfo')).toBeInTheDocument();
     expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);

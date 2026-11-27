@@ -157,6 +157,8 @@ export function recordDefense(projectId: ID, input: DefenseInput): DefenseResult
   db().defenses.push(r);
   p.status = 'defended';
   p.defendedAt = r.date;
+  // A doctor recording their own project's defense is routine; the college recording one is an admin decision.
+  if (u.role === 'admin') writeAudit('Recorded defense', p.name);
   notify(teamUserIds(p.teamId), {
     type: 'project',
     title: 'Your defense result is recorded',

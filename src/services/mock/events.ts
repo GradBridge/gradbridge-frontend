@@ -8,6 +8,7 @@ import {
   myCompany,
   nameOf,
   notFound,
+  notify,
   projectById,
   requireRole,
   requireSupervisor,
@@ -33,6 +34,24 @@ export interface EventInput {
   openToCompanies: boolean;
   slotTimes?: string[];
 }
+/** Users of verified companies: the only people who hear about events that are open to companies. */
+function verifiedCompanyUserIds(): ID[] {
+  const d = db();
+  const verified = new Set(d.companies.filter((c) => c.status === 'verified').map((c) => c.id));
+  return d.companyUsers.filter((u) => verified.has(u.companyId)).map((u) => u.id);
+}
+function notifyCompaniesOfEvent(ev: AppEvent) {
+  notify(verifiedCompanyUserIds(), {
+    type: 'event',
+    title: 'A new event is open to companies',
+    body:
+      ev.type === 'job_fair'
+        ? `${ev.title}. Choose a time slot.`
+        : `${ev.title}. You can preview projects from their QR codes.`,
+    link: '/company/job-fairs',
+  });
+}
+
 export function createEvent(input: EventInput): AppEvent {
   requireRole('admin');
   if (input.title.trim().length < 3) invalid('Give the event a title.', { field: 'title' });
@@ -50,6 +69,7 @@ export function createEvent(input: EventInput): AppEvent {
   };
   db().events.push(ev);
   writeAudit('Created event', ev.title);
+  if (ev.openToCompanies) notifyCompaniesOfEvent(ev);
   return ev;
 }
 export function updateEvent(
@@ -58,8 +78,11 @@ export function updateEvent(
 ): AppEvent {
   requireRole('admin');
   const ev = db().events.find((e) => e.id === id) ?? notFound('Event');
+  const wasOpen = ev.openToCompanies;
   Object.assign(ev, patch);
   writeAudit('Updated event', ev.title);
+  // Only the change from closed to open is news; saving an already-open event again says nothing new.
+  if (!wasOpen && ev.openToCompanies) notifyCompaniesOfEvent(ev);
   return ev;
 }
 export function addProjectToEvent(eventId: ID, projectId: ID): AppEvent {
