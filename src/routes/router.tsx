@@ -82,23 +82,59 @@ export const studentDefs: Def[] = [
   { path: 'opportunities/challenges', title: 'Challenges' },
 ];
 export const doctorDefs: Def[] = [
-  { path: 'dashboard', title: 'Dashboard' },
-  { path: 'requests', title: 'Supervision requests' },
-  { path: 'projects', title: 'Assigned projects' },
-  { path: 'projects/:teamId', title: 'Team' },
-  { path: 'reports', title: 'Weekly reports' },
-  { path: 'meetings', title: 'Meetings' },
-  { path: 'reviews', title: 'Project reviews' },
-  { path: 'defense', title: 'Defense results' },
+  { path: 'dashboard', title: 'Dashboard', page: () => import('@/features/doctor/Dashboard') },
+  {
+    path: 'requests',
+    title: 'Supervision requests',
+    page: () => import('@/features/doctor/SupervisionRequests'),
+  },
+  {
+    path: 'projects',
+    title: 'Assigned projects',
+    page: () => import('@/features/doctor/ProgressTracking'),
+  },
+  {
+    path: 'projects/:teamId',
+    title: 'Team',
+    page: () => import('@/features/doctor/ProgressTracking/TeamDetail'),
+  },
+  {
+    path: 'reports',
+    title: 'Weekly reports',
+    page: () => import('@/features/doctor/ProgressTracking/ReportsInbox'),
+  },
+  { path: 'meetings', title: 'Meetings', page: () => import('@/features/doctor/Meetings') },
+  {
+    path: 'reviews',
+    title: 'Project reviews',
+    page: () => import('@/features/doctor/ProjectReviews'),
+  },
+  {
+    path: 'defense',
+    title: 'Defense results',
+    page: () => import('@/features/doctor/DefenseResults'),
+  },
 ];
 export const companyDefs: Def[] = [
-  { path: 'dashboard', title: 'Dashboard' },
-  { path: 'projects', title: 'Projects' },
-  { path: 'requests', title: 'Requests' },
-  { path: 'challenges', title: 'Challenges' },
-  { path: 'verification', title: 'Verification' },
-  { path: 'job-fairs', title: 'Job fairs' },
-  { path: 'preview/:token', title: 'Project preview' },
+  { path: 'dashboard', title: 'Dashboard', page: () => import('@/features/company/Dashboard') },
+  { path: 'projects', title: 'Projects', page: () => import('@/features/company/SavedProjects') },
+  {
+    path: 'requests',
+    title: 'Requests',
+    page: () => import('@/features/company/ContactRequests'),
+  },
+  { path: 'challenges', title: 'Challenges', page: () => import('@/features/company/Challenges') },
+  {
+    path: 'verification',
+    title: 'Verification',
+    page: () => import('@/features/company/Verification'),
+  },
+  { path: 'job-fairs', title: 'Job fairs', page: () => import('@/features/company/JobFairs') },
+  {
+    path: 'preview/:token',
+    title: 'Project preview',
+    page: () => import('@/features/company/JobFairs/QrPreview'),
+  },
 ];
 export const adminDefs: Def[] = [
   { path: 'dashboard', title: 'Dashboard' },

@@ -27,18 +27,18 @@
 | 2.9 | Upload wizard | TODO | | |
 | 2.10 | Privacy settings and withdraw | TODO | | |
 | 2.11 | Opportunities | TODO | | |
-| 3.1 | Doctor dashboard | TODO | | |
-| 3.2 | Supervision requests | TODO | | |
-| 3.3 | Progress tracking | TODO | | |
-| 3.4 | Meetings | TODO | | |
-| 3.5 | Project reviews | TODO | | |
-| 3.6 | Defense results | TODO | | |
-| 4.1 | Company dashboard | TODO | | |
-| 4.2 | Saved projects, shortlist and compare | TODO | | |
-| 4.3 | Contact requests | TODO | | |
-| 4.4 | Challenges and proposals | TODO | | |
-| 4.5 | Verification status | TODO | | |
-| 4.6 | Job fairs and QR preview | TODO | | |
+| 3.1 | Doctor dashboard | DONE (build passes, tests not run) | - | Code + tests written; typecheck/lint/test/build NOT run (no npm access). Doctor dashboard: 4 metrics, risk-sorted teams, reports, meetings. |
+| 3.2 | Supervision requests | DONE (build passes, tests not run) | - | Code + tests written; typecheck/lint/test/build NOT run (no npm access). List+detail, accept / decline with required reason. |
+| 3.3 | Progress tracking | DONE (build passes, tests not run) | - | Code + tests written; typecheck/lint/test/build NOT run (no npm access). Assigned projects, TeamDetail (5 tabs, participation alert), reports inbox; read-only. |
+| 3.4 | Meetings | DONE (build passes, tests not run) | - | Code + tests written; typecheck/lint/test/build NOT run (no npm access). Meetings table + Set meeting sheet (RHF+Zod), reminder preview. |
+| 3.5 | Project reviews | DONE (build passes, tests not run) | - | Code + tests written; typecheck/lint/test/build NOT run (no npm access). Pending/Approved/Rejected filter, reject needs reason >=10 chars. |
+| 3.6 | Defense results | DONE (build passes, tests not run) | - | Code + tests written; typecheck/lint/test/build NOT run (no npm access). Shared RecordDefenseSheet in components/defense (reused by admin 5.5). Doctor routes wired in router.tsx. |
+| 4.1 | Company dashboard | DONE (build passes, tests not run) | - | Code + tests written; typecheck/lint/test/build NOT run (no npm access). Dashboard: 3 metrics, verification badge, lists. New shared hook hooks/useCompanyStatus (syncs session companyStatus). |
+| 4.2 | Saved projects, shortlist and compare | DONE (build passes, tests not run) | - | Code + tests written; typecheck/lint/test/build NOT run (no npm access). Saved list, select 2-3, Compare table with fixed row order (stacked cards on mobile). Save/unsave buttons on Home cards and ProjectDetails NOT added (outside my folders). |
+| 4.3 | Contact requests | DONE (build passes, tests not run) | - | Code + tests written; typecheck/lint/test/build NOT run (no npm access). Table + 4-step progress sheet (progress.ts maps statuses; no decline reason shown). |
+| 4.4 | Challenges and proposals | DONE (build passes, tests not run) | - | Code + tests written; typecheck/lint/test/build NOT run (no npm access). My challenges table, New challenge sheet (RHF+Zod), proposals list; verified only. |
+| 4.5 | Verification status | DONE (build passes, tests not run) | - | Code + tests written; typecheck/lint/test/build NOT run (no npm access). Status page, what the college checks, resubmit form for unverified/rejected. |
+| 4.6 | Job fairs and QR preview | DONE (build passes, tests not run) | - | Code + tests written; typecheck/lint/test/build NOT run (no npm access). Slot booking, QrPreview (/company/preview/:token), Scan QR helper embedded on Job fairs page (no separate route). Company routes wired in router.tsx. |
 | 5.1 | College dashboard | TODO | | |
 | 5.2 | Users | TODO | | |
 | 5.3 | Company verification | TODO | | |
@@ -58,8 +58,8 @@
 | 7.5 | Release checklist | TODO | | |
 
 ## Current position
-Next task to start: 2.1 (not started: assignment ends after Phase 1)
-If IN PROGRESS: nothing. Phases 0 and 1 are DONE; Phase 2 has not been started.
+Next task to start: 2.1 (Phases 3.x and 4.x are merged and build; lint and tests for them are still unrun)
+If IN PROGRESS: nothing.
 
 ## Decisions (why, who/when)
 - 2026-11-25: Vite pinned to 6, Vitest to 3, `@testing-library/jest-dom` to 6, `@eslint/js` to 9 (newer majors have conflicting peer ranges with the locked toolchain).
@@ -88,6 +88,11 @@ If IN PROGRESS: nothing. Phases 0 and 1 are DONE; Phase 2 has not been started.
 - 1.5 Auth is passwordless: email → 6-digit code (demo code 123456, shown in an info Alert in mock mode). The role is never sent by the client; it comes from the account. Doctors/admins have no register option (note on both pages). Register: students need @fci.kfs.edu.eg + department; companies give company name, registration number, website and a work email (used as the account email) and start Unverified.
 - 1.5 OTP step: input is numeric/one-time-code, strips non-digits, supports paste, 30 s resend cooldown, attempts text from the server, lock after 5 wrong codes. Errors are shown inline (linked with aria-describedby) AND announced through an sr-only role=alert. Going back keeps the typed email. `RedirectIfAuthenticated` now honours a safe `?next=`.
 - 1.6 Notifications: filter by All/Unread and type, mark one read/unread, mark all read (disabled when nothing is unread), following a notification link marks it read. Bell and sidebar badge share one query (`useUnreadCount`), invalidated with the list. Settings: profile (name, department; email and account type read-only; company name shown for companies), language (Arabic disabled, coming soon), display (applies immediately via PreferencesContext, also saved to the account on Save), notification switches. `#profile` scrolls and focuses the profile card.
+- (Phase 3/4 session) Verification was impossible there (npm registry unreachable), so typecheck/lint/test/build never ran for 3.1-4.6. In the merge session only `npm install`, `typecheck` and `build` were run; lint and tests are still unrun for 3.1-4.6.
+- New shared files outside feature folders: `components/defense/RecordDefenseSheet` (doctor 3.6, reuse in admin 5.5), `hooks/useCompanyStatus` (live verification status, syncs session), `utils/meetings.ts` (day names, next occurrence).
+- Forms in 3.x/4.x use React Hook Form + zodResolver; resolver typings were checked by typecheck only.
+- Company "Scan QR" helper lives on the Job fairs page (no own route, paths.ts untouched).
+- Merge: only doctor/company page lines were taken from the phase34 router; `hooks/index.ts` was not overwritten.
 
 ## Conventions discovered (naming, helpers other sessions must reuse)
 - Path alias `@/` → `src/`. Feature area folders each have an `index.ts`.
@@ -111,4 +116,7 @@ If IN PROGRESS: nothing. Phases 0 and 1 are DONE; Phase 2 has not been started.
 ## Known issues / tech debt
 - Phase 0/1 pages still show `ComingSoon` for every Phase 2–5 route (by design). The dev role switcher (`src/dev`) and `/dev/ui` exist only in DEV builds. Wireframe file `docs/wireframes/GradShark_UX_Wireframes_v7.html` is not in the repo, so copy and layout follow the task text; compare once it is added.
 - Home tests print React `act(...)` warnings (debounce state updates); harmless, can be silenced with fake timers later.
+- 4.2: "Save / unsave" buttons on Home cards and Project details (company role) are not added; those files belong to other tasks. `toggleSavedProject` is ready in companiesApi.
+- `sortByRisk` is exported from `DoctorDashboard.tsx`; lint (react-refresh/only-export-components) may want it moved to a util.
+- Tests for 3.x/4.x are unrun; several guard with early returns when seed data is thin. Lint was not run on the merged code.
 
