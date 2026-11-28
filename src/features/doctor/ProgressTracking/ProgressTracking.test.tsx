@@ -25,8 +25,8 @@ describe('Doctor progress tracking', () => {
     expect(await axe(container)).toHaveNoViolations();
   });
 
-  it('shows Access denied for a team the doctor does not supervise', async () => {
-    await renderApp('/doctor/projects/team-g1', DEMO.doctor);
+  it('shows Access denied for a team the doctor does not supervise (team-g2 belongs to Dr. Karim)', async () => {
+    await renderApp('/doctor/projects/team-g2', DEMO.doctor);
     expect(await screen.findByRole('heading', { name: /not one of yours/i })).toBeInTheDocument();
   });
 
