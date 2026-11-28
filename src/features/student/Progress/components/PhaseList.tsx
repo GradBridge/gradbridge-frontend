@@ -23,7 +23,7 @@ export function PhaseList({ tasks, nameOf, showDates = false }: Props) {
         const pct = percent(done, inPhase.length);
         return (
           <li key={phase} className={styles.phase}>
-            <h3 className={styles.phaseTitle}>{phase}</h3>
+            <h2 className={styles.phaseTitle}>{phase}</h2>
             <ProgressBar
               label={`${phase} progress`}
               value={pct}
@@ -33,7 +33,7 @@ export function PhaseList({ tasks, nameOf, showDates = false }: Props) {
               <p className={styles.muted}>No tasks in this phase yet.</p>
             ) : (
               <Accordion
-                headingLevel={4}
+                headingLevel={3}
                 items={[
                   {
                     id: phase,

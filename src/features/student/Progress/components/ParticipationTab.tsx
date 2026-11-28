@@ -42,7 +42,7 @@ export function ParticipationTab({ teamId, currentUserId }: { teamId: string; cu
             <p className="caption">Total: {total}%</p>
             <Accordion
               type="multiple"
-              headingLevel={3}
+              headingLevel={2}
               items={[
                 {
                   id: 'how',

@@ -41,6 +41,8 @@ export function Gantt({ tasks, nameOf }: Props) {
       className={styles.gantt}
       role="region"
       aria-label="Project timeline, scrolls sideways"
+      // keyboard users must be able to focus this scroll area to scroll it sideways
+      // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex
       tabIndex={0}
     >
       <div className={styles.chart}>
@@ -65,9 +67,9 @@ export function Gantt({ tasks, nameOf }: Props) {
             const done = inPhase.filter((t) => t.status === 'done').length;
             return (
               <li key={phase} className={styles.group}>
-                <h3 className={styles.groupTitle}>
+                <h2 className={styles.groupTitle}>
                   {phase} · {percent(done, inPhase.length)}%
-                </h3>
+                </h2>
                 {inPhase.length === 0 && <p className={styles.ganttEmpty}>No tasks in this phase.</p>}
                 <ul className={styles.rows}>
                   {inPhase.map((t) => {

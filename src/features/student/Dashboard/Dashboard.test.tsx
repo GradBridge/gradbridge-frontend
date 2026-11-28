@@ -79,12 +79,15 @@ describe('Student dashboard: new student without a team (student2@…)', () => {
 
 describe('Student dashboard: states', () => {
   it('shows an error state with Try again when loading fails', async () => {
-    window.history.pushState({}, '', '/?fail=1');
-    const rnd = vi.spyOn(Math, 'random').mockReturnValue(0.01);
-    await renderApp('/student/dashboard', DEMO.student);
+    let rnd: ReturnType<typeof vi.spyOn>;
+    // switch failures on only after the helper has logged in
+    await renderApp('/student/dashboard', DEMO.student, () => {
+      window.history.pushState({}, '', '/?fail=1');
+      rnd = vi.spyOn(Math, 'random').mockReturnValue(0.01);
+    });
     expect(await screen.findByRole('alert')).toHaveTextContent(/Nothing was changed/);
     expect(screen.getByRole('button', { name: 'Try again' })).toBeInTheDocument();
-    rnd.mockRestore();
+    rnd!.mockRestore();
     window.history.pushState({}, '', '/');
   });
 

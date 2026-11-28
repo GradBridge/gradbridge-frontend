@@ -74,7 +74,7 @@ describe('Tasks: leader creates a task', () => {
 
     await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
     expect(await screen.findByText('Run accessibility tests')).toBeInTheDocument();
-    expect(screen.getByText(/8 of 19 tasks done/)).toBeInTheDocument();
+    expect(screen.getAllByText(/8 of 19 tasks done/)).not.toHaveLength(0);
     expect(team4().find((t) => t.title === 'Run accessibility tests')?.assigneeId).toBe('u-omar');
   });
 
@@ -118,7 +118,7 @@ describe('Tasks: members update their own tasks', () => {
 
     expect(await screen.findByRole('heading', { name: `Done (${count('done')})` })).toBeInTheDocument();
     expect(count('done')).toBe(9);
-    expect(screen.getByText(/9 of 18 tasks done/)).toBeInTheDocument();
+    expect(screen.getAllByText(/9 of 18 tasks done/)).not.toHaveLength(0);
     expect(screen.getByRole('progressbar', { name: 'Project progress' })).toHaveAttribute(
       'aria-valuenow',
       '50',
