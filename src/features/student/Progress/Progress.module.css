@@ -1,0 +1,186 @@
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-5);
+  min-width: 0;
+}
+.muted {
+  color: var(--ink-2);
+}
+.summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2) var(--sp-4);
+  color: var(--ink-2);
+}
+.phases {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.phase {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  min-width: 0;
+}
+.phaseTitle {
+  margin: 0;
+  font-size: var(--fs-h3);
+}
+.taskList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-wrap: anywhere;
+}
+.people {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.breakdown {
+  margin: var(--sp-1) 0 0;
+  color: var(--ink-2);
+  font-size: var(--fs-sm);
+}
+
+/* Gantt: scrolls inside its own box, never the page */
+.gantt {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  max-width: 100%;
+}
+.chart {
+  position: relative;
+  min-width: 900px;
+  padding: var(--sp-3);
+}
+.axis,
+.row {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  align-items: center;
+  gap: var(--sp-3);
+}
+.axis {
+  position: relative;
+  height: 28px;
+  border-block-end: 1px solid var(--line);
+  color: var(--ink-2);
+  font-size: var(--fs-sm);
+}
+.axisLabel {
+  font-weight: 600;
+}
+.track {
+  position: relative;
+  display: block;
+  height: 100%;
+  min-height: 32px;
+}
+.tick {
+  position: absolute;
+  top: 0;
+  padding-inline-start: 4px;
+  border-inline-start: 1px solid var(--line);
+  white-space: nowrap;
+}
+.todayLayer {
+  position: absolute;
+  inset-block: var(--sp-3);
+  inset-inline: calc(var(--sp-3) + 220px + var(--sp-3)) var(--sp-3);
+  pointer-events: none;
+}
+.todayLine {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 0;
+  border-inline-start: 2px solid var(--ink-1, #111);
+}
+.todayText {
+  position: absolute;
+  top: 0;
+  left: 4px;
+  padding: 0 4px;
+  background: var(--ink-1, #111);
+  color: #fff;
+  font-size: var(--fs-sm);
+  font-weight: 700;
+}
+.groups {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.group {
+  margin-block-start: var(--sp-3);
+}
+.groupTitle {
+  margin: 0 0 var(--sp-1);
+  font-size: var(--fs-body);
+  background: var(--bg-2, #f3f4f6);
+  padding: var(--sp-1) var(--sp-2);
+}
+.ganttEmpty {
+  margin: 0;
+  padding-inline-start: var(--sp-2);
+  color: var(--ink-3);
+  font-size: var(--fs-sm);
+}
+.rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.rowLabel {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.rowWho {
+  color: var(--ink-3);
+  font-size: var(--fs-sm);
+}
+.bar {
+  position: absolute;
+  top: 8px;
+  height: 16px;
+  border: 2px solid var(--brand);
+  border-radius: 4px;
+  box-sizing: border-box;
+}
+.bar[data-status='Done'],
+.bar[data-status='Done late'] {
+  background: var(--brand);
+}
+.bar[data-status='In progress'] {
+  background: repeating-linear-gradient(45deg, var(--brand) 0 4px, transparent 4px 8px);
+}
+.bar[data-status='To do'] {
+  background: transparent;
+}
+.bar[data-status='Overdue'] {
+  border-style: dashed;
+  border-color: var(--danger, #b42318);
+  background: repeating-linear-gradient(90deg, var(--danger, #b42318) 0 2px, transparent 2px 6px);
+}
+.barText {
+  position: absolute;
+  top: 6px;
+  font-size: var(--fs-sm);
+  white-space: nowrap;
+}

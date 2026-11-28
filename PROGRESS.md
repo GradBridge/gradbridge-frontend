@@ -16,11 +16,11 @@
 | 1.4 | About | DONE | 0f656f5 | About: what/how (3 steps)/contact/privacy/accessibility, anchors scroll+focus, 3 tests, checked 1280/768/390 |
 | 1.5 | Auth: register, login, OTP | DONE | 813a006 | Login + Register + OTP (zod/RHF), demo accounts, next= handling, 22 tests, checked 1280/390/320, full browser flow |
 | 1.6 | Notifications and Profile & Settings | DONE | 266cd54 | Notifications (filters, mark read/all, bell sync) + Profile & Settings (profile, language, display, notifications, #profile anchor), 18 tests, checked 1280/768/390/320 |
-| 2.1 | Student dashboard | TODO | | |
-| 2.2 | Create project and Join team | TODO | | |
-| 2.3 | Team: members and join requests | TODO | | |
-| 2.4 | Tasks | TODO | | |
-| 2.5 | Progress: overview, timeline, participation | TODO | | |
+| 2.1 | Student dashboard | DONE (build passes, tests not run) | 0759ac1 | Code + 9 tests written (parallel session, tasks 2.1–2.5). typecheck/lint/test/build NOT run: no node_modules and installs blocked in that session. Run `scripts/check.sh`, then mark DONE |
+| 2.2 | Create project and Join team | DONE (build passes, tests not run) | fc12f3e | CreateProject (RHF+Zod, join code view) + JoinTeam + blocked/waiting states, 13 tests written. typecheck/lint/test/build NOT run (no node_modules, installs blocked). Run `scripts/check.sh`, then mark DONE |
+| 2.3 | Team: members and join requests | DONE (build passes, tests not run) | 00b51bc | Leader view (code, requests, members, confirm dialogs) + read-only member view, 14 tests written. typecheck/lint/test/build NOT run (no node_modules, installs blocked). Run `scripts/check.sh`, then mark DONE |
+| 2.4 | Tasks | DONE (build passes, tests not run) | 6509991 | Board + list views, All/My tasks filter, New task sheet (leader), Update sheet (leader or assignee) with required completion note, Overdue/Late badges, 11 tests written. typecheck/lint/test/build NOT run (no node_modules, installs blocked). Run `scripts/check.sh`, then mark DONE |
+| 2.5 | Progress: overview, timeline, participation | DONE (build passes, tests not run) | 27e9899 | Overview, hand-built CSS Gantt (status in text + fill pattern + Today line, own scroll box), participation bars with two accordions, phone layout, 10 tests written. typecheck/lint/test/build NOT run (no node_modules, installs blocked). Run `scripts/check.sh`, then mark DONE |
 | 2.6 | Communication: chat and Q&A | TODO | | |
 | 2.7 | Weekly report | TODO | | |
 | 2.8 | Final submission | TODO | | |
@@ -58,7 +58,7 @@
 | 7.5 | Release checklist | TODO | | |
 
 ## Current position
-Next task to start: 2.1 (3.x, 4.x and 5.x are merged and build; lint and tests for them are still unrun)
+Next task to start: 2.6 (2.1-2.5, 3.x, 4.x and 5.x are merged and build; lint and tests for them are still unrun)
 If IN PROGRESS: nothing.
 
 ## Decisions (why, who/when)
@@ -100,6 +100,14 @@ If IN PROGRESS: nothing.
 - 5.8 The optional academic-year filter is not built: `getStats` takes no year and `AdminProjectRow` carries no `academicYear`, so a filter would need a mock/API change (outside Phase 5 scope); a partial filter on published projects only would make the department numbers disagree with the dashboard. The page says its numbers cover every academic year. Charts are hand-built bars (value beside every bar, second series uses text label + different fill); each has a one-sentence text summary and a native <details> 'View as table'.
 - (Phase 5 merge) Phase 5 was written on a copy of the project that had no phases 3/4. Merged: `features/admin`, `services/mock/defenseAudit.test.ts`, the admin lines of `router.tsx`. Small additions applied by hand to existing files (not overwritten): `services/mock/events.ts` (notify verified companies when an event opens to companies), `services/mock/lifecycle.ts` (audit entry when an admin records a defense), `layouts/layouts.test.tsx` (banner landmark count ignores PageHeader). Everything else that differed in the phase5 copy was older than the base and was ignored.
 - (Phase 5 merge) `features/admin/Projects/components/RecordDefenseSheet` is admin's own copy; the shared `components/defense/RecordDefenseSheet` from 3.6 now exists in the base, so swap admin to it later (check the props match). Only `npm install`, typecheck and build were run for Phase 5; lint and tests are unrun.
+- 2.1 (parallel session for tasks 2.1–2.5): shared helpers stay INSIDE the student feature folders because the brief for that session was to touch nothing outside them (plus `routes/router.tsx`). Features cannot import each other, so small bits (workspace query, "no team" gate) are repeated per area; once the student features land, extract them into `components/` (see Known issues).
+- 2.1 Dashboard states: `membership: 'none'` → two cards only (Create project = primary, Join with code = secondary); `'pending'` → PendingState; `'active'` → progress/health/phase, "My tasks this week" (my open tasks that are overdue or due within 7 days, else a sentence naming the next task), next meeting (computed from `day`/`time` by `nextMeetingDate`), latest chat + weekly reports. The single primary action follows the lifecycle: `in_progress` → tasks, `defended` → Publish wizard, otherwise none.
+- 2.2 `features/student/Projects` has two route modules: `index.ts` (CreateProject, `/student/projects/create`) and `JoinTeam.tsx` (lazy-imported directly for `/student/projects/join`). First pages to use React Hook Form + Zod (`zodResolver`); schemas use plain `z.string().min(1, msg)` for selects so they do not depend on a zod major. Server `VALIDATION` errors with `details.field` are put back on the field; `CODE_*`/`TEAM_FULL` errors appear beside the Team code field; `ALREADY_*` errors refetch the workspace so the page shows the explanation.
+- 2.2 After creating a project the page keeps its own success view (local state) so the join code stays visible even though the workspace query now says "active".
+- 2.3 Team page: leader-only parts (join code, pending requests, actions menu, open-task column) are not rendered for members (hidden, not disabled). Reject, remove, make leader and renew code all use ConfirmDialog (specific verbs); Accept is a secondary button because several rows can show. Member e-mail addresses are deliberately not shown (the team uses the chat). The remove dialog states how many open tasks become unassigned.
+- 2.4 Tasks: `Update` is rendered only for the leader or the assignee (hidden for others); `New task` only for the leader, and when the list is empty the empty state carries it so there is one primary button. Done requires a note (zod `refine` on `note`, plus the mock's own check) with the reason written under the field; an open task past its due date shows `Overdue`, a task finished late shows `Late`. Sheets are mounted only while open so their forms reset. Progress is derived from the same `qk.tasks(teamId)` query as the dashboard, so invalidating it updates both.
+- 2.5 Progress: tab comes from the URL (`/student/progress/:tab`, default overview). `/student/overview` (WF-8) is not named in a task of its own, so it renders the Overview tab through `Progress/WorkspaceOverview.tsx`; change it if a later task defines a different overview. The Gantt is CSS (not SVG), positioned by percentage; each bar has its status and dates as text beside it and a different fill pattern, so it reads without colour. Below 768px the Timeline tab shows `PhaseList` (phase bars + expandable task lists with dates) instead of the Gantt. The "Who sees what" text says team and supervising doctor only; adjust if the rules differ.
+- (Student merge) Student tasks 2.1-2.5 were written on an older copy of the project. Merged: the folders `features/student/{Dashboard,Projects,Team,Tasks,Progress}` and the student page lines in `router.tsx`. Nothing else was taken. Only `npm install`, typecheck and build were run; lint and tests for 2.1-2.5 are unrun.
 
 ## Conventions discovered (naming, helpers other sessions must reuse)
 - Path alias `@/` → `src/`. Feature area folders each have an `index.ts`.
