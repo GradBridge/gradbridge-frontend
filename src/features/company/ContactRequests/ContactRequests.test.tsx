@@ -26,6 +26,8 @@ describe('Company contact requests', () => {
     expect(dialog).toHaveTextContent('Student response');
     expect(dialog).toHaveTextContent('College review');
     expect(dialog).toHaveTextContent('Contact arranged');
-    expect(document.body).not.toHaveTextContent(/@fci\.kfs\.edu\.eg/);
+    // the page and the dialog never show student contact details (the footer's college address is allowed)
+    expect(screen.getByRole('main')).not.toHaveTextContent(/@fci\.kfs\.edu\.eg/);
+    expect(dialog).not.toHaveTextContent(/@fci\.kfs\.edu\.eg/);
   });
 });

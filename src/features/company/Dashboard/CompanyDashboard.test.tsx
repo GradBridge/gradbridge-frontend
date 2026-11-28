@@ -11,7 +11,7 @@ describe('Company dashboard', () => {
     expect(await screen.findByRole('heading', { level: 1, name: /Welcome/ })).toBeInTheDocument();
     expect(screen.getByText('Saved projects')).toBeInTheDocument();
     expect(screen.getByText('Contact requests')).toBeInTheDocument();
-    expect(screen.getByText('Active challenges')).toBeInTheDocument();
+    expect(screen.getAllByText('Active challenges').length).toBeGreaterThan(0); // metric card + section heading
     expect(await screen.findAllByText(/Verified/)).not.toHaveLength(0);
     expect(await axe(container)).toHaveNoViolations();
   });
