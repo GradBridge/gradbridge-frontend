@@ -84,14 +84,42 @@ export const studentDefs: Def[] = [
   { path: 'team', title: 'Team', page: () => import('@/features/student/Team') },
   { path: 'progress', title: 'Progress', page: () => import('@/features/student/Progress') },
   { path: 'progress/:tab', title: 'Progress', page: () => import('@/features/student/Progress') },
-  { path: 'chat', title: 'Chat' },
-  { path: 'qa', title: 'Q&A' },
-  { path: 'reports/weekly', title: 'Weekly report' },
-  { path: 'reports/final', title: 'Final submission' },
-  { path: 'publish', title: 'Publish your project' },
-  { path: 'privacy', title: 'Privacy settings' },
-  { path: 'opportunities/interest', title: 'Company interest' },
-  { path: 'opportunities/challenges', title: 'Challenges' },
+  { path: 'chat', title: 'Chat', page: () => import('@/features/student/Communication') },
+  {
+    path: 'qa',
+    title: 'Q&A',
+    page: () => import('@/features/student/Communication').then((m) => ({ default: m.QA })),
+  },
+  {
+    path: 'reports/weekly',
+    title: 'Weekly report',
+    page: () => import('@/features/student/WeeklyReports'),
+  },
+  {
+    path: 'reports/final',
+    title: 'Final submission',
+    page: () => import('@/features/student/FinalSubmission'),
+  },
+  {
+    path: 'publish',
+    title: 'Publish your project',
+    page: () => import('@/features/student/UploadWizard'),
+  },
+  {
+    path: 'privacy',
+    title: 'Privacy settings',
+    page: () => import('@/features/student/Privacy'),
+  },
+  {
+    path: 'opportunities/interest',
+    title: 'Company interest',
+    page: () => import('@/features/student/Opportunities'),
+  },
+  {
+    path: 'opportunities/challenges',
+    title: 'Challenges',
+    page: () => import('@/features/student/Opportunities').then((m) => ({ default: m.Challenges })),
+  },
 ];
 export const doctorDefs: Def[] = [
   { path: 'dashboard', title: 'Dashboard', page: () => import('@/features/doctor/Dashboard') },
