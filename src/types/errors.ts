@@ -14,7 +14,29 @@ export type ErrorCode =
   | 'INVALID_STATE'
   | 'OTP_INVALID'
   | 'OTP_LOCKED'
+  /** Server failed in a way the contract has no code for (HTTP 500). */
+  | 'INTERNAL_ERROR'
   | 'NETWORK';
+
+/** Every code the server may send, used to ignore codes this build does not know. */
+export const KNOWN_ERROR_CODES: readonly ErrorCode[] = [
+  'NOT_FOUND',
+  'FORBIDDEN',
+  'UNAUTHENTICATED',
+  'VALIDATION',
+  'CONFLICT',
+  'CODE_NOT_FOUND',
+  'CODE_EXPIRED',
+  'CODE_DISABLED',
+  'TEAM_FULL',
+  'ALREADY_IN_PROJECT',
+  'ALREADY_REQUESTED',
+  'INVALID_STATE',
+  'OTP_INVALID',
+  'OTP_LOCKED',
+  'INTERNAL_ERROR',
+  'NETWORK',
+];
 
 export class AppError extends Error {
   code: ErrorCode;

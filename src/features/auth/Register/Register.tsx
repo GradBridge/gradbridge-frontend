@@ -17,6 +17,8 @@ export default function Register() {
   const [params] = useSearchParams();
   const next = safeNext(params.get('next'));
   const [sentTo, setSentTo] = useState<string | null>(null);
+  // how long the code lives, as reported by the server
+  const [minutes, setMinutes] = useState(10);
   const [banner, setBanner] = useState<string | null>(null);
   const {
     register,
@@ -60,7 +62,8 @@ export default function Register() {
               department: v.department as (typeof DEPARTMENTS)[number],
             },
       );
-      await authApi.requestOtp(v.email);
+      const sent = await authApi.requestOtp(v.email);
+      setMinutes(Math.max(1, Math.round(sent.expiresInSeconds / 60)));
       setSentTo(v.email);
     } catch (e) {
       if (isAppError(e)) {
@@ -77,6 +80,7 @@ export default function Register() {
       <AuthCard title="Enter your code">
         <OtpStep
           email={sentTo}
+          expiresInMinutes={minutes}
           onChangeEmail={() => setSentTo(null)}
           onVerified={(u) => navigate(next ?? roleHome(u.role), { replace: true })}
         />

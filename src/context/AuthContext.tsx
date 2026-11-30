@@ -1,8 +1,8 @@
-import { createContext, useCallback, useMemo, useState, type ReactNode } from 'react';
+import { createContext, useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import type { Role, SessionUser } from '@/types';
 import { authApi } from '@/services/api';
-import { TOKEN_KEY } from '@/services/api/http';
+import { TOKEN_KEY, UNAUTHENTICATED_EVENT } from '@/services/api/http';
 import { setMockSession } from '@/services/mock';
 import { USE_MOCK } from '@/utils/constants';
 
@@ -44,7 +44,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setUser(u);
     try {
       sessionStorage.setItem(USER_KEY, JSON.stringify(u));
-      sessionStorage.setItem(TOKEN_KEY, token ?? u.id);
+      // REST mode: verifyOtp already stored the real token. Mock mode: the user id is the "token".
+      if (token) sessionStorage.setItem(TOKEN_KEY, token);
+      else if (USE_MOCK) sessionStorage.setItem(TOKEN_KEY, u.id);
     } catch {
       /* storage can be blocked; the in-memory session still works for this tab */
     }
@@ -66,6 +68,25 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
     setMockSession(null);
     qc.clear();
+  }, [qc]);
+
+  // the server rejected our token (expired or revoked): drop the session so guards send the user to login
+  useEffect(() => {
+    const onExpired = () => {
+      setUser((cur) => {
+        if (!cur) return cur;
+        try {
+          sessionStorage.removeItem(USER_KEY);
+          sessionStorage.removeItem(TOKEN_KEY);
+        } catch {
+          /* ignore */
+        }
+        qc.clear();
+        return null;
+      });
+    };
+    window.addEventListener(UNAUTHENTICATED_EVENT, onExpired);
+    return () => window.removeEventListener(UNAUTHENTICATED_EVENT, onExpired);
   }, [qc]);
 
   const updateUser = useCallback((patch: Partial<SessionUser>) => {

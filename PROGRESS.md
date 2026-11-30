@@ -154,3 +154,6 @@ If IN PROGRESS: nothing.
 - 5.5 The 'held notifications released' step in the Record defense sheet is spec text; the mock does not hold any notifications.
 - 5.8 Reports has no academic-year filter (optional in the spec). `getStats` takes no year and `AdminProjectRow` carries no `academicYear`, so a filter would need an API/mock change, and a partial one (published projects only) would make the department numbers disagree with the dashboard. The page states that its numbers cover every academic year. Revisit when the real API (7.1) can filter statistics by year.
 
+
+## Integration log
+- 7.1/7.2 done: `docs/API_CONTRACT.md`, token + 401 + INTERNAL_ERROR in the HTTP layer. 7.3 done: all 6 accounts, every page, real backend. 7.4 done: `e2e/main-journey.spec.ts` passes. See INTEGRATION.md.

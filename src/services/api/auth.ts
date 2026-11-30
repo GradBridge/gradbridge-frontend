@@ -1,6 +1,7 @@
 // Generated once from the API table in README.md; edit freely, keep README.md in sync.
 import type * as T from '@/types';
 import { call, req } from './client';
+import { TOKEN_KEY } from './http';
 import * as auth from '../mock/auth';
 import * as platform from '../mock/platform';
 import type { RegisterInput } from '../mock/auth';
@@ -25,7 +26,19 @@ export function requestOtp(
 export function verifyOtp(email: string, code: string): Promise<T.SessionUser> {
   return call(
     () => auth.verifyOtp(email, code),
-    () => req<T.SessionUser>('POST', `/auth/otp/verify`, { email, code }),
+    // REST: the server returns the user plus a bearer token. Keep the token, hand back only the user.
+    async () => {
+      const { token, ...user } = await req<T.SessionUser & { token: string }>(
+        'POST',
+        `/auth/otp/verify`,
+        {
+          email,
+          code,
+        },
+      );
+      sessionStorage.setItem(TOKEN_KEY, token);
+      return user as T.SessionUser;
+    },
   );
 }
 

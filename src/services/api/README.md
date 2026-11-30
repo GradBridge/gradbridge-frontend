@@ -1,5 +1,7 @@
 # API contract (mock ⇄ REST)
 
+> The authoritative contract is [`docs/API_CONTRACT.md`](../../../docs/API_CONTRACT.md) (copied from the backend). This table is the older frontend-side summary.
+
 Every function in `src/services/api/*.ts` calls the in-memory mock when `VITE_USE_MOCK=true` and the REST endpoint below otherwise.
 This file is the hand-off document for the NestJS backend.
 

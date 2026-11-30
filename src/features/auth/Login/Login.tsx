@@ -17,6 +17,8 @@ export default function Login() {
   const [params] = useSearchParams();
   const next = safeNext(params.get('next'));
   const [sentTo, setSentTo] = useState<string | null>(null);
+  // how long the code lives, as reported by the server
+  const [minutes, setMinutes] = useState(10);
   const [banner, setBanner] = useState<string | null>(null);
   const {
     register,
@@ -29,7 +31,8 @@ export default function Login() {
   const send = handleSubmit(async ({ email }) => {
     setBanner(null);
     try {
-      await authApi.requestOtp(email);
+      const sent = await authApi.requestOtp(email);
+      setMinutes(Math.max(1, Math.round(sent.expiresInSeconds / 60)));
       setSentTo(email);
     } catch (e) {
       if (isAppError(e) && e.code === 'NOT_FOUND') setError('email', { message: e.message });
@@ -45,6 +48,7 @@ export default function Login() {
       <AuthCard title="Enter your code">
         <OtpStep
           email={sentTo}
+          expiresInMinutes={minutes}
           onChangeEmail={() => setSentTo(null)}
           onVerified={(u) => navigate(next ?? roleHome(u.role), { replace: true })}
         />

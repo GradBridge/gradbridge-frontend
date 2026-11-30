@@ -1,11 +1,30 @@
 import axios, { AxiosError } from 'axios';
-import { AppError } from '@/types';
+import { AppError, KNOWN_ERROR_CODES } from '@/types';
 import type { ErrorCode } from '@/types';
 import { API_URL } from '@/utils/constants';
 
 export const TOKEN_KEY = 'gradshark.token';
 
 export const http = axios.create({ baseURL: API_URL, timeout: 15000 });
+
+/** Fired when the server says the token is missing or expired; AuthProvider logs the user out. */
+export const UNAUTHENTICATED_EVENT = 'gradshark:unauthenticated';
+
+http.interceptors.response.use(
+  (res) => res,
+  (error) => {
+    const url: string = error?.config?.url ?? '';
+    // a failed login code is a 401 too, but it is not an expired session
+    if (
+      error?.response?.status === 401 &&
+      !url.startsWith('/auth/otp') &&
+      typeof window !== 'undefined'
+    ) {
+      window.dispatchEvent(new Event(UNAUTHENTICATED_EVENT));
+    }
+    return Promise.reject(error);
+  },
+);
 
 http.interceptors.request.use((config) => {
   const token = typeof sessionStorage !== 'undefined' ? sessionStorage.getItem(TOKEN_KEY) : null;
@@ -36,9 +55,13 @@ export function toAppError(e: unknown): AppError {
               ? 'CONFLICT'
               : status === 422
                 ? 'VALIDATION'
-                : 'NETWORK';
+                : status >= 500
+                  ? 'INTERNAL_ERROR'
+                  : 'NETWORK';
+    // an unknown code (newer server) is treated by status, never shown raw
+    const code = data?.code && KNOWN_ERROR_CODES.includes(data.code) ? data.code : fallback;
     return new AppError(
-      data?.code ?? fallback,
+      code,
       data?.message ?? 'Something went wrong. Nothing was changed.',
       status,
       data?.details,
