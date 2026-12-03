@@ -1,0 +1,13 @@
+export * as authApi from './auth';
+export * as projectsApi from './projects';
+export * as teamsApi from './teams';
+export * as tasksApi from './tasks';
+export * as reportsApi from './reports';
+export * as communicationApi from './communication';
+export * as doctorApi from './doctor';
+export * as companiesApi from './companies';
+export * as challengesApi from './challenges';
+export * as eventsApi from './events';
+export * as notificationsApi from './notifications';
+export * as usersApi from './users';
+export * as adminApi from './admin';
