@@ -1,0 +1,33 @@
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--sp-4) var(--sp-5);
+  flex-wrap: wrap;
+}
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  min-width: 0;
+  flex: 1 1 320px;
+}
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2);
+}
+.desc {
+  max-width: 70ch;
+  color: var(--ink-2);
+}
+.action {
+  flex: none;
+}
+@media (max-width: 599px) {
+  .action,
+  .action > * {
+    width: 100%;
+  }
+}

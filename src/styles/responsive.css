@@ -1,0 +1,131 @@
+/*
+ * Breakpoints (mobile-first thinking, desktop-first rules):
+ *   desktop  >= 1024px : 248px sidebar + 64px top bar
+ *   tablet   600-1023  : 72px icon rail
+ *   mobile   < 600     : drawer, stacked tables, bottom sheets
+ * Custom properties cannot be used inside @media, so the numbers are repeated here.
+ */
+
+/* ---------- App shell grid ---------- */
+.shell {
+  display: grid;
+  grid-template-columns: var(--sb) minmax(0, 1fr);
+  grid-template-rows: var(--tb) minmax(0, 1fr) auto;
+  grid-template-areas:
+    'sidebar topbar'
+    'sidebar main'
+    'sidebar footer';
+  min-height: 100vh;
+}
+.shell-sidebar {
+  grid-area: sidebar;
+}
+.shell-sidebar-inner {
+  position: sticky;
+  inset-block-start: 0;
+  height: 100vh;
+}
+.shell-main:focus {
+  outline: none;
+}
+.shell-topbar {
+  grid-area: topbar;
+}
+.shell-main {
+  grid-area: main;
+  min-width: 0;
+  padding: var(--pad);
+}
+.shell-footer {
+  grid-area: footer;
+}
+
+/* Public shell has no sidebar */
+.shell--public {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-areas:
+    'topbar'
+    'main'
+    'footer';
+}
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+}
+
+/* Page padding scale */
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+}
+
+/* Responsive helper grids */
+.grid-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sp-5);
+}
+
+@media (max-width: 1023px) {
+  .shell {
+    grid-template-columns: var(--sb-rail) minmax(0, 1fr);
+  }
+  .shell-main {
+    padding: var(--sp-5);
+  }
+  .shell--public {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .grid-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 599px) {
+  .shell,
+  .shell--public {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'topbar'
+      'main'
+      'footer';
+  }
+  .shell-sidebar {
+    display: none; /* replaced by the drawer */
+  }
+  .shell-main {
+    padding: var(--sp-4);
+  }
+  .grid-cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .page {
+    gap: var(--sp-6);
+  }
+}
+
+/* Visibility helpers */
+@media (max-width: 599px) {
+  .hide-mobile {
+    display: none !important;
+  }
+}
+@media (min-width: 600px) {
+  .show-mobile-only {
+    display: none !important;
+  }
+}
+@media (max-width: 1023px) {
+  .hide-tablet-down {
+    display: none !important;
+  }
+}
+@media (min-width: 1024px) {
+  .show-tablet-down-only {
+    display: none !important;
+  }
+}

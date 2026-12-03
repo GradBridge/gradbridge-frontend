@@ -1,0 +1,65 @@
+.list {
+  display: flex;
+  gap: var(--sp-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.step {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-width: 0;
+  padding-block-start: var(--sp-3);
+  border-block-start: 4px solid var(--line);
+  color: var(--ink-3);
+  font-weight: 600;
+}
+.done {
+  border-block-start-color: var(--cta);
+  color: var(--ink);
+}
+.current {
+  border-block-start-color: var(--brand);
+  color: var(--ink);
+}
+.dot {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid var(--ink-3);
+  background: var(--surface);
+  font-size: max(var(--fs-sm), var(--fs-min));
+}
+.done .dot {
+  background: var(--cta);
+  border-color: var(--cta);
+  color: var(--surface);
+}
+.current .dot {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: var(--surface);
+}
+.label {
+  min-width: 0;
+}
+@media (max-width: 599px) {
+  /* Only the current step keeps its label on small screens */
+  .step:not(.current) .label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+  }
+  .current {
+    flex: 3;
+  }
+}

@@ -1,0 +1,31 @@
+.list {
+  display: flex;
+  gap: var(--sp-1);
+  border-block-end: 1px solid var(--line);
+  overflow-x: auto;
+}
+.tab {
+  flex: none;
+  min-height: var(--target);
+  padding: 0 var(--sp-4);
+  background: transparent;
+  border: 0;
+  border-block-end: 3px solid transparent;
+  color: var(--ink-2);
+  font-weight: 600;
+}
+.tab:hover:not(:disabled) {
+  color: var(--ink);
+  background: var(--line-2);
+}
+.tab:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.selected {
+  color: var(--cta);
+  border-block-end-color: var(--cta);
+}
+.panel {
+  padding-block-start: var(--sp-5);
+}
