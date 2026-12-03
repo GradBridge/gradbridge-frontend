@@ -1,5 +1,28 @@
 # INTEGRATION (frontend + backend)
 
+## Where we stopped
+Work was stopped on request in the middle of step 8. Both repos are committed (frontend `wip: phase 6 and step 7 fixes`).
+
+### DONE
+- Steps 1 to 5: backend installed and running, seed synced, real HTTP layer matches `docs/API_CONTRACT.md`, all 6 demo accounts and every page checked against the real backend (0 failures), Playwright journey `e2e/main-journey.spec.ts` passing (about 40 s).
+- Step 6 (Phase 6): `scripts/audit-ui.mjs` run before and after on 60 routes x 4 widths. After: 0 overflow, 0 controls under 44 px, 0 text under 12 px, 0 axe violations, 1 h1 per page. Reports: `docs/audits/6.1` to `6.4` plus the raw JSON. Fixes: table scroll wrapper (overflow at 768), `.link-target` for 5 small links, toast region renamed "Messages" (landmark clash), CSS that used non-existent tokens now uses the real ones, "e-mail" spelling. New generic test `src/test/states.test.tsx` (error state with Try again on 41 data pages) passes.
+- Step 7: `WorkspaceGate` is now one shared component (`src/components/workspace`); the mock `getMyWorkspace()` / `membershipOf` now keep a published or withdrawn project (like the real backend, which already did); sidebar **Chat** item shows the unread count (`useChatUnread`, `src/utils/chatUnread.ts`); tests added for both.
+- Step 8, partly: `docs/DEMO_SCRIPT.md` and `docs/RELEASE_CHECKLIST.md` are written.
+- Backend: interest message may be empty and a declined request no longer blocks a new one (service, test, contract and NOTES #25).
+
+### NOT VERIFIED
+- **The last full `scripts/check.sh` run did NOT pass**: it stopped at lint (21 errors, all in `scripts/audit-ui.mjs`, which uses browser globals inside `page.evaluate`). I then added a browser-globals block for that file in `eslint.config.js`, but I did not re-run the whole gate, so lint, the full test suite and the build have not been confirmed after the step 6 and step 7 changes.
+- What WAS run after those changes and passed: typecheck; `src/services`, `src/features/student`, `src/layouts` (36 tests), Toast, Table and shared tests; `src/test/states.test.tsx` (41 tests). Before the step 7 changes the full gate was green (see the step 3-5 entries).
+- Backend: the full `npm test` (272 tests) was NOT re-run after the interest-rule change. `npm test -- test/company.spec.ts` passes (25 tests) and `npm run check:shapes` reported no differences.
+- The end-to-end journey was last run before the step 6 and 7 changes.
+
+### REMAINS (step 8 and closing)
+1. Run `./scripts/check.sh` in the frontend and fix whatever fails (lint first). Run `npm test` and `npm run check:shapes` in the backend. Re-run the Playwright journey (`docs/E2E.md`).
+2. `docs/RELEASE_CHECKLIST.md` mentions `npm run check:size`, but **that script does not exist yet**: add `scripts/check-size.mjs` (gzip budgets are in the checklist) and the `check:size` entry in `package.json`, or remove the line.
+3. Write the README section "running frontend + backend together" (frontend `README.md`, plus a backend `README.md`). The offline install steps are in the Status list below (step 1).
+4. Tick the release checklist after the runs above, update both `PROGRESS.md` files, and refresh `docs/API_CONTRACT.md` from the backend if the backend changed again.
+
+---
 Running log of the integration work. Newest step last. Repos: `gradshark` (frontend) and `gradshark-api` (backend).
 This file is kept identical in both repos.
 
