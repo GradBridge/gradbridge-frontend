@@ -26,6 +26,14 @@ describe('Saved projects and compare', () => {
     await user.click(boxes[1]);
     await user.click(screen.getByRole('button', { name: /Compare selected/ }));
     const rows = (await screen.findAllByRole('rowheader')).map((r) => r.textContent);
-    expect(rows).toEqual(['Field', 'Readiness', 'Technologies', 'Supervisor', 'Results', 'Privacy level', 'Status of my request']);
+    expect(rows).toEqual([
+      'Field',
+      'Readiness',
+      'Technologies',
+      'Supervisor',
+      'Results',
+      'Privacy level',
+      'Status of my request',
+    ]);
   });
 });

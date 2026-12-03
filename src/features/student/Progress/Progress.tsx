@@ -27,7 +27,7 @@ const TONE: Record<ProgressHealth, ProgressTone> = {
 /** Progress pages (view only): overview, timeline (Gantt) and participation, one tab each. */
 export default function Progress({ tab }: { tab?: TabId }) {
   const params = useParams();
-  const current: TabId = tab ?? (TAB_IDS.find((t) => t === params.tab) ?? 'overview');
+  const current: TabId = tab ?? TAB_IDS.find((t) => t === params.tab) ?? 'overview';
   const workspace = useQuery({ queryKey: qk.workspace, queryFn: teamsApi.getMyWorkspace });
   return (
     <QueryState query={workspace}>
@@ -38,7 +38,11 @@ export default function Progress({ tab }: { tab?: TabId }) {
           <EmptyState
             headingLevel={1}
             icon={<BarChart3 size={28} />}
-            title={ws.membership === 'pending' ? "Waiting for the leader's approval" : 'You are not in a team yet'}
+            title={
+              ws.membership === 'pending'
+                ? "Waiting for the leader's approval"
+                : 'You are not in a team yet'
+            }
             description="Progress shows up here once you are an active member of a team."
             action={
               <Link to={paths.student.dashboard} className={buttonStyles('primary')}>
@@ -56,17 +60,17 @@ function ProgressView({ team, tab }: { team: TeamDetail; tab: TabId }) {
   const { user } = useAuth();
   const navigate = useNavigate();
   const phone = useMediaQuery('(max-width: 767px)');
-  const tasksQ = useQuery({ queryKey: qk.tasks(team.id), queryFn: () => tasksApi.listTasks(team.id) });
+  const tasksQ = useQuery({
+    queryKey: qk.tasks(team.id),
+    queryFn: () => tasksApi.listTasks(team.id),
+  });
   const members = team.members.filter((m) => m.state === 'active');
   const nameOf = (id: string | null) =>
     id ? (members.find((m) => m.studentId === id)?.name ?? 'Former member') : 'Unassigned';
 
   return (
     <div className="page">
-      <PageHeader
-        title="Progress"
-        description={`${team.projectName} · ${team.name}`}
-      />
+      <PageHeader title="Progress" description={`${team.projectName} · ${team.name}`} />
       <QueryState query={tasksQ} loading="cards">
         {(tasks) => (
           <Tabs
@@ -119,13 +123,18 @@ function Overview({
   const overdue = overdueCount(tasks, now);
   const done = tasks.filter((t) => t.status === 'done').length;
   const phases = phaseProgress(tasks);
-  const current = phases.find((p) => p.total > 0 && p.percent < 100)?.phase ?? phases[phases.length - 1].phase;
+  const current =
+    phases.find((p) => p.total > 0 && p.percent < 100)?.phase ?? phases[phases.length - 1].phase;
   return (
     <div className={styles.stack}>
       <div className={styles.summary}>
         <StatusBadge kind="health" value={health} />
         <span>Current phase: {current}</span>
-        <span>{overdue === 0 ? 'No overdue tasks' : `${overdue} overdue task${overdue === 1 ? '' : 's'}`}</span>
+        <span>
+          {overdue === 0
+            ? 'No overdue tasks'
+            : `${overdue} overdue task${overdue === 1 ? '' : 's'}`}
+        </span>
       </div>
       <ProgressBar
         label="Overall project progress"

@@ -6,3 +6,4 @@ export { useAuth } from './useAuth';
 export { usePreferences } from './usePreferences';
 export { useUnreadCount } from './useUnreadCount';
 export { useHashScroll } from './useHashScroll';
+export { useChatUnread } from './useChatUnread';

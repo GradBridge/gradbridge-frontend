@@ -40,7 +40,7 @@ export interface NavItem {
   match?: string;
   /** Match the path exactly. */
   end?: boolean;
-  badge?: 'notifications';
+  badge?: 'notifications' | 'chat';
   action?: 'logout';
 }
 export interface NavGroup {
@@ -108,7 +108,7 @@ export const SIDEBAR: Record<Role, SidebarConfig> = {
         id: 'comm',
         label: 'Communication',
         items: [
-          top('chat', 'Chat', MessageSquare, paths.student.chat),
+          top('chat', 'Chat', MessageSquare, paths.student.chat, { badge: 'chat' }),
           top('qa', 'Q&A', MessagesSquare, paths.student.qa),
         ],
       },

@@ -94,7 +94,7 @@ export default function DoctorAccounts() {
 
       <p className="caption">
         Every invitation is written to{' '}
-        <Link to={paths.admin.audit} className={styles.link}>
+        <Link to={paths.admin.audit} className={`${styles.link} link-target`}>
           Audit / Activity
         </Link>
         .

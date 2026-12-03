@@ -7,7 +7,9 @@ beforeEach(() => setViewport(1280));
 describe('Company challenges', () => {
   it('unverified companies cannot post', async () => {
     await renderApp('/company/challenges', DEMO.newco);
-    expect(await screen.findByText(/Only verified companies can post challenges/)).toBeInTheDocument();
+    expect(
+      await screen.findByText(/Only verified companies can post challenges/),
+    ).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'New challenge' })).toBeDisabled();
   });
 

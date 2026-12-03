@@ -38,7 +38,9 @@ describe('Tasks: board and list', () => {
     await screen.findByRole('heading', { name: /^To do/ });
     await user.click(screen.getByRole('radio', { name: 'List' }));
     const table = await screen.findByRole('table', { name: 'All team tasks' });
-    expect(within(table).getByRole('rowheader', { name: 'Build the chat interface' })).toBeVisible();
+    expect(
+      within(table).getByRole('rowheader', { name: 'Build the chat interface' }),
+    ).toBeVisible();
     await user.click(screen.getByRole('radio', { name: 'Board' }));
     expect(await screen.findByRole('heading', { name: /^To do/ })).toBeInTheDocument();
   });
@@ -116,7 +118,9 @@ describe('Tasks: members update their own tasks', () => {
     await user.click(form.getByRole('button', { name: 'Save update' }));
     await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
 
-    expect(await screen.findByRole('heading', { name: `Done (${count('done')})` })).toBeInTheDocument();
+    expect(
+      await screen.findByRole('heading', { name: `Done (${count('done')})` }),
+    ).toBeInTheDocument();
     expect(count('done')).toBe(9);
     expect(screen.getAllByText(/9 of 18 tasks done/)).not.toHaveLength(0);
     expect(screen.getByRole('progressbar', { name: 'Project progress' })).toHaveAttribute(

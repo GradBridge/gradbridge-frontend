@@ -13,8 +13,14 @@ import styles from './CompanyDashboard.module.css';
 
 export default function CompanyDashboard() {
   const { company, isVerified } = useCompanyStatus();
-  const requests = useQuery({ queryKey: qk.contactRequests, queryFn: companiesApi.listContactRequests });
-  const challenges = useQuery({ queryKey: qk.challenges.mine, queryFn: challengesApi.listMyChallenges });
+  const requests = useQuery({
+    queryKey: qk.contactRequests,
+    queryFn: companiesApi.listContactRequests,
+  });
+  const challenges = useQuery({
+    queryKey: qk.challenges.mine,
+    queryFn: challengesApi.listMyChallenges,
+  });
   const saved = useQuery({ queryKey: qk.saved, queryFn: companiesApi.listSavedProjectIds });
   const savedProjects = useQueries({
     queries: (saved.data ?? []).slice(0, 3).map((id) => ({
@@ -23,8 +29,12 @@ export default function CompanyDashboard() {
     })),
   });
 
-  const active = challenges.data?.filter((c) => c.status === 'published' && new Date(c.deadline) > new Date());
-  const pending = requests.data?.filter((r) => r.status === 'pending' || r.status === 'student_accepted');
+  const active = challenges.data?.filter(
+    (c) => c.status === 'published' && new Date(c.deadline) > new Date(),
+  );
+  const pending = requests.data?.filter(
+    (r) => r.status === 'pending' || r.status === 'student_accepted',
+  );
 
   return (
     <div className="page">
@@ -52,21 +62,29 @@ export default function CompanyDashboard() {
 
       {company && !isVerified && (
         <Alert tone="warning" title="Verification needed">
-          Until the college verifies your company you can browse projects but not show interest, post challenges or
-          book job-fair slots.{' '}
-          <Link to={paths.company.verification}>See your verification status</Link>.
+          Until the college verifies your company you can browse projects but not show interest,
+          post challenges or book job-fair slots.{' '}
+          <Link to={paths.company.verification} className="link-target">
+            See your verification status
+          </Link>
+          .
         </Alert>
       )}
       {isVerified && (
         <p className="caption">
-          <ShieldCheck size={14} aria-hidden="true" /> Verified means the college checked your company, so you can show
-          interest, post challenges and book job-fair slots. You never see student contact details; the college
-          arranges every contact.
+          <ShieldCheck size={14} aria-hidden="true" /> Verified means the college checked your
+          company, so you can show interest, post challenges and book job-fair slots. You never see
+          student contact details; the college arranges every contact.
         </p>
       )}
 
       <section aria-label="Summary" className={styles.stats}>
-        <StatCard label="Saved projects" value={saved.data?.length ?? '–'} icon={<Bookmark size={20} />} to={paths.company.projects} />
+        <StatCard
+          label="Saved projects"
+          value={saved.data?.length ?? '–'}
+          icon={<Bookmark size={20} />}
+          to={paths.company.projects}
+        />
         <StatCard
           label="Contact requests"
           value={requests.data?.length ?? '–'}
@@ -74,7 +92,12 @@ export default function CompanyDashboard() {
           icon={<Inbox size={20} />}
           to={paths.company.requests}
         />
-        <StatCard label="Active challenges" value={active?.length ?? '–'} icon={<Briefcase size={20} />} to={paths.company.challenges} />
+        <StatCard
+          label="Active challenges"
+          value={active?.length ?? '–'}
+          icon={<Briefcase size={20} />}
+          to={paths.company.challenges}
+        />
       </section>
 
       <div className={styles.cols}>
@@ -84,7 +107,12 @@ export default function CompanyDashboard() {
             query={requests}
             loading="list"
             isEmpty={(d) => d.length === 0}
-            empty={<EmptyState title="No contact requests" description="Show interest in a project to start one." />}
+            empty={
+              <EmptyState
+                title="No contact requests"
+                description="Show interest in a project to start one."
+              />
+            }
           >
             {(data) => (
               <Card padded={false}>
@@ -112,7 +140,12 @@ export default function CompanyDashboard() {
             query={challenges}
             loading="list"
             isEmpty={(d) => d.length === 0}
-            empty={<EmptyState title="No challenges yet" description="Post a real problem for student teams." />}
+            empty={
+              <EmptyState
+                title="No challenges yet"
+                description="Post a real problem for student teams."
+              />
+            }
           >
             {(data) => (
               <Card padded={false}>
@@ -140,7 +173,12 @@ export default function CompanyDashboard() {
           query={saved}
           loading="list"
           isEmpty={(d) => d.length === 0}
-          empty={<EmptyState title="No saved projects" description="Save projects you like to compare them." />}
+          empty={
+            <EmptyState
+              title="No saved projects"
+              description="Save projects you like to compare them."
+            />
+          }
         >
           {() => (
             <Card>
@@ -148,7 +186,9 @@ export default function CompanyDashboard() {
                 {savedProjects.map((q, i) =>
                   q.data ? (
                     <li key={q.data.id}>
-                      <Link to={paths.project(q.data.id)}>{q.data.name}</Link>
+                      <Link to={paths.project(q.data.id)} className="link-target">
+                        {q.data.name}
+                      </Link>
                     </li>
                   ) : (
                     <li key={i} className="caption">

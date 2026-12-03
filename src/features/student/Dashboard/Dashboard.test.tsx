@@ -103,7 +103,7 @@ describe('nextMeetingDate', () => {
     const d = nextMeetingDate({ day: 0, time: '11:00' }, fri); // Sunday
     expect(formatMeeting(d)).toBe('Sunday 29 Nov, 11:00');
   });
-  it('rolls over to next week when today\'s time has passed', () => {
+  it("rolls over to next week when today's time has passed", () => {
     const fri = new Date(2026, 10, 27, 13, 0);
     expect(formatMeeting(nextMeetingDate({ day: 5, time: '11:00' }, fri))).toBe(
       'Friday 4 Dec, 11:00',

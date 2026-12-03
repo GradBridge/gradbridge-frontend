@@ -63,11 +63,15 @@ describe('Progress: timeline (Gantt)', () => {
     const gantt = await screen.findByRole('region', { name: /Project timeline/ });
     expect(gantt).toHaveAttribute('tabindex', '0');
     for (const phase of ['Proposal', 'SRS', 'Design', 'Implementation', 'Testing', 'Documentation'])
-      expect(within(gantt).getByRole('heading', { name: new RegExp(`^${phase} · \\d+%`) })).toBeInTheDocument();
+      expect(
+        within(gantt).getByRole('heading', { name: new RegExp(`^${phase} · \\d+%`) }),
+      ).toBeInTheDocument();
     expect(within(gantt).getByText('Build the chat interface')).toBeInTheDocument();
     expect(within(gantt).getByText('Today')).toBeInTheDocument();
     // every task has a status written next to its bar
-    expect(within(gantt).getAllByText(/^(Done|Done late|In progress|To do|Overdue), /).length).toBe(18);
+    expect(within(gantt).getAllByText(/^(Done|Done late|In progress|To do|Overdue), /).length).toBe(
+      18,
+    );
     expect(within(gantt).getAllByText(/^Overdue, /)).toHaveLength(1);
     expect(screen.getByText(/Solid = done, striped = in progress/)).toBeInTheDocument();
     expect(await axe(container)).toHaveNoViolations();
@@ -88,11 +92,16 @@ describe('Progress: participation', () => {
     expect(await screen.findByText('Total: 100%')).toBeInTheDocument();
     const bars = screen.getAllByRole('progressbar', { name: /participation$/ });
     expect(bars).toHaveLength(4);
-    const sum = bars.reduce((s: number, b: HTMLElement) => s + Number(b.getAttribute('aria-valuenow')), 0);
+    const sum = bars.reduce(
+      (s: number, b: HTMLElement) => s + Number(b.getAttribute('aria-valuenow')),
+      0,
+    );
     expect(sum).toBe(100);
     expect(screen.getByText(/Mariam Khaled: 15%/)).toBeInTheDocument();
     expect(screen.getByText(/Nour Hassan \(you\): \d+%/)).toBeInTheDocument();
-    expect(screen.getAllByText(/tasks? done · \d+ explained submissions? · \d+ messages?/)).toHaveLength(4);
+    expect(
+      screen.getAllByText(/tasks? done · \d+ explained submissions? · \d+ messages?/),
+    ).toHaveLength(4);
     expect(await axe(container)).toHaveNoViolations();
   });
 

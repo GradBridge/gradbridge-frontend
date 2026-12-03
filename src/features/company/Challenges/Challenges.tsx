@@ -5,7 +5,17 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { Link } from 'react-router-dom';
 import { Briefcase } from 'lucide-react';
-import { Alert, Button, Card, EmptyState, Input, Sheet, Table, Textarea, type Column } from '@/components/ui';
+import {
+  Alert,
+  Button,
+  Card,
+  EmptyState,
+  Input,
+  Sheet,
+  Table,
+  Textarea,
+  type Column,
+} from '@/components/ui';
 import { PageHeader, StatusBadge } from '@/components/patterns';
 import { QueryState } from '@/components/states';
 import { useCompanyStatus } from '@/hooks/useCompanyStatus';
@@ -39,7 +49,10 @@ function NewChallengeSheet({ onClose }: { onClose: () => void }) {
     register,
     handleSubmit,
     formState: { errors },
-  } = useForm<Values>({ resolver: zodResolver(schema), defaultValues: { title: '', description: '', deadline: '' } });
+  } = useForm<Values>({
+    resolver: zodResolver(schema),
+    defaultValues: { title: '', description: '', deadline: '' },
+  });
   const create = useMutation({
     mutationFn: (v: Values) =>
       challengesApi.createChallenge({
@@ -52,7 +65,11 @@ function NewChallengeSheet({ onClose }: { onClose: () => void }) {
       toast.success('Challenge sent for review', 'The college checks it before it is published.');
       onClose();
     },
-    onError: (e) => toast.error('Could not create the challenge', isAppError(e) ? e.message : 'Nothing was saved.'),
+    onError: (e) =>
+      toast.error(
+        'Could not create the challenge',
+        isAppError(e) ? e.message : 'Nothing was saved.',
+      ),
   });
   return (
     <Sheet
@@ -69,10 +86,27 @@ function NewChallengeSheet({ onClose }: { onClose: () => void }) {
         </>
       }
     >
-      <form id="challenge-form" noValidate className={styles.form} onSubmit={handleSubmit((v) => create.mutate(v))}>
+      <form
+        id="challenge-form"
+        noValidate
+        className={styles.form}
+        onSubmit={handleSubmit((v) => create.mutate(v))}
+      >
         <Input label="Title" required error={errors.title?.message} {...register('title')} />
-        <Textarea label="Description" required rows={6} error={errors.description?.message} {...register('description')} />
-        <Input label="Deadline" type="date" required error={errors.deadline?.message} {...register('deadline')} />
+        <Textarea
+          label="Description"
+          required
+          rows={6}
+          error={errors.description?.message}
+          {...register('description')}
+        />
+        <Input
+          label="Deadline"
+          type="date"
+          required
+          error={errors.deadline?.message}
+          {...register('deadline')}
+        />
       </form>
     </Sheet>
   );
@@ -90,7 +124,12 @@ function Proposals({ challenge }: { challenge: ChallengeView }) {
         query={query}
         loading="list"
         isEmpty={(d) => d.length === 0}
-        empty={<EmptyState title="No proposals yet" description="Student teams can send proposals while the challenge is open." />}
+        empty={
+          <EmptyState
+            title="No proposals yet"
+            description="Student teams can send proposals while the challenge is open."
+          />
+        }
       >
         {(rows) => (
           <ul className={styles.list}>
@@ -104,7 +143,9 @@ function Proposals({ challenge }: { challenge: ChallengeView }) {
                       Linked project: <Link to={paths.project(p.projectId)}>View project</Link>
                     </p>
                   )}
-                  <p className="caption">Sent {formatDate(p.createdAt)}. Contact goes through the college.</p>
+                  <p className="caption">
+                    Sent {formatDate(p.createdAt)}. Contact goes through the college.
+                  </p>
                 </Card>
               </li>
             ))}
@@ -122,10 +163,31 @@ export default function Challenges() {
   const query = useQuery({ queryKey: qk.challenges.mine, queryFn: challengesApi.listMyChallenges });
 
   const columns: Column<ChallengeView>[] = [
-    { key: 'title', header: 'Challenge', mobileLabel: 'Challenge', rowHeader: true, render: (c) => c.title },
-    { key: 'status', header: 'Status', mobileLabel: 'Status', render: (c) => <StatusBadge kind="challenge" value={shownStatus(c)} /> },
-    { key: 'deadline', header: 'Deadline', mobileLabel: 'Deadline', render: (c) => formatDate(c.deadline) },
-    { key: 'proposals', header: 'Proposals', mobileLabel: 'Proposals', render: (c) => c.proposalCount },
+    {
+      key: 'title',
+      header: 'Challenge',
+      mobileLabel: 'Challenge',
+      rowHeader: true,
+      render: (c) => c.title,
+    },
+    {
+      key: 'status',
+      header: 'Status',
+      mobileLabel: 'Status',
+      render: (c) => <StatusBadge kind="challenge" value={shownStatus(c)} />,
+    },
+    {
+      key: 'deadline',
+      header: 'Deadline',
+      mobileLabel: 'Deadline',
+      render: (c) => formatDate(c.deadline),
+    },
+    {
+      key: 'proposals',
+      header: 'Proposals',
+      mobileLabel: 'Proposals',
+      render: (c) => c.proposalCount,
+    },
   ];
 
   return (

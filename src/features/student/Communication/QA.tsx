@@ -13,7 +13,7 @@ import { formatDate } from '@/utils/format';
 import { AskDialog } from './components/AskDialog';
 import { CommunicationNav } from './components/CommunicationNav';
 import { QuestionThread, statusText } from './components/QuestionThread';
-import { WorkspaceGate } from './components/WorkspaceGate';
+import { WorkspaceGate } from '@/components/workspace';
 import styles from './Communication.module.css';
 
 export default function QA() {

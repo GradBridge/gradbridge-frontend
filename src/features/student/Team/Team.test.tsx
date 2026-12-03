@@ -55,11 +55,15 @@ describe('Team: leader view (student@…)', () => {
   it('accepting a request moves the student into Members and updates both counts', async () => {
     const user = userEvent.setup();
     const { name } = await openTeamWithPending();
-    expect(await screen.findByRole('heading', { name: 'Pending requests (1)' })).toBeInTheDocument();
+    expect(
+      await screen.findByRole('heading', { name: 'Pending requests (1)' }),
+    ).toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: `Accept ${name}` }));
 
-    expect(await screen.findByRole('heading', { name: 'Pending requests (0)' })).toBeInTheDocument();
+    expect(
+      await screen.findByRole('heading', { name: 'Pending requests (0)' }),
+    ).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Members (5)' })).toBeInTheDocument();
     expect(await screen.findByText(`${name} joined the team`)).toBeInTheDocument(); // toast
     expect(db().memberships.find((m) => m.id === 'm-test-pending')?.state).toBe('active');
@@ -74,7 +78,9 @@ describe('Team: leader view (student@…)', () => {
     expect(dialog.getByRole('button', { name: 'Reject request' })).toBeInTheDocument();
     await user.click(dialog.getByRole('button', { name: 'Reject request' }));
 
-    expect(await screen.findByRole('heading', { name: 'Pending requests (0)' })).toBeInTheDocument();
+    expect(
+      await screen.findByRole('heading', { name: 'Pending requests (0)' }),
+    ).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Members (4)' })).toBeInTheDocument();
     expect(db().memberships.find((m) => m.id === 'm-test-pending')?.state).toBe('rejected');
   });
@@ -108,7 +114,9 @@ describe('Team: leader view (student@…)', () => {
   it('the leader row has no actions menu', async () => {
     await renderApp('/student/team', DEMO.student);
     await screen.findByRole('button', { name: 'Actions for Omar Salah' });
-    expect(screen.queryByRole('button', { name: 'Actions for Nour Hassan' })).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole('button', { name: 'Actions for Nour Hassan' }),
+    ).not.toBeInTheDocument();
   });
 
   it('making someone else leader hands over the leader-only tools', async () => {

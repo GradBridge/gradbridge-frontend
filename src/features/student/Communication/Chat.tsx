@@ -12,8 +12,8 @@ import { qk } from '@/services/queryKeys';
 import { isAppError, type ChatMessage } from '@/types';
 import { formatTime } from '@/utils/format';
 import { CommunicationNav } from './components/CommunicationNav';
-import { WorkspaceGate, type ActiveWorkspace } from './components/WorkspaceGate';
-import { markSeen, readSeen } from './unread';
+import { WorkspaceGate, type ActiveWorkspace } from '@/components/workspace';
+import { markSeen, readSeen } from '@/utils/chatUnread';
 import styles from './Communication.module.css';
 
 const PAGE = 20;

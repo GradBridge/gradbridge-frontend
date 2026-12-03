@@ -1,0 +1,10 @@
+PAGES 60
+overflow 0
+small-controls 0
+tiny-text 0
+axe 0
+h1 0
+coming-soon 0
+multi-primary 0
+
+

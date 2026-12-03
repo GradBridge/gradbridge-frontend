@@ -16,7 +16,7 @@ describe('Toast', () => {
   it('announces in a polite live region and can be dismissed', async () => {
     const { container } = renderUI(<Demo />);
     await userEvent.click(screen.getByRole('button', { name: 'Save' }));
-    const region = screen.getByRole('region', { name: 'Notifications' });
+    const region = screen.getByRole('region', { name: 'Messages' });
     expect(region).toHaveAttribute('aria-live', 'polite');
     expect(screen.getByText('Preferences updated')).toBeInTheDocument();
     await expectNoA11yViolations(container);

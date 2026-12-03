@@ -19,7 +19,7 @@
 .navLink[aria-current='page'] {
   background: var(--brand);
   border-color: var(--brand);
-  color: #fff;
+  color: var(--surface);
 }
 .statusText {
   font-size: max(var(--fs-sm), var(--fs-min));

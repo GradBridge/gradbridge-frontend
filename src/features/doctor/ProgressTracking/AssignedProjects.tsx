@@ -17,7 +17,11 @@ const columns: Column<TeamSummary>[] = [
     header: 'Team',
     mobileLabel: 'Team',
     rowHeader: true,
-    render: (t) => <Link to={paths.doctor.team(t.teamId)}>{t.teamName}</Link>,
+    render: (t) => (
+      <Link to={paths.doctor.team(t.teamId)} className="link-target">
+        {t.teamName}
+      </Link>
+    ),
   },
   { key: 'project', header: 'Project', mobileLabel: 'Project', render: (t) => t.projectName },
   {
@@ -25,7 +29,11 @@ const columns: Column<TeamSummary>[] = [
     header: 'Progress',
     mobileLabel: 'Progress',
     render: (t) => (
-      <ProgressBar value={t.progress} label={`${t.teamName} progress`} tone={HEALTH_TONE[t.health]} />
+      <ProgressBar
+        value={t.progress}
+        label={`${t.teamName} progress`}
+        tone={HEALTH_TONE[t.health]}
+      />
     ),
   },
   {
@@ -68,7 +76,12 @@ export default function AssignedProjects() {
         }
       >
         {(rows) => (
-          <Table caption="Assigned projects" columns={columns} rows={rows} rowKey={(r) => r.teamId} />
+          <Table
+            caption="Assigned projects"
+            columns={columns}
+            rows={rows}
+            rowKey={(r) => r.teamId}
+          />
         )}
       </QueryState>
     </div>

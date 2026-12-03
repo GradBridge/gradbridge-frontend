@@ -14,7 +14,9 @@ describe('Job fairs and QR preview', () => {
     await user.click(screen.getByRole('button', { name: 'Release slot' }));
     const book = await screen.findByRole('button', { name: 'Book slot' });
     expect(book).toBeDisabled();
-    const free = (await screen.findAllByRole('radio')).find((r) => !(r as HTMLInputElement).disabled)!;
+    const free = (await screen.findAllByRole('radio')).find(
+      (r) => !(r as HTMLInputElement).disabled,
+    )!;
     await user.click(free);
     await user.click(book);
     expect(await screen.findByText(/You are booked at/)).toBeInTheDocument();
@@ -22,11 +24,15 @@ describe('Job fairs and QR preview', () => {
 
   it('QR preview is limited: no student contact details, no code or report', async () => {
     await renderApp('/company/preview/not-a-token', DEMO.company);
-    expect(await screen.findByRole('heading', { name: /QR code not recognised/ })).toBeInTheDocument();
+    expect(
+      await screen.findByRole('heading', { name: /QR code not recognised/ }),
+    ).toBeInTheDocument();
   });
 
   it('unverified companies are denied the preview', async () => {
     await renderApp('/company/preview/anything', DEMO.newco);
-    expect(await screen.findByRole('heading', { name: /Verified companies only/ })).toBeInTheDocument();
+    expect(
+      await screen.findByRole('heading', { name: /Verified companies only/ }),
+    ).toBeInTheDocument();
   });
 });

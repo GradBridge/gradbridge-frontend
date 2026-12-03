@@ -68,7 +68,9 @@ export function NewTaskSheet({ teamId, members, onClose }: Props) {
         setError(field as keyof FormValues, { type: 'server', message: e.message });
         return;
       }
-      setFormError(`${e instanceof Error ? e.message : 'Something went wrong.'} Nothing was saved.`);
+      setFormError(
+        `${e instanceof Error ? e.message : 'Something went wrong.'} Nothing was saved.`,
+      );
     },
   });
 
@@ -111,7 +113,13 @@ export function NewTaskSheet({ teamId, members, onClose }: Props) {
             </option>
           ))}
         </Select>
-        <Input label="Title" required autoComplete="off" error={errors.title?.message} {...register('title')} />
+        <Input
+          label="Title"
+          required
+          autoComplete="off"
+          error={errors.title?.message}
+          {...register('title')}
+        />
         <Textarea
           label="Description (optional)"
           rows={3}

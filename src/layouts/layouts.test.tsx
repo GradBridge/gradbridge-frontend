@@ -125,6 +125,29 @@ describe('sidebar per role (section 4.9)', () => {
   });
 });
 
+describe('chat badge in the student sidebar', () => {
+  it('shows teammates’ new messages on Chat and clears them when the chat is opened', async () => {
+    const user = userEvent.setup();
+    await renderApp('/student/tasks', DEMO.student, () => {
+      // the student last looked long ago: everything the others wrote since then is new
+      localStorage.setItem('gradshark.chatSeen.u-nour.team-04', '2000-01-01T00:00:00.000Z');
+    });
+    const main = await screen.findByRole('navigation', { name: 'Main' });
+    const chat = await within(main).findByRole('link', { name: /^Chat, \d+ unread$/ });
+    expect(chat).toBeInTheDocument();
+    await user.click(chat);
+    await waitFor(() =>
+      expect(within(main).getByRole('link', { name: 'Chat' })).toBeInTheDocument(),
+    );
+  });
+
+  it('doctors and visitors never get a chat badge', async () => {
+    await renderApp('/doctor/dashboard', DEMO.doctor);
+    await screen.findByRole('heading', { level: 1 });
+    expect(screen.queryByRole('link', { name: /^Chat/ })).not.toBeInTheDocument();
+  });
+});
+
 describe('shell accessibility', () => {
   it.each([
     ['visitor', '/', undefined],

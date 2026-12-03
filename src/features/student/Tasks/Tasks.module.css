@@ -22,8 +22,8 @@
 .column {
   min-width: 0;
   padding: var(--sp-3);
-  background: var(--surface-2, var(--bg-2));
-  border-radius: var(--r-md);
+  background: var(--line-2);
+  border-radius: var(--r-sm);
 }
 .colTitle {
   margin: 0 0 var(--sp-3);
@@ -39,13 +39,13 @@
 }
 .card {
   padding: var(--sp-3);
-  background: var(--surface, #fff);
+  background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--r-sm);
 }
 .cardTitle {
   margin: 0 0 var(--sp-1);
-  font-size: var(--fs-body);
+  font-size: var(--fs-base);
   overflow-wrap: anywhere;
 }
 .meta {

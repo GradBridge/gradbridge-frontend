@@ -2,7 +2,16 @@ import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Link } from 'react-router-dom';
 import { Inbox } from 'lucide-react';
-import { Alert, Button, EmptyState, Sheet, Stepper, Table, buttonStyles, type Column } from '@/components/ui';
+import {
+  Alert,
+  Button,
+  EmptyState,
+  Sheet,
+  Stepper,
+  Table,
+  buttonStyles,
+  type Column,
+} from '@/components/ui';
 import { PageHeader, StatusBadge } from '@/components/patterns';
 import { QueryState } from '@/components/states';
 import { companiesApi } from '@/services/api';
@@ -19,11 +28,25 @@ const columns: Column<ContactRequestView>[] = [
     header: 'Project',
     mobileLabel: 'Project',
     rowHeader: true,
-    render: (r) => <Link to={paths.project(r.projectId)}>{r.projectName}</Link>,
+    render: (r) => (
+      <Link to={paths.project(r.projectId)} className="link-target">
+        {r.projectName}
+      </Link>
+    ),
   },
   { key: 'sent', header: 'Sent', mobileLabel: 'Sent', render: (r) => formatDate(r.createdAt) },
-  { key: 'status', header: 'Status', mobileLabel: 'Status', render: (r) => <StatusBadge kind="contact" value={r.status} /> },
-  { key: 'next', header: 'Who acts next', mobileLabel: 'Who acts next', render: (r) => requestProgress(r.status).next },
+  {
+    key: 'status',
+    header: 'Status',
+    mobileLabel: 'Status',
+    render: (r) => <StatusBadge kind="contact" value={r.status} />,
+  },
+  {
+    key: 'next',
+    header: 'Who acts next',
+    mobileLabel: 'Who acts next',
+    render: (r) => requestProgress(r.status).next,
+  },
 ];
 
 export default function ContactRequests() {
@@ -82,7 +105,10 @@ export default function ContactRequests() {
         {open && prog && (
           <div className={styles.body}>
             <Stepper label="Request progress" steps={REQUEST_STEPS} current={prog.current} />
-            <Alert tone={prog.closed ? 'info' : open.status === 'approved' ? 'success' : 'info'} title={prog.closed ? 'Request closed' : `Next: ${prog.next}`}>
+            <Alert
+              tone={prog.closed ? 'info' : open.status === 'approved' ? 'success' : 'info'}
+              title={prog.closed ? 'Request closed' : `Next: ${prog.next}`}
+            >
               {prog.message}
             </Alert>
             <p className="caption">Your message: {open.message}</p>

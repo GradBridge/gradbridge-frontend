@@ -4,7 +4,7 @@ import { configureAxe } from 'vitest-axe';
 import { DEMO, renderApp, setViewport } from '@/test/renderApp';
 import { db, getMockSession, setMockSession } from '@/services/mock/db';
 import { communicationApi } from '@/services/api';
-import { readSeen, unreadSince } from './unread';
+import { readSeen, unreadSince } from '@/utils/chatUnread';
 
 const axe = configureAxe({ rules: { region: { enabled: false } } });
 beforeEach(() => setViewport(1280));

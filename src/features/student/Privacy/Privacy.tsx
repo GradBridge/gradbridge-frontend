@@ -1,4 +1,4 @@
-import { WorkspaceGate } from './components/WorkspaceGate';
+import { WorkspaceGate } from '@/components/workspace';
 import { LinkedProject } from './components/LinkedProject';
 import { Manager } from './components/Manager';
 

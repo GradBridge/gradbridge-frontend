@@ -1,0 +1,20 @@
+PAGES 60
+overflow 2
+small-controls 20
+tiny-text 0
+axe 8
+h1 0
+coming-soon 0
+multi-primary 0
+
+- student /settings: axe@390: landmark-unique (1) ; axe@1280: landmark-unique (1)
+- doctor /doctor/projects: small@320: Team 01 56x21, Team 04 59x21, Team 05 59x21 ; small@390: Team 01 56x21, Team 04 59x21, Team 05 59x21 ; small@768: Team 01 56x17, Team 04 59x17, Team 05 59x17 ; small@1280: Team 01 56x17, Team 04 59x17, Team 05 59x17
+- doctor /doctor/meetings: overflow@768(788)
+- doctor /settings: axe@390: landmark-unique (1) ; axe@1280: landmark-unique (1)
+- company /company/dashboard: small@320: CareConnect AI 105x17, Smart Irrigation Monitor 157x17, CarbonLens for SMEs 144x17 ; small@390: CareConnect AI 105x17, Smart Irrigation Monitor 157x17, CarbonLens for SMEs 144x17 ; small@768: CareConnect AI 105x17, Smart Irrigation Monitor 157x17, CarbonLens for SMEs 144x17 ; small@1280: CareConnect AI 105x17, Smart Irrigation Monitor 157x17, CarbonLens for SMEs 144x17
+- company /company/requests: small@320: CareConnect AI 107x21, Smart Irrigation Monitor 162x21, CarbonLens for SMEs 147x21 ; small@390: CareConnect AI 107x21, Smart Irrigation Monitor 162x21, CarbonLens for SMEs 147x21 ; small@768: CareConnect AI 89x38, CarbonLens for SMEs 82x38 ; small@1280: CareConnect AI 107x17, Smart Irrigation Monitor 162x17, CarbonLens for SMEs 147x17
+- company /settings: axe@390: landmark-unique (1) ; axe@1280: landmark-unique (1)
+- newco /company/dashboard: small@320: See your verification status 175x38 ; small@390: See your verification status 279x38 ; small@768: See your verification status 181x17 ; small@1280: See your verification status 889x38
+- admin /admin/doctors: small@320: Audit / Activity 86x15 ; small@390: Audit / Activity 86x15 ; small@768: Audit / Activity 86x15 ; small@1280: Audit / Activity 86x15
+- admin /admin/projects: overflow@768(899)
+- admin /settings: axe@390: landmark-unique (1) ; axe@1280: landmark-unique (1)

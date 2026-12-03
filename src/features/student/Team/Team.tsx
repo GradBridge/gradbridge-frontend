@@ -17,9 +17,7 @@ import { PendingRequests } from './components/PendingRequests';
 import styles from './Team.module.css';
 
 type DialogState =
-  | { kind: 'reject' | 'remove' | 'leader'; member: TeamMemberView }
-  | { kind: 'renew' }
-  | null;
+  { kind: 'reject' | 'remove' | 'leader'; member: TeamMemberView } | { kind: 'renew' } | null;
 
 /** Team page: the leader manages the join code, requests and members; other members only read. */
 export default function Team() {

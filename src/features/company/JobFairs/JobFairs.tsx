@@ -14,7 +14,15 @@ import { formatDate } from '@/utils/format';
 import { paths } from '@/routes/paths';
 import styles from './JobFairs.module.css';
 
-function SlotPicker({ event, companyId, canBook }: { event: AppEvent; companyId: string; canBook: boolean }) {
+function SlotPicker({
+  event,
+  companyId,
+  canBook,
+}: {
+  event: AppEvent;
+  companyId: string;
+  canBook: boolean;
+}) {
   const qc = useQueryClient();
   const toast = useToast();
   const mine = event.slots.find((s) => s.companyId === companyId);
@@ -38,7 +46,8 @@ function SlotPicker({ event, companyId, canBook }: { event: AppEvent; companyId:
       await done();
       toast.success('Slot released');
     },
-    onError: (e) => toast.error('Could not release the slot', isAppError(e) ? e.message : 'Nothing was changed.'),
+    onError: (e) =>
+      toast.error('Could not release the slot', isAppError(e) ? e.message : 'Nothing was changed.'),
   });
 
   return (
@@ -83,7 +92,12 @@ function SlotPicker({ event, companyId, canBook }: { event: AppEvent; companyId:
         </fieldset>
         {!mine && (
           <div>
-            <Button variant="primary" type="submit" disabled={!canBook || !slotId} loading={book.isPending}>
+            <Button
+              variant="primary"
+              type="submit"
+              disabled={!canBook || !slotId}
+              loading={book.isPending}
+            >
               Book slot
             </Button>
           </div>
@@ -101,8 +115,8 @@ function ScanHelper() {
     <section aria-labelledby="scan-h" className={styles.section}>
       <h2 id="scan-h">Scan a QR code</h2>
       <p className="caption">
-        At a defense, scan the project's QR code with your phone. If the camera is not available, type the code under
-        the QR here.
+        At a defense, scan the project's QR code with your phone. If the camera is not available,
+        type the code under the QR here.
       </p>
       <form
         className={styles.scan}
@@ -113,7 +127,13 @@ function ScanHelper() {
           navigate(paths.company.preview(token.trim()));
         }}
       >
-        <Input label="QR code" value={token} onChange={(e) => setToken(e.target.value)} error={error} autoComplete="off" />
+        <Input
+          label="QR code"
+          value={token}
+          onChange={(e) => setToken(e.target.value)}
+          error={error}
+          autoComplete="off"
+        />
         <Button variant="secondary" type="submit">
           Open preview
         </Button>
@@ -127,7 +147,10 @@ export default function JobFairs() {
   const query = useQuery({ queryKey: qk.events.all, queryFn: eventsApi.listEvents });
   return (
     <div className="page">
-      <PageHeader title="Job fairs" description="Book one time slot at a job fair, and preview projects at defense sessions." />
+      <PageHeader
+        title="Job fairs"
+        description="Book one time slot at a job fair, and preview projects at defense sessions."
+      />
       {company && !isVerified && (
         <Alert tone="warning" title="Verification needed">
           Only verified companies can book slots or use QR previews.
@@ -150,7 +173,12 @@ export default function JobFairs() {
             {events
               .filter((e) => e.type === 'job_fair')
               .map((e) => (
-                <SlotPicker key={e.id} event={e} companyId={company?.id ?? ''} canBook={isVerified} />
+                <SlotPicker
+                  key={e.id}
+                  event={e}
+                  companyId={company?.id ?? ''}
+                  canBook={isVerified}
+                />
               ))}
           </div>
         )}

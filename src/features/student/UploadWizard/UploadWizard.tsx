@@ -9,7 +9,7 @@ import { qk } from '@/services/queryKeys';
 import type { Project, TeamDetail } from '@/types';
 import { Submitted } from './components/Submitted';
 import { Wizard } from './components/Wizard';
-import { WorkspaceGate } from './components/WorkspaceGate';
+import { WorkspaceGate } from '@/components/workspace';
 import styles from './UploadWizard.module.css';
 
 const TITLE = 'Publish your project';

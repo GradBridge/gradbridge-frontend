@@ -80,19 +80,16 @@ export function teamOfProject(p: Project): Team {
 export function activeMembers(teamId: ID): Membership[] {
   return db().memberships.filter((m) => m.teamId === teamId && m.state === 'active');
 }
-/** Projects that are finished for the purpose of the "one active project" rule. */
-const TERMINAL = new Set(['published', 'withdrawn']);
+/**
+ * The student's membership in a team (active or pending). A finished project (published, withdrawn) still
+ * counts: like the real backend, a student belongs to one project for good, and `getMyWorkspace()` keeps
+ * returning it so the student can still manage privacy, see company interest, or read the history.
+ */
 export function membershipOf(
   studentId: ID,
   states: Membership['state'][] = ['active', 'pending'],
 ): Membership | undefined {
-  const d = db();
-  return d.memberships.find((m) => {
-    if (m.studentId !== studentId || !states.includes(m.state)) return false;
-    const t = d.teams.find((x) => x.id === m.teamId);
-    const p = t && d.projects.find((x) => x.id === t.projectId);
-    return !!p && !TERMINAL.has(p.status);
-  });
+  return db().memberships.find((m) => m.studentId === studentId && states.includes(m.state));
 }
 export function isTeamMember(userId: ID, teamId: ID): boolean {
   return activeMembers(teamId).some((m) => m.studentId === userId);

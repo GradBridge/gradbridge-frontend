@@ -59,16 +59,26 @@ export default function ReportsInbox() {
 
   return (
     <div className="page">
-      <PageHeader title="Weekly reports" description="Reports from every team you supervise. Unread reports come first." />
+      <PageHeader
+        title="Weekly reports"
+        description="Reports from every team you supervise. Unread reports come first."
+      />
       <QueryState
         query={query}
         loading="list"
         isEmpty={(d) => d.length === 0}
-        empty={<EmptyState icon={<FileText size={28} />} title="No reports yet" description="Weekly reports sent by teams appear here." />}
+        empty={
+          <EmptyState
+            icon={<FileText size={28} />}
+            title="No reports yet"
+            description="Weekly reports sent by teams appear here."
+          />
+        }
       >
         {(rows) => {
           const sorted = [...rows].sort(
-            (a, b) => Number(a.readByDoctor) - Number(b.readByDoctor) || b.sentAt.localeCompare(a.sentAt),
+            (a, b) =>
+              Number(a.readByDoctor) - Number(b.readByDoctor) || b.sentAt.localeCompare(a.sentAt),
           );
           return (
             <MasterDetail

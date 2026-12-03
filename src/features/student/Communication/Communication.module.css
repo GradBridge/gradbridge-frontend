@@ -18,7 +18,7 @@
 .navLink[aria-current='page'] {
   background: var(--brand);
   border-color: var(--brand);
-  color: #fff;
+  color: var(--surface);
 }
 .newCount {
   margin-inline-start: var(--sp-1);

@@ -53,7 +53,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
           aria-live="polite"
           aria-atomic="false"
           role="region"
-          aria-label="Notifications"
+          aria-label="Messages"
         >
           {items.map((t) => {
             const Icon = ICONS[t.tone];

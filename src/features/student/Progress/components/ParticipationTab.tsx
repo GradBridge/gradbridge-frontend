@@ -6,7 +6,13 @@ import { qk } from '@/services/queryKeys';
 import styles from '../Progress.module.css';
 
 /** View only. Shares always add up to 100%. */
-export function ParticipationTab({ teamId, currentUserId }: { teamId: string; currentUserId: string }) {
+export function ParticipationTab({
+  teamId,
+  currentUserId,
+}: {
+  teamId: string;
+  currentUserId: string;
+}) {
   const q = useQuery({
     queryKey: qk.participation(teamId),
     queryFn: () => reportsApi.getParticipation(teamId),
@@ -19,8 +25,8 @@ export function ParticipationTab({ teamId, currentUserId }: { teamId: string; cu
         return (
           <div className={styles.stack}>
             <p className={styles.muted}>
-              Each person&apos;s share of the team&apos;s work so far. An equal share would be {equal}%
-              each.
+              Each person&apos;s share of the team&apos;s work so far. An equal share would be{' '}
+              {equal}% each.
             </p>
             <ul className={styles.people}>
               {rows.map((r) => (
@@ -51,13 +57,13 @@ export function ParticipationTab({ teamId, currentUserId }: { teamId: string; cu
                     <ul className={styles.taskList}>
                       <li>Each finished task counts 4 points.</li>
                       <li>
-                        A finished task with a completion note (an explained submission) adds 2
-                        more points.
+                        A finished task with a completion note (an explained submission) adds 2 more
+                        points.
                       </li>
                       <li>Each message in the team chat counts 1 point.</li>
                       <li>
-                        Everyone&apos;s points are turned into a share of 100, rounded so the
-                        total is exactly 100%.
+                        Everyone&apos;s points are turned into a share of 100, rounded so the total
+                        is exactly 100%.
                       </li>
                     </ul>
                   ),

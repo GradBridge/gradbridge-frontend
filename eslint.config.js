@@ -30,6 +30,11 @@ export default tseslint.config(
     languageOptions: { globals: { ...globals.node } },
   },
   {
+    // runs code inside the browser page (page.evaluate), so it needs browser globals too
+    files: ['scripts/audit-ui.mjs'],
+    languageOptions: { globals: { ...globals.node, ...globals.browser } },
+  },
+  {
     files: ['src/components/ui/**/*.{ts,tsx}'],
     rules: {
       'no-restricted-imports': ['error', { patterns: ['@/features/*', '**/features/*'] }],

@@ -59,7 +59,7 @@
 .gantt {
   overflow-x: auto;
   border: 1px solid var(--line);
-  border-radius: var(--r-md);
+  border-radius: var(--r-sm);
   max-width: 100%;
 }
 .chart {
@@ -108,15 +108,15 @@
   top: 0;
   bottom: 0;
   width: 0;
-  border-inline-start: 2px solid var(--ink-1, #111);
+  border-inline-start: 2px solid var(--ink);
 }
 .todayText {
   position: absolute;
   top: 0;
   left: 4px;
   padding: 0 4px;
-  background: var(--ink-1, #111);
-  color: #fff;
+  background: var(--ink);
+  color: var(--surface);
   font-size: var(--fs-sm);
   font-weight: 700;
 }
@@ -130,8 +130,8 @@
 }
 .groupTitle {
   margin: 0 0 var(--sp-1);
-  font-size: var(--fs-body);
-  background: var(--bg-2, #f3f4f6);
+  font-size: var(--fs-base);
+  background: var(--line-2);
   padding: var(--sp-1) var(--sp-2);
 }
 .ganttEmpty {
@@ -175,8 +175,8 @@
 }
 .bar[data-status='Overdue'] {
   border-style: dashed;
-  border-color: var(--danger, #b42318);
-  background: repeating-linear-gradient(90deg, var(--danger, #b42318) 0 2px, transparent 2px 6px);
+  border-color: var(--bad);
+  background: repeating-linear-gradient(90deg, var(--bad) 0 2px, transparent 2px 6px);
 }
 .barText {
   position: absolute;

@@ -72,7 +72,9 @@ export function UpdateTaskSheet({ task, onClose }: Props) {
         setError('note', { type: 'server', message: e.message });
         return;
       }
-      setFormError(`${e instanceof Error ? e.message : 'Something went wrong.'} Nothing was changed.`);
+      setFormError(
+        `${e instanceof Error ? e.message : 'Something went wrong.'} Nothing was changed.`,
+      );
     },
   });
 
@@ -87,7 +89,12 @@ export function UpdateTaskSheet({ task, onClose }: Props) {
           <Button variant="tertiary" onClick={onClose}>
             Cancel
           </Button>
-          <Button type="submit" form="update-task-form" variant="primary" loading={update.isPending}>
+          <Button
+            type="submit"
+            form="update-task-form"
+            variant="primary"
+            loading={update.isPending}
+          >
             Save update
           </Button>
         </>

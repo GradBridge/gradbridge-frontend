@@ -141,3 +141,10 @@ small,
     outline: 3px solid CanvasText;
   }
 }
+
+/* Text links that sit in tables or sentences still get a 44px-high target */
+.link-target {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target);
+}

@@ -56,7 +56,10 @@ function NoTeam({ ws }: { ws: Workspace }) {
 function TasksView({ team, isLeader }: { team: TeamDetail; isLeader: boolean }) {
   const { user } = useAuth();
   const userId = user?.id ?? '';
-  const tasksQ = useQuery({ queryKey: qk.tasks(team.id), queryFn: () => tasksApi.listTasks(team.id) });
+  const tasksQ = useQuery({
+    queryKey: qk.tasks(team.id),
+    queryFn: () => tasksApi.listTasks(team.id),
+  });
   const [view, setView] = useState('board');
   const [scope, setScope] = useState('all');
   const [creating, setCreating] = useState(false);

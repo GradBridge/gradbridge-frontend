@@ -11,7 +11,7 @@ import { qk } from '@/services/queryKeys';
 import type { Project, Task, TeamDetail } from '@/types';
 import { formatDate } from '@/utils/format';
 import { isOverdue, phaseProgress, progressOf } from '@/utils/progress';
-import { WorkspaceGate } from './components/WorkspaceGate';
+import { WorkspaceGate } from '@/components/workspace';
 import styles from './FinalSubmission.module.css';
 
 export default function FinalSubmission() {

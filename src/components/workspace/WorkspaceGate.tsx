@@ -21,9 +21,15 @@ export interface ActiveWorkspace {
  */
 export function WorkspaceGate({
   title,
+  whenNone,
+  emptyDescription = 'Create a project, or join a team with its code, to use this page.',
   children,
 }: {
   title: string;
+  /** Shown instead of the "no team" message when the student has no active project (e.g. it is already published). */
+  whenNone?: ReactNode;
+  /** Text of the "not in a team yet" message. */
+  emptyDescription?: string;
   children: (ws: ActiveWorkspace) => ReactNode;
 }) {
   const q = useQuery({ queryKey: qk.workspace, queryFn: () => teamsApi.getMyWorkspace() });
@@ -48,12 +54,14 @@ export function WorkspaceGate({
       </div>
     );
   if (ws.membership !== 'active' || !ws.team || !ws.project)
-    return (
+    return whenNone ? (
+      <>{whenNone}</>
+    ) : (
       <div className="page">
         <PageHeader title={title} />
         <EmptyState
           title="You are not in a team yet"
-          description="Create a project, or join a team with its code, to use this page."
+          description={emptyDescription}
           action={
             <Link to={paths.student.createProject} className={buttonStyles('primary')}>
               Create a project

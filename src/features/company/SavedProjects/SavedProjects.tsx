@@ -17,12 +17,20 @@ import styles from './SavedProjects.module.css';
 const MAX_COMPARE = 3;
 
 /** The attributes of the comparison, in ONE fixed order for every project. */
-const ROWS: Array<{ key: string; label: string; value: (p: PublicProject, req?: ContactRequestView) => ReactNode }> = [
+const ROWS: Array<{
+  key: string;
+  label: string;
+  value: (p: PublicProject, req?: ContactRequestView) => ReactNode;
+}> = [
   { key: 'field', label: 'Field', value: (p) => p.field },
   { key: 'readiness', label: 'Readiness', value: (p) => READINESS_LABEL[p.readiness] },
   { key: 'tech', label: 'Technologies', value: (p) => p.technologies.join(', ') || 'None listed' },
   { key: 'supervisor', label: 'Supervisor', value: (p) => p.supervisorName },
-  { key: 'results', label: 'Results', value: (p) => p.results.map((r) => `${r.label}: ${r.value}`).join(' · ') || 'None listed' },
+  {
+    key: 'results',
+    label: 'Results',
+    value: (p) => p.results.map((r) => `${r.label}: ${r.value}`).join(' · ') || 'None listed',
+  },
   { key: 'privacy', label: 'Privacy level', value: (p) => PRIVACY_LABEL[p.privacy] },
   {
     key: 'request',
@@ -31,7 +39,13 @@ const ROWS: Array<{ key: string; label: string; value: (p: PublicProject, req?: 
   },
 ];
 
-function CompareView({ projects, requests }: { projects: PublicProject[]; requests: ContactRequestView[] }) {
+function CompareView({
+  projects,
+  requests,
+}: {
+  projects: PublicProject[];
+  requests: ContactRequestView[];
+}) {
   const mobile = useMediaQuery('(max-width: 599px)');
   const reqOf = (p: PublicProject) => requests.find((r) => r.projectId === p.id);
   if (mobile) {
@@ -91,7 +105,10 @@ export default function SavedProjects() {
   const [limitMsg, setLimitMsg] = useState('');
 
   const saved = useQuery({ queryKey: qk.saved, queryFn: companiesApi.listSavedProjectIds });
-  const requests = useQuery({ queryKey: qk.contactRequests, queryFn: companiesApi.listContactRequests });
+  const requests = useQuery({
+    queryKey: qk.contactRequests,
+    queryFn: companiesApi.listContactRequests,
+  });
   const details = useQueries({
     queries: (saved.data ?? []).map((id) => ({
       queryKey: qk.projects.detail(id),
@@ -125,7 +142,9 @@ export default function SavedProjects() {
   if (saved.isError) return <ErrorState error={saved.error} onRetry={() => void saved.refetch()} />;
 
   const projects = details.map((q) => q.data).filter((p): p is PublicProject => !!p);
-  const chosen = picked.map((id) => projects.find((p) => p.id === id)).filter((p): p is PublicProject => !!p);
+  const chosen = picked
+    .map((id) => projects.find((p) => p.id === id))
+    .filter((p): p is PublicProject => !!p);
 
   return (
     <div className="page">
@@ -139,7 +158,9 @@ export default function SavedProjects() {
         }
       />
       <p className="caption" aria-live="polite">
-        {chosen.length < 2 ? 'Select at least 2 projects to compare.' : `${chosen.length} selected (maximum ${MAX_COMPARE}).`}
+        {chosen.length < 2
+          ? 'Select at least 2 projects to compare.'
+          : `${chosen.length} selected (maximum ${MAX_COMPARE}).`}
       </p>
       {limitMsg && <Alert tone="warning">{limitMsg}</Alert>}
 
@@ -171,13 +192,18 @@ export default function SavedProjects() {
                           onChange={(e) => toggle(id, e.target.checked)}
                         />
                         <span className="caption">
-                          {p.field} · {READINESS_LABEL[p.readiness]} · supervised by {p.supervisorName}
+                          {p.field} · {READINESS_LABEL[p.readiness]} · supervised by{' '}
+                          {p.supervisorName}
                         </span>
                         <span className={styles.rowActions}>
                           <Link to={paths.project(id)} className={buttonStyles('secondary')}>
                             View<span className="sr-only"> {p.name}</span>
                           </Link>
-                          <Button variant="tertiary" loading={remove.isPending && remove.variables === id} onClick={() => remove.mutate(id)}>
+                          <Button
+                            variant="tertiary"
+                            loading={remove.isPending && remove.variables === id}
+                            onClick={() => remove.mutate(id)}
+                          >
                             Remove<span className="sr-only"> {p.name} from shortlist</span>
                           </Button>
                         </span>

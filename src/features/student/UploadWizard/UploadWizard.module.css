@@ -19,7 +19,7 @@
   outline: none;
 }
 .stepTitle:focus-visible {
-  outline: 3px solid var(--focus, var(--cta));
+  outline: 3px solid var(--focus);
   outline-offset: 4px;
 }
 .stack {
@@ -78,7 +78,7 @@
   cursor: pointer;
 }
 .fileButton:focus-within {
-  outline: 3px solid var(--focus, var(--cta));
+  outline: 3px solid var(--focus);
   outline-offset: 2px;
 }
 .files {

@@ -29,7 +29,11 @@ export default function QrPreview() {
     enabled: isVerified,
     retry: false,
   });
-  const saved = useQuery({ queryKey: qk.saved, queryFn: companiesApi.listSavedProjectIds, enabled: isVerified });
+  const saved = useQuery({
+    queryKey: qk.saved,
+    queryFn: companiesApi.listSavedProjectIds,
+    enabled: isVerified,
+  });
 
   const interested = useMutation({
     mutationFn: () =>
@@ -42,7 +46,11 @@ export default function QrPreview() {
       await qc.invalidateQueries({ queryKey: qk.contactRequests });
       toast.success('Interest sent', 'The college will contact the team for you.');
     },
-    onError: (e) => toast.error('Could not send your interest', isAppError(e) ? e.message : 'Nothing was changed.'),
+    onError: (e) =>
+      toast.error(
+        'Could not send your interest',
+        isAppError(e) ? e.message : 'Nothing was changed.',
+      ),
   });
   const shortlist = useMutation({
     mutationFn: () => companiesApi.toggleSavedProject(preview.data!.projectId),
@@ -58,7 +66,11 @@ export default function QrPreview() {
     return (
       <AccessDeniedState
         title="Verified companies only"
-        message={company ? 'Your company is not verified yet, so the preview is locked.' : 'Please check your verification status.'}
+        message={
+          company
+            ? 'Your company is not verified yet, so the preview is locked.'
+            : 'Please check your verification status.'
+        }
         action={
           <Link to={paths.company.verification} className={buttonStyles('primary')}>
             See verification status
@@ -81,7 +93,9 @@ export default function QrPreview() {
           }
         />
       );
-    return <ErrorState error={preview.error} onRetry={() => void preview.refetch()} headingLevel={1} />;
+    return (
+      <ErrorState error={preview.error} onRetry={() => void preview.refetch()} headingLevel={1} />
+    );
   }
   const p = preview.data;
   if (!p.sessionActive)
@@ -97,7 +111,10 @@ export default function QrPreview() {
   return (
     <div className="page">
       <PageHeader title={p.title} description={`Preview from ${p.eventTitle}`} />
-      <Alert tone="info">Session active. This is a limited preview: code and reports are not shown, and the college handles all contact.</Alert>
+      <Alert tone="info">
+        Session active. This is a limited preview: code and reports are not shown, and the college
+        handles all contact.
+      </Alert>
       <dl className={styles.dl}>
         <dt>Problem</dt>
         <dd>{p.problem}</dd>
@@ -123,16 +140,32 @@ export default function QrPreview() {
             <legend>Rate this project (optional)</legend>
             <div className={styles.rating}>
               {[1, 2, 3, 4, 5].map((n) => (
-                <Radio key={n} name="rating" value={String(n)} label={`${n} of 5`} checked={rating === n} onChange={() => setRating(n)} />
+                <Radio
+                  key={n}
+                  name="rating"
+                  value={String(n)}
+                  label={`${n} of 5`}
+                  checked={rating === n}
+                  onChange={() => setRating(n)}
+                />
               ))}
             </div>
           </fieldset>
-          <Textarea label="Note (optional)" value={note} onChange={(e) => setNote(e.target.value)} />
+          <Textarea
+            label="Note (optional)"
+            value={note}
+            onChange={(e) => setNote(e.target.value)}
+          />
           <div className={styles.actions}>
             <Button variant="primary" type="submit" loading={interested.isPending}>
               Interested
             </Button>
-            <Button variant="secondary" disabled={alreadySaved} loading={shortlist.isPending} onClick={() => shortlist.mutate()}>
+            <Button
+              variant="secondary"
+              disabled={alreadySaved}
+              loading={shortlist.isPending}
+              onClick={() => shortlist.mutate()}
+            >
               {alreadySaved ? 'On your shortlist' : 'Add to shortlist'}
             </Button>
           </div>

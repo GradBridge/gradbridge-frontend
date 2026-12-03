@@ -216,3 +216,19 @@ describe('seed data rules', () => {
     ).toBe('on_track');
   });
 });
+
+describe('workspace after publishing', () => {
+  it('getMyWorkspace keeps returning a published or withdrawn project, and a second project is refused', () => {
+    freshDb();
+    const email = db().users.find((u) => u.id === 'u-g1-1')!.email; // member of a published project
+    as(email);
+    const ws = teams.getMyWorkspace();
+    expect(ws.membership).toBe('active');
+    expect(ws.project?.status).toBe('published');
+    expectCode(() => teams.createProject({ name: 'Another one', field: 'AI', supervisorId: 'u-dalia' }), 'ALREADY_IN_PROJECT');
+    as(ACCOUNTS.admin);
+    lifecycle.withdrawProject('p-1');
+    as(email);
+    expect(teams.getMyWorkspace().project?.status).toBe('withdrawn');
+  });
+});

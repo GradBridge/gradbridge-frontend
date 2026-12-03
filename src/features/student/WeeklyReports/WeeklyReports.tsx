@@ -6,7 +6,7 @@ import { reportsApi } from '@/services/api';
 import { qk } from '@/services/queryKeys';
 import { PreviousReports } from './components/PreviousReports';
 import { ReportForm } from './components/ReportForm';
-import { WorkspaceGate } from './components/WorkspaceGate';
+import { WorkspaceGate } from '@/components/workspace';
 import styles from './WeeklyReports.module.css';
 
 export default function WeeklyReports() {

@@ -1,6 +1,7 @@
 import { Link, useLocation } from 'react-router-dom';
 import { useAuth } from '@/hooks/useAuth';
 import { useMediaQuery } from '@/hooks/useMediaQuery';
+import { useChatUnread } from '@/hooks/useChatUnread';
 import { useUnreadCount } from '@/hooks/useUnreadCount';
 import { cn } from '@/utils/cn';
 import { Logo } from './Logo';
@@ -18,6 +19,7 @@ function Item({
   siblings,
   rail,
   unread,
+  chatUnread,
   onNavigate,
   onLogout,
 }: {
@@ -25,13 +27,14 @@ function Item({
   siblings: NavItem[];
   rail: boolean;
   unread: number;
+  chatUnread: number;
   onNavigate?: () => void;
   onLogout: () => void;
 }) {
   const { pathname, hash } = useLocation();
   const Icon = item.icon;
   const active = isItemActive(item, siblings, pathname, hash);
-  const count = item.badge === 'notifications' ? unread : 0;
+  const count = item.badge === 'notifications' ? unread : item.badge === 'chat' ? chatUnread : 0;
   const label = count > 0 ? `${item.label}, ${count} unread` : item.label;
   const content = (
     <>
@@ -68,6 +71,7 @@ function Item({
 export function Sidebar({ inDrawer = false, onNavigate }: SidebarProps) {
   const { role, logout } = useAuth();
   const unread = useUnreadCount();
+  const chatUnread = useChatUnread();
   const isTablet = useMediaQuery('(min-width: 600px) and (max-width: 1023px)');
   const rail = isTablet && !inDrawer;
   const cfg = SIDEBAR[role];
@@ -102,6 +106,7 @@ export function Sidebar({ inDrawer = false, onNavigate }: SidebarProps) {
                 siblings={all}
                 rail={rail}
                 unread={unread}
+                chatUnread={chatUnread}
                 onNavigate={onNavigate}
                 onLogout={handleLogout}
               />
@@ -118,6 +123,7 @@ export function Sidebar({ inDrawer = false, onNavigate }: SidebarProps) {
               siblings={all}
               rail={rail}
               unread={unread}
+              chatUnread={chatUnread}
               onNavigate={onNavigate}
               onLogout={handleLogout}
             />

@@ -4,7 +4,7 @@ import { useAuth } from '@/hooks/useAuth';
 import { paths } from '@/routes/paths';
 import { communicationApi } from '@/services/api';
 import { qk } from '@/services/queryKeys';
-import { unreadSince } from '../unread';
+import { unreadSince } from '@/utils/chatUnread';
 import styles from '../Communication.module.css';
 
 /** Chat / Q&A switch. Shows how many chat messages are new while you are on the Q&A page. */

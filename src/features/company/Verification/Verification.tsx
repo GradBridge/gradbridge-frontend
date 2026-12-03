@@ -15,7 +15,7 @@ import styles from './Verification.module.css';
 
 const schema = z.object({
   name: z.string().trim().min(1, 'Enter the company name.'),
-  workEmail: z.string().trim().email('Enter a valid work e-mail.'),
+  workEmail: z.string().trim().email('Enter a valid work email.'),
   registrationNumber: z.string().trim().min(1, 'Enter the registration number.'),
   website: z.string().trim().min(1, 'Enter the company website.'),
   jobFairs: z.string(),
@@ -23,9 +23,12 @@ const schema = z.object({
 type Values = z.infer<typeof schema>;
 
 const EXPLAIN: Record<Company['status'], string> = {
-  unverified: 'The college has not finished checking your company yet. You can browse projects, but showing interest, posting challenges and booking job-fair slots are locked.',
-  verified: 'The college checked your company. You can show interest in projects, post challenges and book job-fair slots. You still never see student contact details: the college arranges every contact.',
-  rejected: 'The college could not verify your company with the details provided. Check them below and send them again.',
+  unverified:
+    'The college has not finished checking your company yet. You can browse projects, but showing interest, posting challenges and booking job-fair slots are locked.',
+  verified:
+    'The college checked your company. You can show interest in projects, post challenges and book job-fair slots. You still never see student contact details: the college arranges every contact.',
+  rejected:
+    'The college could not verify your company with the details provided. Check them below and send them again.',
 };
 
 function Form({ company }: { company: Company }) {
@@ -61,16 +64,42 @@ function Form({ company }: { company: Company }) {
       await qc.invalidateQueries({ queryKey: qk.verification });
       toast.success('Details sent', 'The college will review them.');
     },
-    onError: (e) => toast.error('Could not send your details', isAppError(e) ? e.message : 'Nothing was changed.'),
+    onError: (e) =>
+      toast.error(
+        'Could not send your details',
+        isAppError(e) ? e.message : 'Nothing was changed.',
+      ),
   });
   return (
-    <form noValidate className={styles.form} onSubmit={handleSubmit((v) => save.mutate(v))} aria-labelledby="edit-h">
+    <form
+      noValidate
+      className={styles.form}
+      onSubmit={handleSubmit((v) => save.mutate(v))}
+      aria-labelledby="edit-h"
+    >
       <h2 id="edit-h">Edit and send again</h2>
       <Input label="Company name" required error={errors.name?.message} {...register('name')} />
-      <Input label="Work e-mail" type="email" required hint="Its domain must match your company website." error={errors.workEmail?.message} {...register('workEmail')} />
-      <Input label="Registration number" required error={errors.registrationNumber?.message} {...register('registrationNumber')} />
+      <Input
+        label="Work email"
+        type="email"
+        required
+        hint="Its domain must match your company website."
+        error={errors.workEmail?.message}
+        {...register('workEmail')}
+      />
+      <Input
+        label="Registration number"
+        required
+        error={errors.registrationNumber?.message}
+        {...register('registrationNumber')}
+      />
       <Input label="Website" required error={errors.website?.message} {...register('website')} />
-      <Input label="Job fairs you attended" hint="Separate names with commas. Optional." error={errors.jobFairs?.message} {...register('jobFairs')} />
+      <Input
+        label="Job fairs you attended"
+        hint="Separate names with commas. Optional."
+        error={errors.jobFairs?.message}
+        {...register('jobFairs')}
+      />
       <div>
         <Button variant="primary" type="submit" loading={save.isPending}>
           Send details to the college
@@ -83,17 +112,25 @@ function Form({ company }: { company: Company }) {
 export default function Verification() {
   const q = useCompanyStatus();
   if (q.isPending) return <LoadingState />;
-  if (q.isError || !q.company) return <ErrorState error={q.error} onRetry={() => void q.refetch()} />;
+  if (q.isError || !q.company)
+    return <ErrorState error={q.error} onRetry={() => void q.refetch()} />;
   const c = q.company;
   return (
     <div className="page">
-      <PageHeader title="Verification" meta={<StatusBadge kind="company" value={c.status} />} description="The college checks every company before it can contact student teams." />
-      <Alert tone={c.status === 'verified' ? 'success' : c.status === 'rejected' ? 'error' : 'warning'} title={`Status: ${c.status === 'verified' ? 'Verified' : c.status === 'rejected' ? 'Rejected' : 'Unverified'}`}>
+      <PageHeader
+        title="Verification"
+        meta={<StatusBadge kind="company" value={c.status} />}
+        description="The college checks every company before it can contact student teams."
+      />
+      <Alert
+        tone={c.status === 'verified' ? 'success' : c.status === 'rejected' ? 'error' : 'warning'}
+        title={`Status: ${c.status === 'verified' ? 'Verified' : c.status === 'rejected' ? 'Rejected' : 'Unverified'}`}
+      >
         {EXPLAIN[c.status]}
       </Alert>
       <Card header="What the college checks">
         <dl className={styles.dl}>
-          <dt>Work e-mail domain</dt>
+          <dt>Work email domain</dt>
           <dd>{c.domain}</dd>
           <dt>Registration number</dt>
           <dd>{c.registrationNumber || 'Not provided'}</dd>
@@ -109,7 +146,9 @@ export default function Verification() {
           )}
         </dl>
       </Card>
-      {c.status !== 'verified' && <Form key={`${c.registrationNumber}-${c.website}-${c.name}`} company={c} />}
+      {c.status !== 'verified' && (
+        <Form key={`${c.registrationNumber}-${c.website}-${c.name}`} company={c} />
+      )}
     </div>
   );
 }

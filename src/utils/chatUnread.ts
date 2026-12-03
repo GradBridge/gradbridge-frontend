@@ -10,12 +10,16 @@ export function readSeen(userId: string, teamId: string): string | null {
     return null;
   }
 }
+/** Fired after the "seen" marker changes, so the sidebar badge can update at once. */
+export const CHAT_SEEN_EVENT = 'gradshark:chat-seen';
+
 export function markSeen(userId: string, teamId: string, iso: string) {
   try {
     localStorage.setItem(key(userId, teamId), iso);
   } catch {
     /* storage unavailable: the count simply restarts next visit */
   }
+  if (typeof window !== 'undefined') window.dispatchEvent(new Event(CHAT_SEEN_EVENT));
 }
 
 /**
