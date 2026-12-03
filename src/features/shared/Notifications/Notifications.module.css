@@ -1,0 +1,14 @@
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  overflow: hidden;
+}
+.list > li:last-child {
+  border-block-end: 0;
+}
+.type {
+  min-width: 180px;
+}
