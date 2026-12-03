@@ -1,0 +1,157 @@
+.byline {
+  margin-block-start: calc(-1 * var(--sp-4));
+  color: var(--ink-2);
+}
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: var(--sp-6);
+  align-items: start;
+}
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-6);
+  min-width: 0;
+}
+.lead {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  padding: var(--sp-5);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+}
+.lead p {
+  max-width: 70ch;
+  font-size: calc(var(--fs-base) + 1px);
+}
+.h2 {
+  margin-block-end: var(--sp-3);
+}
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: var(--sp-3);
+  margin: 0;
+}
+.metric {
+  display: flex;
+  flex-direction: column-reverse;
+  padding: var(--sp-3) var(--sp-4);
+  background: var(--teal-50);
+  border-radius: var(--r-sm);
+}
+.metric dd,
+.metric dt {
+  margin: 0;
+}
+.metricValue {
+  font-size: var(--fs-h2);
+  font-weight: 700;
+  color: var(--brand);
+  font-variant-numeric: tabular-nums;
+}
+.metricLabel {
+  color: var(--ink-2);
+}
+.tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.tech li {
+  padding: 4px 12px;
+  background: var(--line-2);
+  border: 1px solid var(--line);
+  border-radius: var(--r-pill);
+  font-weight: 600;
+}
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sp-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.shot {
+  overflow: hidden;
+  border-radius: var(--r-sm);
+  aspect-ratio: 16 / 9;
+}
+.team,
+.links {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.links a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-height: var(--target);
+}
+.cta {
+  position: sticky;
+  inset-block-start: calc(var(--tb) + var(--sp-4));
+}
+.ctaCard {
+  gap: var(--sp-3);
+}
+.ctaTitle {
+  font-size: var(--fs-h3);
+}
+.ctaText {
+  margin-block: var(--sp-2) var(--sp-4);
+  color: var(--ink-2);
+}
+.ctaStack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+}
+.ctaNote {
+  color: var(--ink-2);
+}
+
+@media (max-width: 1023px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  /* sticky bar: stays in the flow after the content, so it never covers what you are reading */
+  .cta {
+    inset-block: auto 0;
+    z-index: 5;
+    margin-inline: calc(-1 * var(--sp-1));
+  }
+  /* compact bar: the explanation is repeated in the confirm dialog */
+  .ctaTitle {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+  }
+  .ctaText {
+    display: none;
+  }
+  .ctaCard {
+    box-shadow: var(--shadow-2);
+  }
+}
+@media (max-width: 599px) {
+  .gallery {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .lead {
+    padding: var(--sp-4);
+  }
+}

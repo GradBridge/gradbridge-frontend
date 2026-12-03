@@ -1,0 +1,56 @@
+.card {
+  height: 100%;
+  overflow: hidden;
+}
+.image {
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-start-start-radius: var(--r);
+  border-start-end-radius: var(--r);
+}
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  padding: var(--sp-4);
+  flex: 1;
+}
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+.title {
+  font-size: var(--fs-h3);
+}
+.problem {
+  color: var(--ink-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-1) var(--sp-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.tech li {
+  padding: 2px 8px;
+  background: var(--line-2);
+  border-radius: var(--r-sm);
+  color: var(--ink-2);
+  font-size: max(var(--fs-sm), var(--fs-min));
+}
+.verified {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-block-start: auto;
+  color: var(--ok);
+  font-size: max(var(--fs-sm), var(--fs-min));
+  font-weight: 600;
+}

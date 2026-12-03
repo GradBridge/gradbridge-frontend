@@ -1,0 +1,51 @@
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.rowCard {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+}
+.rowActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+.scroll {
+  overflow-x: auto;
+}
+.compare {
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+.compare th,
+.compare td {
+  padding: var(--sp-3) var(--sp-4);
+  border: 1px solid var(--line);
+  text-align: start;
+  vertical-align: top;
+}
+.compare tbody th {
+  width: 180px;
+  background: var(--line-2);
+}
+.dl {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  margin: 0;
+}
+.dl dt {
+  font-weight: 700;
+}
+.dl dd {
+  margin: 0;
+}

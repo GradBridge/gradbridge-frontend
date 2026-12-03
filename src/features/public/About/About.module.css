@@ -1,0 +1,71 @@
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  max-width: 78ch;
+  scroll-margin-block-start: calc(var(--tb) + var(--sp-4));
+}
+.section p {
+  color: var(--ink-2);
+  font-size: calc(var(--fs-base) + 1px);
+}
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sp-4);
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.steps li {
+  display: flex;
+  min-width: 0;
+}
+.steps li > * {
+  flex: 1;
+}
+.step {
+  position: relative;
+}
+.step > div {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+.num {
+  position: absolute;
+  inset-block-start: var(--sp-3);
+  inset-inline-end: var(--sp-4);
+  color: var(--line);
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1;
+}
+.icon {
+  color: var(--cta);
+}
+.mail {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+.mail a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target);
+  font-weight: 700;
+}
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  margin: 0;
+  padding-inline-start: var(--sp-5);
+  color: var(--ink-2);
+}
+@media (max-width: 1023px) {
+  .steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

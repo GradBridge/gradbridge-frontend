@@ -1,0 +1,39 @@
+.root {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  overflow: hidden;
+}
+.item + .item {
+  border-block-start: 1px solid var(--line);
+}
+.heading {
+  font-size: var(--fs-base);
+}
+.trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  width: 100%;
+  min-height: var(--target);
+  padding: var(--sp-3) var(--sp-4);
+  background: transparent;
+  border: 0;
+  color: var(--ink);
+  font-weight: 600;
+  text-align: start;
+}
+.trigger:hover {
+  background: var(--line-2);
+}
+.chev {
+  flex: none;
+  transition: transform 0.15s;
+}
+.rot {
+  transform: rotate(180deg);
+}
+.panel {
+  padding: 0 var(--sp-4) var(--sp-4);
+}

@@ -1,0 +1,86 @@
+:root {
+  --ink: #0f172a;
+  --ink-2: #475569;
+  --ink-3: #566274; /* text; --ink-3 = caption grey (>=4.5:1 on white and --bg) */
+  --line: #e2e8f0;
+  --line-2: #f1f5f9;
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --brand: #0f2942;
+  --brand-h: #17406a;
+  --brand-50: #f0fdfa;
+  --cta: #0f766e; /* the ONE action colour; white on it = 5.5:1 */
+  --cta-h: #115e59;
+  --teal: #0d9488; /* decorative accents only, never behind white text */
+  --teal-50: #f0fdfa;
+  --ok: #1f7a4d;
+  --ok-bg: #e7f5ee;
+  --warn: #8a5a00;
+  --warn-bg: #fff4db;
+  --bad: #b42318;
+  --bad-bg: #fdecea;
+  --info: #1f5fa8;
+  --info-bg: #e8f1fb;
+  --mute: #4b5565;
+  --mute-bg: #eef0f4;
+  --r: 12px;
+  --r-sm: 8px;
+  --r-pill: 999px;
+  --sb: 248px; /* sidebar */
+  --sb-rail: 72px; /* tablet rail */
+  --tb: 64px; /* top bar */
+  --pad: 32px;
+  --gap: 40px;
+  --target: 44px; /* minimum interactive size */
+  --fs-min: 12px; /* minimum text size */
+  --focus: 0 0 0 3px #fff, 0 0 0 5px #0f766e;
+
+  /* Extras (derived, not part of the locked palette) */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+  --sp-7: 40px;
+  --fs-base: 14px;
+  --fs-sm: 12px;
+  --fs-h3: 20px;
+  --fs-h2: 24px;
+  --fs-h1: 30px;
+  --lh: 1.5;
+  --shadow-1: 0 1px 2px rgb(15 23 42 / 8%);
+  --shadow-2: 0 8px 24px rgb(15 23 42 / 16%);
+  --overlay: rgb(15 23 42 / 55%);
+  --font: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --z-topbar: 20;
+  --z-drawer: 40;
+  --z-modal: 60;
+  --z-toast: 80;
+}
+
+/* Larger text: bumps the root font size; components use rem/em or tokens. */
+[data-text='large'] {
+  --fs-base: 17px;
+  --fs-sm: 14px;
+  --fs-min: 14px;
+  --fs-h3: 23px;
+  --fs-h2: 28px;
+  --fs-h1: 34px;
+}
+
+/* High contrast: darker greys, solid borders, stronger focus ring. */
+[data-contrast='high'] {
+  --ink-2: #1e293b;
+  --ink-3: #1e293b;
+  --line: #475569;
+  --line-2: #94a3b8;
+  --mute: #1f2937;
+  --cta: #0b5c55;
+  --cta-h: #08403b;
+  --ok: #14532d;
+  --warn: #6b4500;
+  --bad: #8f1b12;
+  --info: #14457c;
+  --focus: 0 0 0 3px #fff, 0 0 0 6px #000;
+}
