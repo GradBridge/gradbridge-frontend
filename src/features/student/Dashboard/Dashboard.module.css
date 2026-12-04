@@ -1,0 +1,118 @@
+.startGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-5);
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-5);
+  align-items: start;
+}
+.wide {
+  grid-column: 1 / -1;
+}
+.cardTitle {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  margin: 0;
+  font-size: var(--fs-h3);
+}
+.cardText {
+  margin-block-end: var(--sp-4);
+  color: var(--ink-2);
+  max-width: 60ch;
+}
+.progressTop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2) var(--sp-4);
+  margin-block-end: var(--sp-3);
+  color: var(--ink-2);
+}
+.inlineLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target);
+  margin-block-start: var(--sp-3);
+  font-weight: 600;
+}
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.muted {
+  color: var(--ink-2);
+}
+.strong {
+  font-size: var(--fs-h3);
+  font-weight: 700;
+  color: var(--brand);
+}
+.taskRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-2) var(--sp-4);
+  padding: var(--sp-3);
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+}
+.taskTitle {
+  font-weight: 600;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.taskMeta {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2);
+  color: var(--ink-2);
+}
+.feedRow {
+  display: grid;
+  grid-template-columns: 140px minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: var(--sp-3);
+  padding-block: var(--sp-2);
+  border-block-end: 1px solid var(--line-2);
+}
+.feedKind {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+  color: var(--ink-3);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+.feedText {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.feedTime {
+  color: var(--ink-3);
+  font-size: var(--fs-sm);
+  white-space: nowrap;
+}
+@media (max-width: 1023px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 599px) {
+  .startGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .feedRow {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sp-1);
+  }
+}
