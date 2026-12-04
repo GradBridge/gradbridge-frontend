@@ -1,0 +1,56 @@
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+}
+.quiet {
+  margin: 0;
+  color: var(--ink-2);
+}
+.cardTitle {
+  margin: 0;
+}
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-5);
+  margin-block-start: var(--sp-4);
+}
+.fieldset {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.legend {
+  padding: 0;
+  font-weight: 600;
+}
+.picks {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.rTitle {
+  display: block;
+  text-align: start;
+}
+.report {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+.report h4,
+.report p,
+.report ul {
+  margin: 0;
+}
+.report ul {
+  padding-inline-start: var(--sp-5);
+}

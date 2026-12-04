@@ -1,0 +1,35 @@
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+}
+.warnText {
+  margin: 0 0 var(--sp-2);
+}
+.openList {
+  margin: 0;
+  padding-inline-start: var(--sp-5);
+}
+.action {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-4);
+  align-items: center;
+  justify-content: space-between;
+}
+.actionText {
+  margin: 0;
+  max-width: 60ch;
+}
+.next {
+  margin: 0 0 var(--sp-2);
+}
+.steps {
+  margin: 0 0 var(--sp-4);
+  padding-inline-start: var(--sp-5);
+}
+.bar {
+  display: block;
+  inline-size: 180px;
+  max-inline-size: 100%;
+}
