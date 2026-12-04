@@ -1,0 +1,214 @@
+.wizard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-5);
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-5);
+  padding: var(--sp-5);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+}
+.stepTitle {
+  margin: 0;
+}
+.stepTitle:focus {
+  outline: none;
+}
+.stepTitle:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 4px;
+}
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+}
+.p {
+  margin: 0 0 var(--sp-3);
+}
+.h2 {
+  margin: 0;
+}
+.fieldset {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.legend {
+  padding: 0;
+  font-weight: 600;
+}
+.resultRow {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) auto;
+  gap: var(--sp-3);
+  align-items: end;
+}
+.two {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-4);
+}
+.error {
+  margin: 0;
+  color: var(--bad);
+  font-weight: 600;
+}
+.limits {
+  margin: 0;
+  padding-inline-start: var(--sp-5);
+}
+.fileButton {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target);
+  padding-inline: var(--sp-5);
+  border: 2px solid var(--brand);
+  border-radius: var(--r);
+  color: var(--brand);
+  font-weight: 600;
+  cursor: pointer;
+}
+.fileButton:focus-within {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+.files {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.file {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  padding: var(--sp-3) var(--sp-4);
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+}
+.fileHead {
+  display: flex;
+  gap: var(--sp-3);
+  justify-content: space-between;
+}
+.fileName {
+  overflow-wrap: anywhere;
+  font-weight: 600;
+}
+.fileStatus {
+  flex: none;
+  font-weight: 600;
+}
+.fileError {
+  margin: 0;
+  color: var(--bad);
+  font-weight: 600;
+}
+.fileActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+.addLink {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  padding: var(--sp-4);
+  background: var(--line-2);
+  border-radius: var(--r-sm);
+}
+.h2 {
+  margin: 0;
+}
+.summary {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-5);
+}
+.sumHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+}
+.sumHead h3 {
+  margin: 0;
+}
+.edit {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target);
+  padding-inline: var(--sp-3);
+  font-weight: 600;
+}
+.dl {
+  display: grid;
+  grid-template-columns: minmax(120px, 200px) minmax(0, 1fr);
+  gap: var(--sp-2) var(--sp-4);
+  margin: 0;
+}
+.dl dt {
+  color: var(--ink-2);
+  font-weight: 600;
+}
+.dl dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.plain {
+  margin: 0;
+  padding-inline-start: var(--sp-5);
+}
+.footer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  padding-block-start: var(--sp-4);
+  border-block-start: 1px solid var(--line);
+}
+.footerButtons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-3);
+  justify-content: flex-end;
+}
+.footer p {
+  margin: 0;
+  text-align: end;
+}
+
+@media (max-width: 599px) {
+  .card {
+    padding: var(--sp-4);
+  }
+  .resultRow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .two {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .dl {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .dl dd {
+    margin-block-end: var(--sp-3);
+  }
+  .footerButtons > * {
+    flex: 1 1 100%;
+  }
+  .footer p {
+    text-align: start;
+  }
+}

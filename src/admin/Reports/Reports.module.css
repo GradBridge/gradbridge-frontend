@@ -1,0 +1,95 @@
+.charts {
+  display: grid;
+  gap: var(--gap);
+}
+.chart {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+  margin: 0;
+  padding: var(--sp-5);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+}
+.h2 {
+  margin: 0;
+  font-size: var(--fs-h2);
+}
+.bars {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.barRow {
+  display: grid;
+  grid-template-columns: minmax(120px, 220px) 1fr;
+  align-items: center;
+  gap: var(--sp-3);
+}
+.barLabel {
+  overflow-wrap: anywhere;
+  font-weight: 600;
+}
+.barSeries {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  min-width: 0;
+}
+.barLine {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+}
+.track {
+  flex: 1;
+  height: 14px;
+  min-width: 0;
+  background: var(--line);
+  border-radius: var(--r-pill);
+  overflow: hidden;
+}
+.fill {
+  height: 100%;
+  min-inline-size: 2px;
+  background: var(--brand);
+  border-radius: var(--r-pill);
+}
+.second {
+  background: var(--cta);
+}
+.value {
+  min-width: 8ch;
+  white-space: nowrap;
+}
+.summary {
+  margin: 0;
+  padding: var(--sp-3) var(--sp-4);
+  background: var(--line-2);
+  border-radius: var(--r);
+}
+.alt summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target);
+  color: var(--cta);
+  font-weight: 600;
+  cursor: pointer;
+}
+.alt[open] summary {
+  margin-block-end: var(--sp-3);
+}
+
+@media (max-width: 600px) {
+  .chart {
+    padding: var(--sp-4);
+  }
+  .barRow {
+    grid-template-columns: 1fr;
+    gap: var(--sp-2);
+  }
+}
