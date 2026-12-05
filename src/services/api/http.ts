@@ -3,12 +3,12 @@ import { AppError, KNOWN_ERROR_CODES } from '@/types';
 import type { ErrorCode } from '@/types';
 import { API_URL } from '@/utils/constants';
 
-export const TOKEN_KEY = 'gradshark.token';
+export const TOKEN_KEY = 'gradbridge.token';
 
 export const http = axios.create({ baseURL: API_URL, timeout: 15000 });
 
 /** Fired when the server says the token is missing or expired; AuthProvider logs the user out. */
-export const UNAUTHENTICATED_EVENT = 'gradshark:unauthenticated';
+export const UNAUTHENTICATED_EVENT = 'gradbridge:unauthenticated';
 
 http.interceptors.response.use(
   (res) => res,

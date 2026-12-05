@@ -121,7 +121,7 @@ describe('sidebar per role (section 4.9)', () => {
     const { account, router } = await sidebarOf('/student/dashboard', DEMO.student);
     await user.click(within(account!).getByRole('button', { name: 'Log out' }));
     await waitFor(() => expect(router.state.location.pathname).toBe('/login'));
-    expect(sessionStorage.getItem('gradshark.user')).toBeNull();
+    expect(sessionStorage.getItem('gradbridge.user')).toBeNull();
   });
 });
 
@@ -130,7 +130,7 @@ describe('chat badge in the student sidebar', () => {
     const user = userEvent.setup();
     await renderApp('/student/tasks', DEMO.student, () => {
       // the student last looked long ago: everything the others wrote since then is new
-      localStorage.setItem('gradshark.chatSeen.u-nour.team-04', '2000-01-01T00:00:00.000Z');
+      localStorage.setItem('gradbridge.chatSeen.u-nour.team-04', '2000-01-01T00:00:00.000Z');
     });
     const main = await screen.findByRole('navigation', { name: 'Main' });
     const chat = await within(main).findByRole('link', { name: /^Chat, \d+ unread$/ });
@@ -199,7 +199,7 @@ describe('accessibility menu', () => {
     expect(document.documentElement).toHaveAttribute('data-text', 'large');
     await user.click(within(dialog).getByRole('switch', { name: 'High contrast' }));
     expect(document.documentElement).toHaveAttribute('data-contrast', 'high');
-    expect(JSON.parse(localStorage.getItem('gradshark.prefs')!)).toEqual({
+    expect(JSON.parse(localStorage.getItem('gradbridge.prefs')!)).toEqual({
       textSize: 'large',
       highContrast: true,
     });

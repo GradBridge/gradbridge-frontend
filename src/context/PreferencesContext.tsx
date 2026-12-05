@@ -1,7 +1,7 @@
 import { createContext, useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
 
 export type TextSize = 'normal' | 'large';
-const KEY = 'gradshark.prefs';
+const KEY = 'gradbridge.prefs';
 
 export interface PreferencesValue {
   textSize: TextSize;

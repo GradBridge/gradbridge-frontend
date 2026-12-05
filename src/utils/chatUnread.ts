@@ -1,7 +1,7 @@
 import type { ChatMessage } from '@/types';
 
 /** "New messages" are tracked per person and team in localStorage (the mock has no read receipts). */
-const key = (userId: string, teamId: string) => `gradshark.chatSeen.${userId}.${teamId}`;
+const key = (userId: string, teamId: string) => `gradbridge.chatSeen.${userId}.${teamId}`;
 
 export function readSeen(userId: string, teamId: string): string | null {
   try {
@@ -11,7 +11,7 @@ export function readSeen(userId: string, teamId: string): string | null {
   }
 }
 /** Fired after the "seen" marker changes, so the sidebar badge can update at once. */
-export const CHAT_SEEN_EVENT = 'gradshark:chat-seen';
+export const CHAT_SEEN_EVENT = 'gradbridge:chat-seen';
 
 export function markSeen(userId: string, teamId: string, iso: string) {
   try {

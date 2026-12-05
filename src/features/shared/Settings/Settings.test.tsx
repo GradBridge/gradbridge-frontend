@@ -63,7 +63,7 @@ describe('Profile & settings', () => {
     expect(document.documentElement).toHaveAttribute('data-text', 'large');
     await user.click(display.getByRole('switch', { name: 'High contrast' }));
     expect(document.documentElement).toHaveAttribute('data-contrast', 'high');
-    expect(JSON.parse(localStorage.getItem('gradshark.prefs')!)).toEqual({
+    expect(JSON.parse(localStorage.getItem('gradbridge.prefs')!)).toEqual({
       textSize: 'large',
       highContrast: true,
     });

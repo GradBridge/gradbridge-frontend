@@ -23,7 +23,7 @@ Work was stopped on request in the middle of step 8. Both repos are committed (f
 4. Tick the release checklist after the runs above, update both `PROGRESS.md` files, and refresh `docs/API_CONTRACT.md` from the backend if the backend changed again.
 
 ---
-Running log of the integration work. Newest step last. Repos: `gradshark` (frontend) and `gradshark-api` (backend).
+Running log of the integration work. Newest step last. Repos: `gradbridge` (frontend) and `gradbridge-api` (backend).
 This file is kept identical in both repos.
 
 ## Status
@@ -31,7 +31,7 @@ This file is kept identical in both repos.
   `npm i --ignore-scripts`, then `npm_config_nodedir=/usr npm rebuild better-sqlite3` (builds the native module from local Node headers),
   then `PRISMA_SCHEMA_ENGINE_BINARY=/bin/true npx prisma generate`, `npm run db:init`, `npm run seed`.
   Result: 272 backend tests pass, `check:shapes` reports no differences (131 shapes, 11 enums, 0 leaked e-mails).
-- [x] 2. Seed sync. `scripts/sync-frontend-seed.sh ../gradshark/src` produced no diff (the vendored seed already equals the frontend seed). Re-seeded: 70 users, 18 projects, 87 tasks. Tests and `check:shapes` still green.
+- [x] 2. Seed sync. `scripts/sync-frontend-seed.sh ../gradbridge/src` produced no diff (the vendored seed already equals the frontend seed). Re-seeded: 70 users, 18 projects, 87 tasks. Tests and `check:shapes` still green.
 - [x] 3. Task 7.1 / 7.2. `docs/API_CONTRACT.md` copied from the backend (all 95 endpoints already matched the frontend functions by method and path). Frontend HTTP layer now: stores the bearer `token` from `verifyOtp` and returns the plain user; `login()` no longer overwrites the real token with the user id; a 401 (not on `/auth/otp/*`) logs the user out; `INTERNAL_ERROR` added to `ErrorCode`; unknown server codes fall back to a code chosen by HTTP status; the OTP step shows the server's expiry (5 min). Contract questions that needed action: #9 (INTERNAL_ERROR), #14 (no refresh: 401 logs out), #25 (changed in the BACKEND: only an open request blocks a new interest request, and the message may be empty, because the frontend dialog says it is optional). #33 checked: the company QR helper takes a typed token, so hidden tokens do not break it. All other questions need no frontend change.
 - [x] 4. Task 7.3. Backend on :3000 and frontend with `VITE_USE_MOCK=false`. Logged in with all 6 demo accounts through the real login page (OTP 123456) and opened every page of every role (about 110 page loads): 0 failed API calls, 0 error alerts, 0 "Coming soon", 0 JS errors. The only non-200 is company opening a college-only project (correct 403 page). "No ... yet" empty states seen are legitimate for the seed (for example Team 04 has no company interest before it is published).
 - [x] 5. Task 7.4. `e2e/main-journey.spec.ts` (Playwright, real backend): visitor search, student creates a project, new student registers and joins, tasks, weekly report, doctor accepts supervision, final submission, doctor records the defense, publishing wizard, doctor approves, public search finds it, company shows interest, student accepts, admin approves, company sees Approved with no student e-mail. Passes in about 40 s. Run: see docs/E2E.md. It found one real mismatch (backend required an interest message; fixed in the backend).

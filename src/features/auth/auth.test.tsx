@@ -157,7 +157,7 @@ describe('Login', () => {
       await user.type(codeInput(), '123456');
       await user.click(screen.getByRole('button', { name: 'Verify and log in' }));
       await waitFor(() => expect(router.state.location.pathname).toBe(dest));
-      expect(JSON.parse(sessionStorage.getItem('gradshark.user')!).role).toBe(dest.split('/')[1]);
+      expect(JSON.parse(sessionStorage.getItem('gradbridge.user')!).role).toBe(dest.split('/')[1]);
     },
   );
 
@@ -218,7 +218,7 @@ describe('Register', () => {
     await user.type(codeInput(), '123456');
     await user.click(screen.getByRole('button', { name: 'Verify and log in' }));
     await waitFor(() => expect(router.state.location.pathname).toBe('/student/dashboard'));
-    expect(JSON.parse(sessionStorage.getItem('gradshark.user')!)).toMatchObject({
+    expect(JSON.parse(sessionStorage.getItem('gradbridge.user')!)).toMatchObject({
       role: 'student',
       name: 'Sara Adel',
     });
@@ -239,7 +239,7 @@ describe('Register', () => {
     await user.type(codeInput(), '123456');
     await user.click(screen.getByRole('button', { name: 'Verify and log in' }));
     await waitFor(() => expect(router.state.location.pathname).toBe('/company/dashboard'));
-    expect(JSON.parse(sessionStorage.getItem('gradshark.user')!)).toMatchObject({
+    expect(JSON.parse(sessionStorage.getItem('gradbridge.user')!)).toMatchObject({
       role: 'company',
       companyStatus: 'unverified',
     });

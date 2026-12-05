@@ -30,12 +30,12 @@ export default function About() {
   useHashScroll();
   return (
     <div className="page">
-      <PageHeader title="About GradShark" description={S.promise} />
+      <PageHeader title="About GradBridge" description={S.promise} />
 
       <section aria-labelledby="what" className={styles.section}>
-        <h2 id="what">What is GradShark?</h2>
+        <h2 id="what">What is GradBridge?</h2>
         <p>
-          GradShark is the graduation-project platform of the Faculty of Computers &amp; Information
+          GradBridge is the graduation-project platform of the Faculty of Computers &amp; Information
           at Kafrelsheikh University. It helps teams run their project during the year, and it gives
           companies a trusted place to find work that a doctor has already verified. This page
           describes the {ACADEMIC_YEAR} cohort.
@@ -101,7 +101,7 @@ export default function About() {
       <section id="accessibility" aria-labelledby="a11y-title" className={styles.section}>
         <h2 id="a11y-title">Accessibility</h2>
         <p>
-          GradShark works with a keyboard and a screen reader, and you can make text larger or
+          GradBridge works with a keyboard and a screen reader, and you can make text larger or
           switch on high contrast from the accessibility button at the top of every page. If
           something is hard to use, tell us and we will fix it.
         </p>
