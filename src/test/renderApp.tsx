@@ -25,7 +25,7 @@ export async function renderApp(path: string, as?: string, prepare?: () => void)
   if (as) {
     await authApi.requestOtp(as);
     const u = await authApi.verifyOtp(as, '123456');
-    sessionStorage.setItem('gradshark.user', JSON.stringify(u));
+    sessionStorage.setItem('gradbridge.user', JSON.stringify(u));
   }
   prepare?.(); // e.g. change seed data for one test
   const router = createTestRouter([path]);

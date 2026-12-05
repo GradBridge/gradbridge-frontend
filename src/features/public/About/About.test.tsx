@@ -9,10 +9,10 @@ describe('About', () => {
   it('has the wireframe content: what it is, three steps, contact block with the e-mail', async () => {
     const { container } = await renderApp('/about');
     expect(
-      await screen.findByRole('heading', { level: 1, name: 'About GradShark' }),
+      await screen.findByRole('heading', { level: 1, name: 'About GradBridge' }),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole('heading', { level: 2, name: 'What is GradShark?' }),
+      screen.getByRole('heading', { level: 2, name: 'What is GradBridge?' }),
     ).toBeInTheDocument();
     expect(
       screen.getByRole('heading', { level: 3, name: /Students build and defend/ }),
@@ -37,7 +37,7 @@ describe('About', () => {
   it('the #contact anchor scrolls to and focuses the contact block', async () => {
     const spy = vi.spyOn(window.HTMLElement.prototype, 'scrollIntoView');
     await renderApp('/about#contact');
-    await screen.findByRole('heading', { level: 1, name: 'About GradShark' });
+    await screen.findByRole('heading', { level: 1, name: 'About GradBridge' });
     await waitFor(() => expect(document.getElementById('contact')).toHaveFocus());
     expect(spy).toHaveBeenCalled();
     spy.mockRestore();

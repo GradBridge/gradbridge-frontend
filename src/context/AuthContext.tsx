@@ -6,7 +6,7 @@ import { TOKEN_KEY, UNAUTHENTICATED_EVENT } from '@/services/api/http';
 import { setMockSession } from '@/services/mock';
 import { USE_MOCK } from '@/utils/constants';
 
-const USER_KEY = 'gradshark.user';
+const USER_KEY = 'gradbridge.user';
 
 export interface AuthContextValue {
   user: SessionUser | null;

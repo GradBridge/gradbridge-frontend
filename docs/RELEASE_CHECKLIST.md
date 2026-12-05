@@ -5,12 +5,12 @@ Tick each line when it is true for the build you are about to hand over. Last fu
 ## Code health
 - [ ] `scripts/check.sh` passes (typecheck, lint with 0 warnings, all unit/component tests, production build).
 - [ ] Backend: `npm test` and `npm run check:shapes` pass (same demo seed as the frontend: `scripts/sync-frontend-seed.sh`).
-- [ ] `docs/API_CONTRACT.md` is the file currently in `gradshark-api/API_CONTRACT.md` (copy it again after any backend change).
+- [ ] `docs/API_CONTRACT.md` is the file currently in `gradbridge-api/API_CONTRACT.md` (copy it again after any backend change).
 - [ ] `npm run check:size` passes (see budgets below).
 
 ## End to end
 - [ ] Backend running with a freshly seeded database; frontend built with `VITE_USE_MOCK=false`.
-- [ ] `E2E_BASE_URL=... E2E_API_DIR=../gradshark-api npx playwright test` passes (main journey, see `docs/E2E.md`).
+- [ ] `E2E_BASE_URL=... E2E_API_DIR=../gradbridge-api npx playwright test` passes (main journey, see `docs/E2E.md`).
 - [ ] `node scripts/audit-ui.mjs --base <url>` reports 0 overflow, 0 small controls, 0 small text, 0 axe violations (`docs/audits/`).
 - [ ] Mock mode still works: `VITE_USE_MOCK=true npm run dev`, log in with the demo accounts.
 

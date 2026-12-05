@@ -285,7 +285,7 @@ const EVIDENCE = (pid: string): EvidenceLink[] => [
     id: `${pid}-e1`,
     kind: 'github',
     label: 'Source code (GitHub)',
-    url: 'https://github.com/example/gradshark-demo',
+    url: 'https://github.com/example/gradbridge-demo',
     allowed: true,
   },
   {
@@ -1126,7 +1126,7 @@ export function buildSeed(): Db {
     nt(
       'u-nour',
       'system',
-      'Welcome to GradShark',
+      'Welcome to GradBridge',
       'Your team workspace is ready.',
       '/student/overview',
       true,
@@ -1135,7 +1135,7 @@ export function buildSeed(): Db {
     nt(
       'u-yara',
       'system',
-      'Welcome to GradShark',
+      'Welcome to GradBridge',
       'Create a project or join a team with a code.',
       '/student/projects/join',
       false,

@@ -1,6 +1,6 @@
 /** Repeated user-visible strings (RTL/i18n-ready: one place to translate later). */
 export const S = {
-  appName: 'GradShark',
+  appName: 'GradBridge',
   promise: 'Real graduation projects, verified by doctors.',
   verifiedBySupervisor: 'Verified by supervisor',
   skipToMain: 'Skip to main content',

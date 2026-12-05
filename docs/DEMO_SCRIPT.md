@@ -1,7 +1,7 @@
 # Demo script (about 12 minutes)
 
 **Before you start**
-1. Backend: `npm run seed` in `gradshark-api`, then `npm start` (port 3000, `DEV_FIXED_OTP=true`: the code is always **123456**).
+1. Backend: `npm run seed` in `gradbridge-api`, then `npm start` (port 3000, `DEV_FIXED_OTP=true`: the code is always **123456**).
 2. Frontend: `VITE_USE_MOCK=false VITE_API_URL=http://localhost:3000/api npm run dev` (or `VITE_USE_MOCK=true` for a backend-free demo).
 3. Open the app in a desktop window at 1280 px. Keep a second window (or devtools) ready for 768 px and 390 px.
 Re-seed before every run: the journey creates a project, a student and a company request.

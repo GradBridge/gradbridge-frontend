@@ -1,4 +1,4 @@
-# GradShark Frontend
+# GradBridge Frontend
 
 Web platform for the Faculty of Computers & Information, Kafrelsheikh University (2026/27).
 React 18 + Vite + TypeScript, mock data behind a service layer (backend: NestJS, later).

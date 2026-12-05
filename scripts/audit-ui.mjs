@@ -92,7 +92,7 @@ async function login(browser, email) {
   await page.getByLabel(/6-digit code/).fill('123456');
   await page.getByRole('button', { name: 'Verify and log in' }).click();
   await page.waitForURL(/\/(student|doctor|company|admin)\/dashboard/);
-  const store = await page.evaluate(() => ({ user: sessionStorage.getItem('gradshark.user'), token: sessionStorage.getItem('gradshark.token') }));
+  const store = await page.evaluate(() => ({ user: sessionStorage.getItem('gradbridge.user'), token: sessionStorage.getItem('gradbridge.token') }));
   await ctx.close();
   return store;
 }
@@ -103,7 +103,7 @@ for (const [role, email] of Object.entries(ACCOUNTS)) {
   if (ONLY.length && !ONLY.includes(role)) continue;
   const store = email ? await login(browser, email) : null;
   const ctx = await browser.newContext({ baseURL: BASE, viewport: { width: 1280, height: 900 } });
-  if (store) await ctx.addInitScript((s) => { sessionStorage.setItem('gradshark.user', s.user); sessionStorage.setItem('gradshark.token', s.token); }, store);
+  if (store) await ctx.addInitScript((s) => { sessionStorage.setItem('gradbridge.user', s.user); sessionStorage.setItem('gradbridge.token', s.token); }, store);
   const page = await ctx.newPage();
   for (const route of ROUTES[role]) {
     await page.setViewportSize({ width: 1280, height: 900 });

@@ -1,4 +1,4 @@
-# GradShark API Contract
+# GradBridge API Contract
 
 Hand-off document for the NestJS backend. **Source of truth: the TypeScript in `src/types/` and `src/services/api/`** (every function there is one endpoint below). Generated from the code at the end of Phase 1.1; when the frontend changes a type or endpoint, this file must change in the same commit.
 
@@ -11,7 +11,7 @@ Hand-off document for the NestJS backend. **Source of truth: the TypeScript in `
 | --- | --- |
 | Base URL | `VITE_API_URL`, default `http://localhost:3000/api` |
 | Format | JSON request and response bodies. Dates are ISO-8601 strings (`2026-11-26T10:00:00.000Z`). IDs are opaque strings. |
-| Auth | `Authorization: Bearer <token>`, token returned in the `token` field of the `POST /auth/otp/verify` response (`SessionUser & { token: string }`). Frontend keeps it in `sessionStorage` under `gradshark.token` and attaches it to every request. No refresh token yet (see section 6). |
+| Auth | `Authorization: Bearer <token>`, token returned in the `token` field of the `POST /auth/otp/verify` response (`SessionUser & { token: string }`). Frontend keeps it in `sessionStorage` under `gradbridge.token` and attaches it to every request. No refresh token yet (see section 6). |
 | Role | **Always taken from the account on the server**, never from the request. `register` is the only call that carries a `role`, and only `student` or `company` are accepted. Doctors and admins are invited. |
 | Query params | For `GET` and `DELETE` the frontend sends the function's argument object as query parameters. Everything else is a JSON body. |
 | Empty responses | `void` means `204 No Content` (or `200` with an empty body); the frontend ignores the body. |

@@ -84,7 +84,7 @@ function Showcase() {
 
   return (
     <div className={styles.page}>
-      <h1>GradShark UI kit</h1>
+      <h1>GradBridge UI kit</h1>
       <p className="caption">Dev-only showcase of every shared component and state.</p>
 
       <Section id="buttons" title="Button">

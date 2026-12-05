@@ -3,7 +3,7 @@ import { defineConfig } from '@playwright/test';
 /**
  * End-to-end tests run against the REAL backend (VITE_USE_MOCK=false).
  *   E2E_BASE_URL  frontend URL (default http://localhost:5173)
- *   E2E_API_DIR   path to the gradshark-api repo; when set, the database is re-seeded before the run
+ *   E2E_API_DIR   path to the gradbridge-api repo; when set, the database is re-seeded before the run
  * See docs/E2E.md.
  */
 export default defineConfig({
